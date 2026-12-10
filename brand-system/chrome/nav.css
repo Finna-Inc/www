@@ -333,6 +333,11 @@ html[data-theme="light"] .fn-misc-panel{background:var(--white)}
   color:var(--nav-item);border:1px solid var(--nav-line);border-radius:var(--r-chip);
   padding:var(--space-1) var(--space-2);opacity:.7}
 
+/* Colour test for the current guide's version number. */
+.fn-bar[data-brand-version] .fn-revision{opacity:1;color:var(--nav-grey)}
+.fn-bar[data-brand-version] .fn-version-number{color:var(--desk-48)}
+html[data-theme="light"] .fn-bar[data-brand-version] .fn-version-number{color:var(--desk)}
+
 /* Branded section disclosure: ordinary links, no native select. */
 .fn-sections{border:0;box-shadow:none}
 .fn-section-picker{width:100%;max-width:60ch;position:relative}

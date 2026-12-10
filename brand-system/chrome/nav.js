@@ -149,13 +149,19 @@
   if (!brandGuide) bar.appendChild(miscPanel);
   // Version and revision are generated from the brand system's source metadata.
   var brandLink = links.querySelector('a');
-  fetch(root + 'brand-v2/version.json').then(function (response) {
-    if (!response.ok) throw new Error('Brand metadata unavailable');
-    return response.json();
-  }).then(function (meta) {
+  function setRevision(meta) {
     if (typeof meta.version !== 'string' || !Number.isInteger(meta.revision)) return;
-    brandLink.querySelector('.fn-revision').textContent = 'v' + meta.version + ' · REV ' + meta.revision;
-  }).catch(function () { /* The navigation link remains usable without metadata. */ });
+    var chip = brandLink.querySelector('.fn-revision');
+    chip.replaceChildren(el('span', 'fn-version-number', 'v' + meta.version), ' · REV ' + meta.revision);
+  }
+  if (bar.dataset.brandVersion) {
+    setRevision({version: bar.dataset.brandVersion, revision: Number(bar.dataset.brandRevision)});
+  } else {
+    fetch(root + 'brand-v2/version.json').then(function (response) {
+      if (!response.ok) throw new Error('Brand metadata unavailable');
+      return response.json();
+    }).then(setRevision).catch(function () { /* The navigation link remains usable without metadata. */ });
+  }
 
 
 
