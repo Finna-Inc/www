@@ -1,0 +1,589 @@
+# The Finna Brand System 3.0 — implementation guide for ChatGPT, Codex and Claude
+
+<!-- GENERATED — do not edit. Built from source.py by generate.py. Rev 64 · 10 DEC 2026. -->
+
+Finna is a family-office platform for households: one view of everything owned, owed,
+insured and inherited, with a chief of staff called Freya and a Learn system that opens
+access as understanding is demonstrated.
+
+## Start here
+
+Finna Brand System 3.0 is the single source of truth for new Finna work. ChatGPT, Codex and Claude should use this guide and the matching tokens, components and examples.
+Version 2.0 is available in the [historical archive](../_archive/brand-system-2.0/brand/index.html). Use it for historical reference.
+
+1. Match the guide and files to the same Finna revision. Use the 3.0 files together.
+2. Open the [visual guide](../brand/index.html). Find the relevant component and its states or use the [worked example](../brand/index.html#example).
+3. Use [design tokens](tokens.css) for values and reuse [component styles](components.css) and [behaviour](components.js). [Structured system data](system-data.js) lists the available values and patterns.
+4. Treat approved examples as guidance. Ask before using an Alpha or Beta pattern, inventing a missing state, or resolving conflicting rules. Freya’s replacement logo is pending.
+5. Verify the result in light and dark modes, at desktop and mobile widths, and with keyboard focus. Name the components and tokens used and flag anything unverified.
+
+For maintainers: edit the definitions in [source.py](source.py) or the relevant templates and rebuild with `python brand-v2/build/build.py`. The guide and tokens are generated.
+
+## The one rule everything must pass
+
+Everything must read **an institution that explains itself** — a textbook, not a brochure. Serious, quiet, and willing to show its working. If it would look at home in a consumer investing app or a private-bank pastiche, it is wrong.
+
+## Colour roles
+
+The base is black and white. Colour says who is speaking: one role per place, and the key
+recolours but never reshapes. Inside a desk wrap the place in `.on-desk`, on Learn in
+`.on-learn` (components.css): the scope hands the role's colour to the whole primary family,
+so every key, link, chip and focus ring follows without a per-component rule.
+
+| voice | colour | where it speaks | never |
+|---|---|---|---|
+| The base | Black and white (`--black`) | The bars, the menus, the pages, type and lines. The key is foreground; the current place is black with white words. | Never tinted. A grey is a tint of the foreground, not a colour. |
+| Desk accent | Boreal Green (`--desk`) | Inside a desk: its keys, links and eyebrows, the chosen state, the opener's ground, your line in a chart. | The same green as Learn. Never in Freya's voice. |
+| Freya | Black (`--black`) | Her key, her bar, her summaries and every Ask Freya key. White in dark mode. | She has no colour of her own, so she is never read as data. |
+| Learn | Boreal Green (`--learn`) | Learn's pages, its card on Home, the tags, Opens next, the XP, the film's marks. | Shared with the desks. Elsewhere green is only ever data. |
+| Earned | Bullion (`--gold`) | A certificate once it is earned, and attention: the card that needs you. | About 2% of a screen. Never a series. |
+| Wrong | Fiery (`--warning`) | A field that is wrong, Freya's needs-you ring, her has-something dot. | Never a loss, never decoration. |
+
+Money is drawn in the chart colours, and the question picks the family: how much do we
+have (one green in six steps, `--map-1…6`); what are we invested in (the asset classes, liquid
+green and illiquid blue, always in order of liquidity, `--c-*`); what sits inside a class (five
+shades, `--h-<class>-1…5`); how did we do (you `--you` solid, the reference `--ref-1` copper,
+a second `--ref-2` grey dashed; gains and losses `--gain-*`, `--mid`, `--loss-*`). What you owe
+is `--owe-1/2`, never red. Words never wear a data colour: words on a fill take its `-ink` token.
+Every chart colour has a dark twin in `:root[data-mode="dark"]`.
+
+## Colour
+
+Use these names and values exactly.
+
+### Backgrounds & borders
+
+| token | value | what it is for |
+|---|---|---|
+| `--bg` | `#FFFFFF` | Background — White. Every page starts here. |
+| `--bg-sunken` | `#F0F0F0` | Background, sunken — 6% text tint · input fields, loading blocks. |
+| `--border` | `#E0E0E0` | Border — 12% text tint · dividers between rows. |
+| `--border-strong` | `#CCCCCC` | Border, strong — 20% text tint · the edge of a card or object. |
+| `--bg-raised` | `#FFFFFF` | Background, raised — A card or panel's face. White on white; in dark mode it lifts lighter than the page. |
+| `--bg-selected` | `#E6E6E6` | Background, selected — A selected item's ground: a chosen filter, a chip, a picked row. Primary 12% — the foreground's tint, so a grey (2.0; it was the green's). |
+| `--bg-current` | `#000000` | Background, current — The current place: a menu's chosen row, the chosen lens, the page you are on. Black with white words; white with black words in dark mode. |
+| `--text-current` | `#FFFFFF` | Text, current — The words on --bg-current. White on the black place; black in dark mode. |
+| `--bg-dark` | `#161616` | Background, dark — Midwinter. The one dark surface: headers, footers, moments of ceremony. Near-black with nothing in it (2.0; it was a very dark green). |
+| `--bg-closing` | `#2C2C2C` | Background, closing — The ground under the closing on every page — Polar Night, the foreground itself (2.0; it was the green-grey #485955). |
+
+### Text
+
+| token | value | what it is for |
+|---|---|---|
+| `--black` | `#000000` | Black — Headings and section icons on white, the current place, the key's shelf, the mark's dark version. 21:1. |
+| `--white` | `#FFFFFF` | White — Text, icons and objects on a dark ground — the inverse of --black. |
+| `--text` | `#2C2C2C` | Text — All body text. 14:1 on white. Also the foreground key's face. |
+| `--text-secondary` | `#555555` | Text, secondary — Meta: timestamps, units, captions. |
+| `--text-tertiary` | `#737373` | Text, tertiary — The smallest labels — the floor for anything carrying information. |
+| `--text-disabled` | `#9A9A9A` | Text, disabled — Disabled states only. Never carries information. |
+| `--heading` | `#000000` | Heading — Headings and section icons. Black on white, white in dark mode. |
+| `--text-link` | `#000000` | Text, link — Links and a secondary key's label. Black and underlined in the base; Boreal Green inside a desk and on Learn (the role scopes). White in dark mode. |
+| `--text-selected` | `#000000` | Text, selected — Text on --bg-selected: a chip's words, a picked row. Black on the grey; white in dark mode. |
+| `--text-error` | `#661C28` | Text, error — An error's words. Night Bordeaux on white. |
+
+### Primary — ink, the monochrome base
+
+| token | value | what it is for |
+|---|---|---|
+| `--primary` | `#2C2C2C` | Primary — Ink — the monochrome base. Primary means action: the key, the chosen control, a slider's fill. Polar Night, so the key's black shelf still shows under it. White in dark mode. |
+| `--primary-hover` | `#3D3D3D` | Primary, hover — A key under the pointer: the foreground a step lighter, 92% toward white — the step every role colour takes. |
+| `--primary-pressed` | `#000000` | Primary, pressed — Pressed keys and every foreground key's shelf. Black. |
+| `--primary-72` | `#676767` | Primary 72% — Icon mid-tones; a bar that is not data. |
+| `--primary-48` | `#9A9A9A` | Primary 48% — Bands and icon tints. The same grey as Sea Rime — the foreground's tints are the system's greys. |
+| `--primary-24` | `#CCCCCC` | Primary 24% — The line a secondary key stands on. The strong border's grey. |
+| `--primary-12` | `#E6E6E6` | Primary 12% — Chips, a selected item's ground, the covered state. |
+| `--primary-6` | `#F2F2F2` | Primary 6% — The faintest tint. |
+| `--primary-ink` | `#FFFFFF` | Primary, foreground — The words and marks on a primary face: white on the foreground, black on the white key of dark mode. New in 2.0, because the primary now turns with the mode. |
+| `--primary-glow` | `#F1FFE0` | Primary, glow — On trial since 8 Sep 2026 and still without a job. Parked in Considering: the monochrome base has no glow. |
+
+### Desk green — the desks
+
+| token | value | what it is for |
+|---|---|---|
+| `--desk` | `#246853` | Desk green — Boreal Green — the desks' colour, the same green as Learn. Inside a desk it is the primary: keys, links, eyebrows, the chosen state, the opener's ground, your line in a chart. 6.6:1 on white. Never in Freya's voice. |
+| `--desk-hover` | `#33735F` | Desk green, hover — A desk key under the pointer. |
+| `--desk-pressed` | `#184537` | Desk green, pressed — Pressed desk keys and their shelf. |
+| `--desk-72` | `#619283` | Desk green 72% — Icon mid-tones inside a desk. |
+| `--desk-48` | `#96B7AC` | Desk green 48% — The desk's words on the dark ground: 8.3:1 on the page. |
+| `--desk-24` | `#CADBD6` | Desk green 24% — The edge of a desk's opener and of Home's desk cards. |
+| `--desk-12` | `#E5EDEA` | Desk green 12% — A desk's chips and its selection. |
+| `--desk-6` | `#F2F6F5` | Desk green 6% — The faintest desk tint. A desk opener's ground is Boreal Green 7% into the raised background. |
+| `--desk-text` | `#246853` | Desk green, text — Words in the desk's colour: links, eyebrows, a chip's words. Boreal Green on white (5.5:1 on its 12% tint); the 48% step in dark mode. |
+
+### Learn green — Learn
+
+| token | value | what it is for |
+|---|---|---|
+| `--learn` | `#246853` | Learn green — Boreal Green — Learn's, and the desks' too since REV 63: its pages, its card on Home, the tags, Opens next, the XP, the film's leaves and marks. 6.6:1 on white. |
+| `--learn-hover` | `#33735F` | Learn green, hover — A Learn key under the pointer. |
+| `--learn-pressed` | `#184537` | Learn green, pressed — Pressed Learn keys and their shelf. |
+| `--learn-72` | `#619283` | Learn green 72% — A path's open steps; icon mid-tones on Learn. |
+| `--learn-48` | `#96B7AC` | Learn green 48% — Learn's words on the dark ground: 8.3:1 on the page. |
+| `--learn-24` | `#CADBD6` | Learn green 24% — The edge of Learn's card on Home. |
+| `--learn-12` | `#E5EDEA` | Learn green 12% — A Learn tag, a leaf's fill. |
+| `--learn-6` | `#F2F6F5` | Learn green 6% — The faintest Learn tint; the cover's disc. |
+| `--learn-text` | `#246853` | Learn green, text — Learn's words: eyebrows, links, a tag's words. Boreal Green on white; the 48% step in dark mode. |
+
+### Accents — bullion, fiery and the purples
+
+| token | value | what it is for |
+|---|---|---|
+| `--gold` | `#BC9635` | Bullion — Earned: certificates. And attention — the edge of a card that needs you and the shelf of the attention key. About 2% of any surface. |
+| `--gold-light` | `#E3C98C` | Gold, light — Champagne. The certificate medal, top of the gradient; the attention label and the attention key’s face. |
+| `--gold-dark` | `#E1EAE4` | Mint Cream — A pale, cool ground — quieter than white. The public site's quiet band; never inside the app, where a tinted ground belongs to a role. |
+| `--warning` | `#E54B28` | Fiery — Errors and nothing else: a field that is wrong, Freya’s needs-you ring, her has-something dot. Never a loss (that is bordeaux) and never a series in a chart. |
+| `--warning-dark` | `#661C28` | Night Bordeaux — Error text on white, and the pressed face of a destructive key. The deep end of the losses. |
+| `--midnight-violet` | `#2B0515` | Midnight Violet — The tip in dark mode — the box that names a folded icon, with white words. |
+| `--purple-dark` | `#5B3E9E` | Purple Crystal — A thing being tried: the Lab, Beta, the Claude files. On white. |
+| `--purple-bg` | `#1E1830` | Dark Purple — The surface behind a purple thing on the dark ground. |
+
+### Chart colours · your wealth
+
+| token | value | what it is for |
+|---|---|---|
+| `--map-1` | `#184537` | Your wealth 1 — The largest block of what you own: Records, Home's map, the statement. One green in six steps — the brand green's own steps, as before 3 Oct (REV 63) — darker is larger on white; lighter is larger in dark mode. |
+| `--map-2` | `#246853` | Your wealth 2 — The second step. |
+| `--map-3` | `#33735F` | Your wealth 3 — The third step. |
+| `--map-4` | `#619283` | Your wealth 4 — The fourth step. Black words from here on. |
+| `--map-5` | `#96B7AC` | Your wealth 5 — The fifth step. |
+| `--map-6` | `#CADBD6` | Your wealth 6 — The smallest block, and the +n block that folds the rest. |
+
+### Chart colours · the asset classes
+
+| token | value | what it is for |
+|---|---|---|
+| `--c-cash` | `#A2BF51` | Cash — Liquid, lime. Money you can have in days — always first. |
+| `--c-bonds` | `#2D9C75` | Bonds — Liquid, jade. |
+| `--c-eq` | `#0D6338` | Listed equities — Liquid, deep green. White words. |
+| `--c-hf` | `#26C5E5` | Hedge funds — Illiquid, sky. Money that takes a quarter to a decade. |
+| `--c-re` | `#9889E3` | Real estate — Illiquid, lavender. |
+| `--c-pc` | `#167FA6` | Private credit — Illiquid, cerulean. |
+| `--c-pe` | `#2746A7` | Private equity — Illiquid, royal blue. White words. |
+| `--fam-liquid` | `#298954` | Liquid — The liquid family as one colour, when a chart shows only the two. |
+| `--fam-illiquid` | `#2B58B1` | Illiquid — The illiquid family as one colour. |
+| `--other` | `#A6A6A6` | Other — Valuables, vehicles, anything without a class. Never a colour of its own. |
+
+### Chart colours · inside a class
+
+| token | value | what it is for |
+|---|---|---|
+| `--h-cash-1` | `#404F0A` | Cash 1 — The largest holding inside the class. |
+| `--h-cash-2` | `#566A0D` | Cash 2 — Holding 2 inside cash, by size. |
+| `--h-cash-3` | `#6D860F` | Cash 3 — Holding 3 inside cash, by size. |
+| `--h-cash-4` | `#86A324` | Cash 4 — Holding 4 inside cash, by size. |
+| `--h-cash-5` | `#A2BF51` | Cash 5 — Holding 5 inside cash, by size. |
+| `--h-bonds-1` | `#094631` | Bonds 1 — The largest holding inside the class. |
+| `--h-bonds-2` | `#0B6246` | Bonds 2 — Holding 2 inside bonds, by size. |
+| `--h-bonds-3` | `#147F5C` | Bonds 3 — Holding 3 inside bonds, by size. |
+| `--h-bonds-4` | `#2D9C75` | Bonds 4 — Holding 4 inside bonds, by size. |
+| `--h-bonds-5` | `#43BA8E` | Bonds 5 — Holding 5 inside bonds, by size. |
+| `--h-eq-1` | `#094627` | Listed equities 1 — The largest holding inside the class. |
+| `--h-eq-2` | `#0D6338` | Listed equities 2 — Holding 2 inside listed equities, by size. |
+| `--h-eq-3` | `#1C7F4C` | Listed equities 3 — Holding 3 inside listed equities, by size. |
+| `--h-eq-4` | `#3F9B65` | Listed equities 4 — Holding 4 inside listed equities, by size. |
+| `--h-eq-5` | `#5DB780` | Listed equities 5 — Holding 5 inside listed equities, by size. |
+| `--h-hf-1` | `#0D505E` | Hedge funds 1 — The largest holding inside the class. |
+| `--h-hf-2` | `#156C7E` | Hedge funds 2 — Holding 2 inside hedge funds, by size. |
+| `--h-hf-3` | `#16889F` | Hedge funds 3 — Holding 3 inside hedge funds, by size. |
+| `--h-hf-4` | `#1EA6C2` | Hedge funds 4 — Holding 4 inside hedge funds, by size. |
+| `--h-hf-5` | `#26C5E5` | Hedge funds 5 — Holding 5 inside hedge funds, by size. |
+| `--h-re-1` | `#361B73` | Real estate 1 — The largest holding inside the class. |
+| `--h-re-2` | `#4C378F` | Real estate 2 — Holding 2 inside real estate, by size. |
+| `--h-re-3` | `#6451AC` | Real estate 3 — Holding 3 inside real estate, by size. |
+| `--h-re-4` | `#7D6CCA` | Real estate 4 — Holding 4 inside real estate, by size. |
+| `--h-re-5` | `#9889E3` | Real estate 5 — Holding 5 inside real estate, by size. |
+| `--h-pc-1` | `#0A4961` | Private credit 1 — The largest holding inside the class. |
+| `--h-pc-2` | `#106383` | Private credit 2 — Holding 2 inside private credit, by size. |
+| `--h-pc-3` | `#167FA6` | Private credit 3 — Holding 3 inside private credit, by size. |
+| `--h-pc-4` | `#1C9CCC` | Private credit 4 — Holding 4 inside private credit, by size. |
+| `--h-pc-5` | `#3BB9ED` | Private credit 5 — Holding 5 inside private credit, by size. |
+| `--h-pe-1` | `#10288F` | Private equity 1 — The largest holding inside the class. |
+| `--h-pe-2` | `#2746A7` | Private equity 2 — Holding 2 inside private equity, by size. |
+| `--h-pe-3` | `#3B60CA` | Private equity 3 — Holding 3 inside private equity, by size. |
+| `--h-pe-4` | `#537CE9` | Private equity 4 — Holding 4 inside private equity, by size. |
+| `--h-pe-5` | `#749BFB` | Private equity 5 — Holding 5 inside private equity, by size. |
+
+### Chart colours · lines, gains and losses, what you owe
+
+| token | value | what it is for |
+|---|---|---|
+| `--you` | `#246853` | You — Your line: the desk green, solid. The household is always the green line. |
+| `--ref-1` | `#A95F23` | Reference — Copper: an index, the indicator in focus, a second scenario. Solid. |
+| `--ref-2` | `#9A9A9A` | Second reference — Grey, dashed. A third line becomes small multiples, never a fourth colour. |
+| `--gain-1` | `#1F507C` | Gain, strong — Gains and losses: three equal steps each way around a grey, blue for gains. |
+| `--gain-2` | `#547EA8` | Gain — The middle gain step. |
+| `--gain-3` | `#94B5D6` | Gain, slight — The slightest gain. |
+| `--mid` | `#ECECEC` | Neither — No change: the grey the two sides meet at. |
+| `--loss-3` | `#DA9FA3` | Loss, slight — The slightest loss. Money called into a fund sits on the loss side. |
+| `--loss-2` | `#B25D65` | Loss — The middle loss step. |
+| `--loss-1` | `#812A37` | Loss, strong — Bordeaux, never Fiery: a loss is not an error. |
+| `--owe-1` | `#485955` | What you owe — Under what you own, to the same scale. The brand's grey, never red. |
+| `--owe-2` | `#687672` | What you owe, second — The second band of what you owe; the smaller debts. |
+
+### Chart colours · the ink on every fill (measured)
+
+| token | value | what it is for |
+|---|---|---|
+| `--map-ink-1` | `var(--white)` | Words on Your wealth 1 — Measured: black or white, whichever reads. |
+| `--map-ink-2` | `var(--white)` | Words on Your wealth 2 — Measured: black or white, whichever reads. |
+| `--map-ink-3` | `var(--white)` | Words on Your wealth 3 — Measured: black or white, whichever reads. |
+| `--map-ink-4` | `var(--black)` | Words on Your wealth 4 — Measured: black or white, whichever reads. |
+| `--map-ink-5` | `var(--black)` | Words on Your wealth 5 — Measured: black or white, whichever reads. |
+| `--map-ink-6` | `var(--black)` | Words on Your wealth 6 — Measured: black or white, whichever reads. |
+| `--c-cash-ink` | `var(--black)` | Words on Cash — Measured: black or white, whichever reads. |
+| `--c-bonds-ink` | `var(--black)` | Words on Bonds — Measured: black or white, whichever reads. |
+| `--c-eq-ink` | `var(--white)` | Words on Listed equities — Measured: black or white, whichever reads. |
+| `--c-hf-ink` | `var(--black)` | Words on Hedge funds — Measured: black or white, whichever reads. |
+| `--c-re-ink` | `var(--black)` | Words on Real estate — Measured: black or white, whichever reads. |
+| `--c-pc-ink` | `var(--black)` | Words on Private credit — Measured: black or white, whichever reads. |
+| `--c-pe-ink` | `var(--white)` | Words on Private equity — Measured: black or white, whichever reads. |
+| `--h-cash-1-ink` | `var(--white)` | Words on Cash 1 — Measured: black or white, whichever reads. |
+| `--h-cash-2-ink` | `var(--white)` | Words on Cash 2 — Measured: black or white, whichever reads. |
+| `--h-cash-3-ink` | `var(--black)` | Words on Cash 3 — Measured: black or white, whichever reads. |
+| `--h-cash-4-ink` | `var(--black)` | Words on Cash 4 — Measured: black or white, whichever reads. |
+| `--h-cash-5-ink` | `var(--black)` | Words on Cash 5 — Measured: black or white, whichever reads. |
+| `--h-bonds-1-ink` | `var(--white)` | Words on Bonds 1 — Measured: black or white, whichever reads. |
+| `--h-bonds-2-ink` | `var(--white)` | Words on Bonds 2 — Measured: black or white, whichever reads. |
+| `--h-bonds-3-ink` | `var(--white)` | Words on Bonds 3 — Measured: black or white, whichever reads. |
+| `--h-bonds-4-ink` | `var(--black)` | Words on Bonds 4 — Measured: black or white, whichever reads. |
+| `--h-bonds-5-ink` | `var(--black)` | Words on Bonds 5 — Measured: black or white, whichever reads. |
+| `--h-eq-1-ink` | `var(--white)` | Words on Listed equities 1 — Measured: black or white, whichever reads. |
+| `--h-eq-2-ink` | `var(--white)` | Words on Listed equities 2 — Measured: black or white, whichever reads. |
+| `--h-eq-3-ink` | `var(--white)` | Words on Listed equities 3 — Measured: black or white, whichever reads. |
+| `--h-eq-4-ink` | `var(--black)` | Words on Listed equities 4 — Measured: black or white, whichever reads. |
+| `--h-eq-5-ink` | `var(--black)` | Words on Listed equities 5 — Measured: black or white, whichever reads. |
+| `--h-hf-1-ink` | `var(--white)` | Words on Hedge funds 1 — Measured: black or white, whichever reads. |
+| `--h-hf-2-ink` | `var(--white)` | Words on Hedge funds 2 — Measured: black or white, whichever reads. |
+| `--h-hf-3-ink` | `var(--black)` | Words on Hedge funds 3 — Measured: black or white, whichever reads. |
+| `--h-hf-4-ink` | `var(--black)` | Words on Hedge funds 4 — Measured: black or white, whichever reads. |
+| `--h-hf-5-ink` | `var(--black)` | Words on Hedge funds 5 — Measured: black or white, whichever reads. |
+| `--h-re-1-ink` | `var(--white)` | Words on Real estate 1 — Measured: black or white, whichever reads. |
+| `--h-re-2-ink` | `var(--white)` | Words on Real estate 2 — Measured: black or white, whichever reads. |
+| `--h-re-3-ink` | `var(--white)` | Words on Real estate 3 — Measured: black or white, whichever reads. |
+| `--h-re-4-ink` | `var(--black)` | Words on Real estate 4 — Measured: black or white, whichever reads. |
+| `--h-re-5-ink` | `var(--black)` | Words on Real estate 5 — Measured: black or white, whichever reads. |
+| `--h-pc-1-ink` | `var(--white)` | Words on Private credit 1 — Measured: black or white, whichever reads. |
+| `--h-pc-2-ink` | `var(--white)` | Words on Private credit 2 — Measured: black or white, whichever reads. |
+| `--h-pc-3-ink` | `var(--black)` | Words on Private credit 3 — Measured: black or white, whichever reads. |
+| `--h-pc-4-ink` | `var(--black)` | Words on Private credit 4 — Measured: black or white, whichever reads. |
+| `--h-pc-5-ink` | `var(--black)` | Words on Private credit 5 — Measured: black or white, whichever reads. |
+| `--h-pe-1-ink` | `var(--white)` | Words on Private equity 1 — Measured: black or white, whichever reads. |
+| `--h-pe-2-ink` | `var(--white)` | Words on Private equity 2 — Measured: black or white, whichever reads. |
+| `--h-pe-3-ink` | `var(--white)` | Words on Private equity 3 — Measured: black or white, whichever reads. |
+| `--h-pe-4-ink` | `var(--black)` | Words on Private equity 4 — Measured: black or white, whichever reads. |
+| `--h-pe-5-ink` | `var(--black)` | Words on Private equity 5 — Measured: black or white, whichever reads. |
+
+### Old names, new colours — the 1.x data names
+
+| token | value | what it is for |
+|---|---|---|
+| `--d-equities` | `var(--c-eq)` | Equities (1.x name) — Now Listed equities, deep green. |
+| `--d-fixed` | `var(--c-bonds)` | Fixed income (1.x name) — Now Bonds, jade. |
+| `--d-private` | `var(--c-pe)` | Private markets (1.x name) — Now Private equity, royal blue. |
+| `--d-real` | `var(--c-re)` | Real assets (1.x name) — Now Real estate, lavender. |
+| `--d-cash` | `var(--c-cash)` | Cash (1.x name) — Now Cash, lime. |
+| `--l-property` | `var(--map-1)` | Property (1.x name) — Earth is retired: property is your wealth's green, like everything you own. |
+| `--l-owed` | `var(--owe-1)` | What is owed (1.x name) — Now --owe-1. |
+| `--l-owed-2` | `var(--owe-2)` | What is owed, second (1.x name) — Now --owe-2. |
+| `--chart-bg` | `var(--bg-raised)` | Chart background — A chart sits on the raised card. The warm Birch White is retired. |
+
+## Type
+
+| face | role | when |
+|---|---|---|
+| Lexend | One face — Lexend | The whole estate is set in Lexend: the name, headings, reading text, every number — including the digits, which a ten-glyph Inter subset drew from 12–13 Sep — the interface and the small print. Variable on weight, self-hosted, open licence. Weight and size do the work a second or third typeface used to do. The serif, the grotesk and the monospace are withdrawn (REV 31). |
+
+Self-hosted as a variable woff2 in `fonts/`, linked through `fonts.css`.
+
+## Spacing
+
+| token | value | when |
+|---|---|---|
+
+### The ladder
+
+Six sizes. Every rung has a job no other rung does; the smallest is 13px, so the 12px floor cannot be broken by using the ladder. The top three are fluid, the bottom two fixed — reading text does not shrink on a phone, a headline must.
+
+| token | value | when |
+|---|---|---|
+| `--text-label` | `13px` | The smallest text there is: table headers, chips, figure captions, data, the small print. Weight 500 for a label, 400 for a number. Nothing on any surface goes below it. |
+| `--text-reading` | `17px` | All reading text, and the interface with it — menu items, rows, the inside of a card. Fixed: body copy does not shrink on a phone. |
+| `--text-subhead` | `clamp(19px,1.6vw,21px)` | The paragraph that opens a section, and the third-level heading. Weight 500. |
+| `--text-title` | `clamp(24px,2.6vw,32px)` | A pull quote, a card's heading, a figure's title — bigger than the text around it, but not the thing the section is called. Weight 600. |
+| `--text-heading` | `clamp(28px,3.6vw,42px)` | A section's heading. Weight 600. |
+| `--text-display` | `clamp(34px,4.6vw,58px)` | The one headline a page is built around. Once on a page, and never twice. Weight 400 — at this size 600 reads as heavy. |
+| `--lh-display` | `1.08` | Display and Heading. Tight — the words are the shape. |
+| `--lh-subhead` | `1.3` | Subhead, and anything set over two or three lines. |
+| `--lh-reading` | `1.6` | Reading text and labels. The comfortable measure. |
+| `--weight-reading` | `400` | Reading text, and the display headline — at 58px, 600 reads as heavy. |
+| `--weight-label` | `500` | Labels, the interface, subheads — anything small that must hold its own. |
+| `--weight-heading` | `600` | Headings and titles. The estate's bold; there is no heavier one. |
+| `--track-display` | `-.03em` | The display rung. The face has no optical size axis; this is the compensation. |
+| `--track-heading` | `-.02em` | Heading and title. Half as much, because they are half the size. |
+
+| `--space-1` | `4px` | Inside a chip. |
+| `--space-2` | `8px` | Between a label and its value. |
+| `--space-3` | `12px` | Between cards in a grid. |
+| `--space-4` | `16px` | Inside a small card. |
+| `--space-5` | `24px` | Inside a card. |
+| `--space-6` | `32px` | Between a heading and its body. |
+| `--space-7` | `56px` | Between blocks. |
+| `--space-8` | `88px` | Between sections. |
+
+## Shape
+
+| token | value | when |
+|---|---|---|
+| `--r-none` | `0px` | Tables, dividers, figures. |
+| `--r-chip` | `8px` | Version tags and chips. |
+| `--r-card` | `14px` | Cards, fields, panes. |
+| `--r-key` | `12px` | Keys. |
+| `--r-tile` | `14px` | Icon tiles. |
+| `--r-pill` | `999px` | The switch, and the pill labels promoted from the site’s chip — the status label and the filter tag. Nothing else. |
+| `--line-hairline` | `1px` | Row dividers, table lines. Uses the border colour. |
+| `--line-object` | `1px` | Cards and figures. Uses the strong border. |
+| `--line-heavy` | `3px` | Openings, closings, totals. Uses the text colour. |
+| `--line-figure` | `1.5px` | Figure strokes, round caps. |
+| `--line-icon-s` | `1.5px` | Icons below 24px — interface glyphs, inline arrows. |
+| `--line-icon` | `1.75px` | Icons 24 to 40px. The ratified stroke, unchanged. |
+| `--line-icon-l` | `2px` | Icons above 40px — the plates, the section marks. |
+| `--card-icon` | `24px` | A card’s own icon, top right: a tile, a summary box. The line icon at the size it is drawn at. |
+| `--list-mark` | `32px` | A list’s mark and a desk card’s plate: Learn’s path marks, the week’s leaves. |
+| `--sheet-w` | `560px` | The detail sheet: a record’s detail and its forms, over the work. |
+
+## Motion
+
+| token | value | when |
+|---|---|---|
+| `--t-state` | `140ms` | Hover, press, focus. A state change. |
+| `--ease` | `cubic-bezier(.2,.8,.2,1)` | The one easing curve — the site and the product already used it; now it has a home. |
+| `--t-move` | `240ms` | Something entering or leaving. |
+
+Two durations and no third. Honour `prefers-reduced-motion`.
+
+## The button — the hard key
+
+One button for the estate. A face with a slight sheen — a fixed overlay of light and shade, 
+identical in every state — on a solid offset thrown straight down at 90°. No blur, ever. 
+Hover deepens the offset and lightens the face one step; pressing sets the key down onto its 
+offset (offset 0, key moves the same distance), so the total height never changes.
+
+| token | value | when |
+|---|---|---|
+
+## The hero wash
+
+| token | what it is for |
+|---|---|
+| `--wash-hero` | The header wash: Midwinter, lit. The top of a page, and nothing else. |
+
+| layer | colour | geometry |
+|---|---|---|
+| Top-left glow | white 13% into bg-dark | 95% x 75% at 6% 4%, out to transparent at 60%. |
+| Bottom-right glow | white 21% into bg-dark | 105% x 95% at 97% 104%, out to transparent at 72%. |
+| Top-right trough | white 2% into bg-dark | 70% x 62% at 82% 6%, out to transparent at 70%. |
+| The field under it | white 6% into bg-dark | Flat. Everything above sits on it. |
+
+| `--key-touch-target` | `48px` | Minimum mobile hit area, not visible face height. |
+| `--input-height` | `48px` | Input desktop height, independent of compact buttons. |
+| `--button-white-text` | `#000000` | White button label; aliases the black role. |
+| `--key-height` | `40px` | Default button face. Mobile touch area is separately at least 48px. |
+| `--key-radius` | `12px` | The key's corner. |
+| `--key-offset` | `2px` | The solid offset under a key at rest — thrown straight down. |
+| `--key-offset-hover` | `1px` | The offset on hover: half the rest offset — the key sinks halfway (27 Sep 2026, it used to lift). The face lightens one step. |
+| `--key-offset-press` | `0px` | Pressed: the key sits down onto its offset and moves --key-offset. |
+| `--key-sheen` | `linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 56%,rgba(0,0,0,.12) 100%)` | The face's light and shade. Fixed — it never changes between states, so hover animates. |
+| `--key-edge` | `inset 0 1px 0 rgba(255,255,255,.14)` | The lit top edge. |
+| `--key-height-s` | `32px` | Size S — Dense rows: a toolbar, a table row, the second action inside a card. |
+| `--key-height-m` | `40px` | Size M — The default. Every ordinary action, on every surface. |
+| `--key-height-l` | `48px` | Size L — The one action a page is built around. |
+| `--key-height-xl` | `56px` | Size XL — A landing hero. Once on a page, and never twice. |
+| `--key-radius-s` | `10px` | Size S's corner. |
+| `--key-radius-m` | `12px` | Size M's corner. |
+| `--key-radius-l` | `14px` | Size L's corner. |
+| `--key-radius-xl` | `16px` | Size XL's corner. |
+| `--key-offset-s` | `2px` | Size S's offset at rest. Hover halves it and the key sinks the same; pressed is 0. |
+| `--key-offset-m` | `2px` | Size M's offset at rest. Hover halves it and the key sinks the same; pressed is 0. |
+| `--key-offset-l` | `3px` | Size L's offset at rest. Hover halves it and the key sinks the same; pressed is 0. |
+| `--key-offset-xl` | `4px` | Size XL's offset at rest. Hover halves it and the key sinks the same; pressed is 0. |
+| `--key-label-s` | `14px` | Size S's label. |
+| `--key-label-m` | `15px` | Size M's label. |
+| `--key-label-l` | `16px` | Size L's label. |
+| `--key-label-xl` | `18px` | Size XL's label. |
+| `--key-icon-s` | `16px` | Size S's icon. Never below the 16px floor. |
+| `--key-icon-m` | `18px` | Size M's icon. Never below the 16px floor. |
+| `--key-icon-l` | `20px` | Size L's icon. Never below the 16px floor. |
+| `--key-icon-xl` | `22px` | Size XL's icon. Never below the 16px floor. |
+
+### The size ladder
+
+Four compact face sizes. Mobile hit areas are at least 48px; face heights stay unchanged. Labels use Medium 500.
+Padding either side is half the height; a key is never narrower than 2.25x its height.
+
+| size | desktop | mobile | label | radius | offset | icon | when |
+|---|---:|---:|---:|---:|---:|---:|---|
+| S | 32px | 32px | 14px | 10px | 2px | 16px | Dense rows: a toolbar, a table row, the second action inside a card. |
+| M | 40px | 40px | 15px | 12px | 2px | 18px | The default. Every ordinary action, on every surface. |
+| L | 48px | 48px | 16px | 14px | 3px | 20px | The one action a page is built around. |
+| XL | 56px | 56px | 18px | 16px | 4px | 22px | A landing hero. Once on a page, and never twice. |
+
+| variant | colours | when |
+|---|---|---|
+| Ink / White text | primary → primary-hover → primary-pressed; offset primary-pressed; primary-ink label — Polar Night on a black shelf with white words; in dark mode white with black words on a grey shelf | The one action on a surface. |
+| In a role's colour | the same key inside a role scope: .on-desk and .on-learn take Boreal Green; Freya speaks in the foreground | Colour says who is speaking (2.0): a desk's action and Learn's are green (REV 63). The key recolours and never reshapes, and a place has one role. |
+| White / Black text | white → 92% white → 88% white; white offset at 30%; black label | On the dark ground and on an image. In dark mode the foreground key turns into this key. |
+| Cream | bullion at 10% on white, offset bullion at 42% into that; text label | The featured tier's action — earned, not loud. |
+| Outline / Ink text | outlined in the primary (white on dark); offset alone, no face | The second action beside a primary. On a coloured or tinted surface it is drawn in black (white on dark) — words, outline and shelf — so it holds on the tint and still reads as the second action; the link-coloured words and grey outline are for white backgrounds only. The surface carries .on-tint, or sets --key-secondary-text, -edge and -wash (Rose, 29 Sep 2026). |
+| Quiet | text only, primary-12 wash on hover; no offset | A third action, or one inside a card. |
+| Disabled | background-sunken face, text-secondary label; no offset, no motion | The label is still information — it is never faded into the disabled colour. |
+| Destructive | warning face, a step lighter on hover and darker pressed; offset the warning darkened; white label | Deleting or removing something that cannot be got back. Never a surface's default, and always beside a quiet way out. |
+| With an icon | any variant's colours; the icon takes the size's own icon value and leads the label | When the icon says something the label cannot — a download, a link that leaves. |
+| Icon only | any variant's colours, square: the width equals the height | A toolbar or the corner of a card, where the symbol is unmistakable. It always carries a spoken label. |
+| Pending | the variant's colours; the label steps aside for a turning ring and the key stops taking clicks | A save that takes a moment — under five seconds. Longer than that belongs in a progress bar, not a button. |
+| Full width | any variant's colours, stretched to its container | The phone, and the last row of a form. |
+
+Every property that changes on hover is in one transition on one curve (`--t-move`, 
+`cubic-bezier(.2,.8,.2,1)`); the transform on `--t-state`. A disabled button keeps a readable 
+label — the state is carried by the flat face and the cursor, not by fading the words.
+
+## Figure grammar
+
+- **F1 · Lines only** — Strokes at 1.5px, round caps, radius 10 on node cards. No fills, no shadows, no effects.
+- **F2 · One working part** — Exactly one element per figure is in colour: the thing being explained, in the colour of whoever is speaking — Boreal Green in a desk or on Learn, the foreground elsewhere. Two coloured elements means two figures.
+- **F3 · Numbered and captioned** — Every figure carries FIG. N and one caption stating what to see. If it needs the body text to be understood, it is not done.
+- **F4 · Labels are horizontal** — Names, annotations and measurements are all Lexend — weight and size do the separating, never a second face. Corrected 7 Sep 2026: this rule still named the serif, the grotesk and the monospace, all three withdrawn in REV 31.
+- **F5 · Leader lines, not legends** — Point at the thing rather than making the reader hold a key in their head.
+
+## Icons
+
+Illustrated icons (Finna's own two-colour drawings, `brand-v2/build/plates.json`) stand at 20px and up. Every
+other icon is a line icon: **Lucide 1.39.0** (ISC),
+vendored file by file into `Assets/Icons/lucide/` and restyled to `--line-icon`
+(1.75, round caps, `currentColor`) in `brand-v2/icons.json`. Floor 16px. Use the
+brand key, never the raw file. A name not in this table is not a brand icon.
+
+| key | Lucide | job |
+|---|---|---|
+| `arrow` | `arrow-right` | A link that goes somewhere on this site. |
+| `top` | `arrow-up` | Back to the top of the page. |
+| `external` | `arrow-up-right` | A link that leaves the site. |
+| `close` | `x` | Dismiss. |
+| `menu` | `menu` | The site nav on a phone. |
+| `download` | `download` | A file you will receive. |
+| `sun` | `sun` | Theme switch — light. |
+| `moon` | `moon` | Theme switch — dark. |
+| `trend` | `trending-up` | Allocation and performance notes. |
+| `shield` | `shield-check` | Protection: what is covered. |
+| `statement` | `file-text` | The record: what is on file. |
+| `build` | `asterisk` | A build-only marker on internal pages. |
+| `tier-foundation` | `layers` | Service level — Foundation. |
+| `tier-office` | `crown` | Service level — Family Office. |
+| `tier-pro` | `gem` | Service level — Family Office Pro. |
+| `present` | `presentation` | Show a deck full screen, to present it — the investor deck's top bar (REV 60). |
+| `check` | `check` | Done, covered, confirmed. |
+| `chevron` | `chevron-down` | Opens a list or a section. |
+| `next` | `chevron-right` | The next step in a module — bottom of the screen, thumb reach. |
+| `info` | `info` | Explanation on request. |
+| `alert` | `triangle-alert` | Something needs the client. Uses the warning colour. |
+| `search` | `search` | Find. |
+| `plus` | `plus` | Add. |
+| `lock` | `lock` | Locked until understanding is demonstrated. |
+| `calendar` | `calendar` | A date. |
+| `eye` | `eye` | Show / reveal. |
+| `settings` | `settings` | Preferences. |
+| `user` | `user` | One person. |
+| `users` | `users` | The household. |
+| `home` | `house` | Home. |
+| `chart` | `chart-line` | A figure lives here. |
+| `wallet` | `wallet` | What you own. |
+| `learn` | `graduation-cap` | Learn. |
+| `bell` | `bell` | Something happened. |
+| `sidebar` | `panel-left` | Folds and opens the product's main bar and sub menu (REV 44). |
+| `more` | `ellipsis` | A page's own options, at the end of the phone's header — Edit view on a Suggested view (REV 44). |
+
+## Vocabulary — old words you may meet in older notes
+
+| said before Sep 2026 | say now |
+|---|---|
+| paper | the (white) background |
+| ink, text ink | text colour |
+| the board | the dark background |
+| primary green, the brand green (1.x) | Learn green (`--learn`); the primary is ink (2.0) |
+| well | sunken / tinted background |
+| rule, hairline | border, divider |
+| Gran | primary (the brand green) |
+| rationed inks | accents (gold, warning) |
+| the corrector's ink | warning |
+| data inks / ledger inks | chart colours / wealth-map colours |
+| plates | illustrated icons |
+| the line cut | line icons |
+| voices, the apparatus | typefaces, the monospace |
+
+## Hard bans
+
+- **Never set an icon as a text glyph.** A ↓ or → typed as a character inherits the label's font size and weight — at 11px mono it lands around 10px and reads as dirt on the button. It also cannot take a stroke weight, cannot align to the cap height, and changes shape with the face. Instead: Draw it. Inline SVG, 16px minimum, 1.75 stroke, currentColor so it inherits the control's state.
+- **Never cream and italic serif.** The private-bank pastiche. It signals heritage nobody has yet. Instead: White, black foreground, and the working shown.
+- **Never navy with neon data-glow.** Fintech dashboard cosplay. Glow implies a machine deciding. Instead: Black foreground on white, one role colour, and a number with its method attached.
+- **Never gradient confetti.** Neobank playfulness. This is a household's balance sheet. Instead: A flat background, one accent, and space.
+- **Never a number in a badge.** A figure with no working attached is decoration. Instead: Set the figure in Lexend, lining and tabular, next to what it was derived from — the serif is withdrawn (REV 31).
+- **Never a fourth hue.** Every extra colour costs the reader a lookup. Outside a chart the roster is the foreground, the green of the desks and Learn, Bullion and Fiery — and the purple only ever for a thing being tried. Instead: Tints of the foreground, one role colour per place, and the chart colours inside chart marks.
+
+## Accessibility bars
+
+Contrast is measured, not assumed. Any text pairing must clear 4.5:1, or be set at large
+size for 3:1. A chart fill is never trusted to carry a value alone: label it directly, in
+its measured ink (`--*-ink`).
+
+## Themes
+
+Dark is the default; light is complete. Every role has both values. Three states: no
+choice at all follows the machine, and an explicit choice is remembered. Never sniff the
+OS and change under someone who already chose.
+
+## The component layer
+Brand Guide v1.5 is the consolidation effort — the components written once. REV 32 is its first slice on the brand page; REV 33 is the clarity pass over it.
+### Component catalogue
+The register of shared components. RECIPE: link tokens.css, then components.css, then components.js (defer); copy the canonical markup from the brand page's Markup drawers; check here before drawing anything new.
+#### How the parts fit — the composition model (REV 37)
+Atomic Design, with Finna's own names kept: TOKENS are the sub-atomic values; ATOMS are the elements (the key, the link, the input, the select, the controls, the status label); MOLECULES are the composed patterns (form row, search, pairs, record row, pager, the states); ORGANISMS are working sections (the toolbar, the data table, the page head, the Collection); TEMPLATES are screens without data (.screen — a list screen is .screen > page head > Collection); a PAGE is a template filled with real content — the Assets example in the visual guide is the worked example. Compose downward-only: an atom never reaches up, and a screen never re-draws what a tier below already owns.
+| Component | Tier | Kind | Code | Behaviour | States | Status |
+|---|---|---|---|---|---|---|
+| Key | atom | element | `.key · .key-secondary · .key-white · .key-bullion · .key-quiet · .key-destructive · .key-full · .key-icon-only · .key-s/-l/-xl · .key[aria-pressed=true] / [aria-current=page] (selected)` | — | rest · hover · pressed · focus · selected (REV 44) · disabled (wins over every variant) | shared · in Figma |
+| Tip | atom | element | `.tip-float (the frame's names and shortcuts) · .gl-tip (the “i” tags that explain a term)` | — | hidden · on hover, beside the pointer and moving with it · on keyboard focus, beside the control · pinned by a tap or click | rule · in Figma |
+| Info mark | atom | element | `.gl-i (a key after a term) · .gl (the term and its mark, kept on one line)` | app.js | rest · hover (a faint wash round it) · open (its tip pinned) · focus | rule · in Figma |
+| Card icon | atom | element | `.hl-k .ic (a tile) · .br-k .ic (Freya’s summary box) · .hm-dh .ic-section (a desk card)` | — | one | shared (REV 54) · in Figma |
+| Count badge | atom | element | `.sm-count` | — | one digit (a 24px circle) · more (a 24px pill) | rule · in Figma |
+| Link | atom | element | `.link (standalone) · .prose a (proposed)` | — | rest · hover · focus | shared / prose form proposed · in Figma |
+| Text input | atom | element | `.input · textarea.input` | — | rest · hover · focus · invalid · disabled | shared · in Figma |
+| Selection controls | atom | element | `.choice (checkbox/radio) · .switch` | — | rest · chosen · focus · disabled · disabled+chosen | shared · in Figma |
+| Select | atom | element | `select.input` | — | rest · hover · focus · disabled | shared (REV 36) · in Figma |
+| Slider | atom | element | `.slider · .slider-row (label + range + output)` | brand-v2/components.js (fill + output follow the value) | rest · drag · keyboard (native arrows) · focus · disabled | shared (REV 39) — consolidated from the §Controls drawing · in Figma |
+| Status label | atom | element | `.status-label .ok/.attention/.neutral/.notify (REV 58: the calm chip in the box for you)` | — | ok · attention · neutral | shared (REV 36) — promoted from the site’s .chip · in Figma |
+| Section introduction | molecule | pattern | `.intro (.eyebrow/.title/.lead)` | — | — | shared · in Figma |
+| Prose | molecule | pattern | `.prose` | — | — | shared · in Figma |
+| Text with an action | molecule | pattern | `.cta` | — | — | shared · in Figma |
+| Form row | molecule | pattern | `.form-row (.label/.help/.error) · fieldset form` | — | rest · data-invalid | shared · in Figma |
+| Panel | molecule | pattern | `.panel · .panel-body` | — | — | shared · in Figma |
+| Actions row | molecule | pattern | `.actions` | — | — | shared · in Figma |
+| Page head | organism | pattern | `.page-head · .page-head-actions` | — | — | shared (REV 36) · in Figma |
+| Label/value pairs | molecule | pattern | `dl.pairs (.num/.pair-note/.unknown)` | brand-v2/components.js (data-amount / data-date formatting) | value · unknown | shared (REV 36) — the site’s .rec drawing · in Figma |
+| Record row | molecule | pattern | `.record (-title/-sub/-meta) · .is-selected · .is-unavailable` | brand-v2/components.js (formatting) | rest · hover(link) · focus · selected · unavailable | shared (REV 36) · in Figma |
+| Data table | organism | pattern | `.data-table (.num/.cell-sub)` | brand-v2/components.js (collection wiring optional) | populated · loading · empty · no-results · error | shared (REV 36) · in Figma |
+| Toolbar | organism | pattern | `.toolbar · .search/.search-clear · select.input · .filter-tags/.filter-tag · .result-count` | brand-v2/components.js ([data-collection] wiring) | empty · filled search · active filters (tags) | shared (REV 36) · in Figma |
+| Pager | molecule | pattern | `.pager · .pager-range` | brand-v2/components.js ([data-pager]) | mid · first (prev disabled) · last (next disabled) · hidden when one page | shared (REV 36) · in Figma |
+| Collection states | molecule | pattern | `.collection-state · .skeleton` | — | loading (skeleton, aria-busy) · first-use empty · no-results · error+retry · unavailable | shared (REV 36) · in Figma |
+| Collection | organism | composition | `[data-collection] — no class of its own; it IS the toolbar + a data table or record list + the pager + the states` | brand-v2/components.js ([data-collection] with data-page-size, data-noun) | live · filtered · no-results · paged at either limit | shared (REV 36) — named as the organism in REV 37 · in Figma |
+| Screen | template | composition | `.screen` | — | — | shared (REV 37) — promoted from the lab page's container · drawn in Figma’s templates |
+| Record detail | organism | composition | `composition only — .panel > .intro + dl.pairs + .actions` | brand-v2/components.js (formatting) | value · unknown | shared (REV 37) — composed entirely from existing parts, no new drawing · in Figma |
+| Scene | organism | pattern | `.scene (.scene-records/-policy/-investment/-protection/-succession: one desk colour) · .sc-words .eyebrow/.sc-answer/.sc-sub · .scene.on-wash` | — | one desk colour for every desk — Boreal Green 7% into the raised background with a Desk green 24% edge (REV 63; Harbour blue in 2.0, the Succession tint before) · Learn's green ground on Learn · on the wash (the very top of a page) · light and dark | shared (REV 54) · in Figma |
+| Fact tiles | molecule | pattern | `.sc-facts.hl > li (.hl-k/.hl-kt/.hl-v/.hl-l) · li.att` | — | rest · needs you (Champagne, a Bullion hairline, its status label) | shared (REV 54) · in Figma |
+| Freya’s summary | organism | pattern | `.scene.brief.on-tint · .br-head/.br-who/.br-when/.br-ask · .br-boxes > .br-box (.br-k/.br-v/.br-l/.br-act) · .br-keys` | — | up to four boxes in order: For you (the bell and Freya’s dot, REV 58) · Noticed · Coming up · Opens next · on the wash · phone (one box a row, no Ask key) | shared (REV 54) · in Figma |
+| Desk card | molecule | pattern | `.hm-grid > a.hm-desk (.hm-dh/.hm-st/.hm-v/.hm-l/.hm-vis/.hm-cap) · .hm-bar/.hm-mix/.hm-band/.hm-year/.hm-will/.hm-path · .hm-learn` | — | rest · hover (a hairline) · focus · light and dark | shared (REV 54) · in Figma |
+| Note | atom | element | `.note` | — | one | shared (REV 54) · in Figma |
+| Boundary | molecule | pattern | `.boundary (h3 + ul) · .draft-tag` | — | drafted (with the tag) · final | shared (REV 54) · in Figma |
+| Coming next | molecule | pattern | `.next-list > .next-item` | — | one | shared (REV 54) · in Figma |
+| Detail sheet | organism | pattern | `.scrim(.on) + .sheet(.on) (.sheet-head/.sheet-body)` | the host page (open, close, focus) | closed · open · phone (the full width) | shared (REV 54) · in Figma |
+Notes per family live in the system-data.js export (system.components[].note).
+
+`brand-v2/components.css` holds the shared components — the key family, link, input, selection controls, and the composed text and form patterns — written once, one level above the tokens. Link it after `tokens.css` on any page or product surface and reuse its classes; never re-draw a component that exists there. Two of its rules: a switch acts the moment it is flipped, so a setting deferred behind Save/Cancel is a checkbox; and the prose-link treatment is proposed, not yet ratified.
+

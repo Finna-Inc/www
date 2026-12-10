@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Logo 2.0 — Finna R&amp;D</title>
+<!-- HAND-WRITTEN. Isolated on purpose: nothing here is part of the ratified brand
+     system, and brand/index.html must not learn about it until it is ratified. -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../chrome/fonts.css">
+<link rel="stylesheet" href="../brand-v2/tokens.css">
+<link rel="stylesheet" href="../chrome/nav.css">
+<style>
+  /* Lexend — a candidate face for the word, self-hosted. Declared on this page and NOT in
+     fonts.css: a candidate is not a brand value. OFL 1.1 · fonts/LEXEND-LICENSE.txt */
+  @font-face{ font-family:'Lexend Variable'; font-style:normal; font-weight:100 900;
+    font-display:swap; src:url('../fonts/lexend-latin-wght-normal.woff2') format('woff2-variations'); }
+  :root{ --l2-gap:28px;
+    /* the page sits on the SAME measure and gutter as the flush bar's items and as
+       brand/index.html, so the three left edges agree (Rose, 7 Sep). */
+    --maxw:1280px; --gutter:clamp(20px,5vw,64px) }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:400 16px/1.55 var(--font-sans);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 96px}
+
+  /* masthead */
+  .mast{padding:56px 0 32px;border-bottom:var(--line-heavy) solid var(--text)}
+  .mast h1{font:600 44px/1.05 var(--font-sans);letter-spacing:-.03em;margin:0 0 10px}
+  .mast p{margin:0;max-width:60ch;color:var(--text-secondary);font-size:17px}
+  .chip{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;
+        border-radius:999px;background:var(--primary-12);color:var(--primary-pressed);
+        font:600 13px/1 var(--font-sans);margin-bottom:18px}
+
+  /* sections */
+  section{padding:56px 0 0;border-top:var(--line-hairline) solid var(--border);margin-top:56px}
+  section:first-of-type{border-top:0;margin-top:0}
+  /* the section number. --text-tertiary measures 4.1:1 on the dark page — under AA, and
+     this is how you cite a section, so it is information. (AA sweep, 7 Sep 2026.) */
+  h2{font:600 13px/1 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;
+     color:#5A5A5A;margin:0 0 8px}          /* 7.0:1 on white — the dark theme restates it */
+  h3{font:600 26px/1.2 var(--font-sans);letter-spacing:-.02em;margin:0 0 8px}
+  .lede{margin:0 0 32px;max-width:64ch;color:var(--text-secondary)}
+
+  /* panels */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--l2-gap)}
+  .panel{border:var(--line-object) solid var(--border-strong);border-radius:16px;
+         display:flex;align-items:center;justify-content:center;min-height:260px}
+  .panel.dark{background:var(--bg-dark);border-color:var(--bg-dark);color:#FFFFFF}
+  .panel.light{background:var(--bg);color:#000000}  /* the mark's light-ground colour is true black */
+
+  /* Two orphaned declaration fragments sat here since the file's first commit — a lost
+     ".letters" rule. CSS error recovery made them SWALLOW the .wordmarks rule below, so
+     the wordmark grid never applied. Removed 19 Sep 2026; the grid now works. */
+  .wordmarks{display:grid;grid-template-columns:1fr;gap:var(--l2-gap);margin-top:var(--l2-gap)}
+  /* the experimental Freya pair rides ONE row (Esben, 19 Sep 2026: the stacked pair took
+     too much page). The drawing keeps its stated width but may shrink to its column. */
+  .wm-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}  /* minmax(0,…): the drawing has a stated px width, and a plain 1fr refuses to shrink below it */
+  .wm-pair .lock{min-height:260px;padding:40px 36px 72px}
+  .lock > span{max-width:100%}
+  @media (max-width:900px){ .wm-pair{grid-template-columns:1fr} }
+  .lock{position:relative;border:var(--line-object) solid var(--border-strong);border-radius:16px;min-height:340px;padding:52px 52px 80px;
+        display:flex;align-items:center;justify-content:center}
+  /* THE LOGO WORDMARKS ARE BLACK AND WHITE, grounds included (Rose, 7 Sep). The brand's own
+     greens are shown everywhere else on the page; §01 tests the mark as pure monochrome,
+     so the boxes are #000 and #FFF in both themes and the mark takes the opposite. */
+  .lock.dark{background:#000000;border-color:#000000;color:#FFFFFF}
+  .lock:not(.dark){background:#FFFFFF;border-color:#E3E3E3;color:#000000}
+  .lock .lk-c{position:absolute;left:14px;bottom:22px;font:500 12.5px/1 var(--font-sans);
+              color:rgba(0,0,0,.58)}
+  .lock.dark .lk-c{color:rgba(255,255,255,.72)}
+  .lock:not(.dark)[data-el]::before{color:rgba(0,0,0,.45);opacity:1}
+
+  .logo-open,.logo-close{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:36px;height:36px;padding:8px;border:1px solid currentColor;border-radius:50%;color:inherit;background:transparent;cursor:pointer;opacity:.7}
+  .logo-open:hover,.logo-close:hover{opacity:1;background:color-mix(in srgb,currentColor 10%,transparent)}
+  .logo-open:focus-visible,.logo-close:focus-visible{outline:2px solid currentColor;outline-offset:4px;opacity:1}
+  .logo-open svg,.logo-close svg{width:18px;height:18px;display:block}
+  .logo-viewer{box-sizing:border-box;position:fixed;inset:0;margin:0;border:0;padding:64px 6vw;width:100vw;height:100dvh;max-width:none;max-height:none;background:#fff;color:#000}
+  .logo-viewer[open]{display:flex;align-items:center;justify-content:center}
+  .logo-viewer[data-ground="dark"]{background:#000;color:#fff}
+  .logo-viewer::backdrop{background:#000}
+  .logo-viewer > svg{display:block;width:100%;height:100%;max-width:1400px;max-height:80dvh;object-fit:contain}
+  .logo-viewer .logo-close{position:absolute;top:20px;right:20px}
+  @media(pointer:coarse){.logo-open,.logo-close{width:44px;height:44px}}
+
+  /* THE EXPERIMENTAL ROW (§01). Purple is the estate's "a thing being tried"
+     colour, so the marker takes purple rather than the green chip, which reads as
+     ratified. Same cards, same drawing, a different name on it. */
+  .exp{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:56px}
+  .chip-x{background:rgba(91,62,158,.12);color:var(--purple-dark);margin-bottom:0}
+  .exp-note{margin:0;max-width:60ch;color:var(--text-secondary)}
+
+  /* the ladder */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--l2-gap)}
+  .step{border:var(--line-object) solid var(--border-strong);border-radius:16px;overflow:hidden}
+  .step .art{background:var(--bg-dark);color:#FFFFFF;display:flex;align-items:center;
+             justify-content:center;padding:34px 0}
+  .step .meta{padding:16px 18px 20px}
+  .step .nm{font:600 17px/1.2 var(--font-sans);margin:0 0 4px}
+  /* the rung's size range. NOT one neutral for both themes: this line sits on the card's
+     WHITE half in light mode and on the dark card in dark mode, so it takes a dark grey
+     here (7.0:1 on white) and a light one below. #A8A8A8 on white is 2.4:1 — which is
+     what happened when this was set once for both. */
+  .step .rl{font:600 13px/1.3 var(--font-mono);color:#5A5A5A;margin:0 0 8px}
+  .step .ds{font-size:14px;color:var(--text-secondary);margin:0}
+
+  /* live row */
+  .live{border:var(--line-object) solid var(--border-strong);border-radius:16px;
+        background:var(--bg-dark);padding:36px 28px;display:flex;align-items:flex-end;
+        justify-content:space-between;gap:18px;flex-wrap:wrap;color:#FFFFFF}
+  .cell{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:74px}
+  .cell .lbl{font:600 13px/1 var(--font-mono);color:#A8A8A8}
+  /* the rung NAME. #787878 was 3.69:1 on #202020 — under AA for 12px, and this line says
+     which rung you are looking at, so it is not decoration. #8C8C8C clears it at 4.85:1
+     and still sits a step behind the px figure above it (6.85:1). */
+  .cell .tag{font:600 12px/1 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;
+             color:#8C8C8C}
+
+  /* in place */
+  /* MOBILE (REV 40): the in-place bar is a drawing of the site bar at desktop width —
+     on a phone it scrolls inside its own box rather than stretching the page. */
+  @media (max-width:560px){ .bar{overflow-x:auto;-webkit-overflow-scrolling:touch} .bar nav{flex:none} }
+  .bar{display:flex;align-items:center;justify-content:space-between;background:var(--bg-dark);
+       color:#FFFFFF;border-radius:14px;padding:0 24px;height:76px}
+  .bar .lk{display:inline-flex;align-items:center;gap:12px}
+  .bar .wd{font:600 25px/1 'Lexend Variable',var(--font-sans);letter-spacing:-.03em}
+  .bar nav{display:flex;align-items:center;gap:24px;color:rgba(255,255,255,.90);font-size:15px}
+  /* the chip is ALWAYS white, so its words cannot take var(--text) — on the dark theme
+     that is #FFFFFF, and "Get started" was white on white, 1:1. (AA sweep, 7 Sep 2026.) */
+  .bar .cta{background:#FFFFFF;color:#1A302A;border-radius:8px;height:42px;
+            display:flex;align-items:center;padding:0 16px;font:600 14px/1 var(--font-sans)}
+  /* ALIGNED (Rose, 7 Sep). The columns STRETCH to the row's height and hang their tile
+     from the bottom, rather than each column shrinking to its own content and being
+     bottom-aligned. Same result for the tiles and the captions — but the element-id badge
+     is positioned against the COLUMN, so with short columns IP-05 and IP-06 floated in the
+     middle of the row while IP-02..04 sat at the top. Equal-height columns put all five
+     badges on one line. */
+  .tiles{display:flex;align-items:stretch;gap:24px;flex-wrap:wrap;margin-top:24px}
+  .tiles>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+             min-width:116px;padding-top:24px}
+  .tile{width:96px;height:96px;border-radius:22px;display:flex;align-items:center;justify-content:center}
+  .tile.d{background:var(--bg-dark);color:#FFFFFF}
+  .tile.g{background:var(--primary);color:#FFFFFF}
+  .tile.w{background:var(--bg);color:#000000;border:var(--line-object) solid var(--border-strong)}
+  /* the caption names the size and where it is used, so it is information, not a whisper.
+     It was 13px in --text-tertiary — 3.4:1 on the page ground, under AA, and Rose could not
+     read it. 15px and a neutral that measures: 6.9:1 dark, 7.0:1 light. */
+  .cap{font:600 15px/1.2 var(--font-mono);color:#A8A8A8;margin-top:12px;text-align:center}
+
+
+
+  /* ── DARK MODE ────────────────────────────────────────────────────────────
+     The same roles, a second set of values — the estate's own dark palette. The bar
+     carries the switch (nav.js), and the page reads one attribute. Samples are the
+     exception: a panel showing the mark ON WHITE stays white in both themes, because
+     it is a specimen, not chrome. */
+  /* THE DARK SPECIMEN GROUND IS MONOCHROME IN BOTH THEMES (Rose, 7 Sep: "monochrome
+     everything that does not have a brand function"). This used to be stated only under
+     the dark theme, so on the LIGHT theme the size rows came back in bottle green — the
+     same green the instruction removed. A dark specimen panel is a dark panel whichever
+     theme the page is wearing. Their labels went the same way, but at SOURCE (.cell .lbl,
+     .cell .tag, .step .rl): a theme-scoped override of the
+     same specificity that is declared EARLIER in the sheet loses to the base rule, which
+     is exactly how the green survived here for a whole revision. Green is left on the
+     accent, never on the paper. */
+  body{--bg-dark:#202020}
+
+  /* THE DARK GROUND IS MONOCHROME (Rose, 7 Sep) — near-black, no green in it. The same
+     five values as build/portal.css and brand/build/finna-ds.css, so the portal, the Lab,
+     the Mock-ups, the brand page and this page are all one room. --bg-dark is the DARK
+     SPECIMEN ground inside this page (the ladder's art, the live row, the bar mock-up, the
+     app tiles, the hole row), a shade up off the page. The primary tints keep their green:
+     the green belongs on the accent, not on the paper. */
+  html:not([data-theme="light"]) body{
+    --bg:#161616; --bg-sunken:#292929; --border:#333333; --border-strong:#424242;
+    --bg-dark:#202020;
+    --text:#FFFFFF; --text-secondary:#9AA8A3; --text-tertiary:#6E7B77;
+    --primary-12:#16362A; --primary-24:#2B5340;
+  }
+  /* The px sizes and rung names under the live rows CARRY INFORMATION, so they cannot be
+     set in a primary tint: --primary-24 on this ground is 2.1:1, and the house rule is that
+     an informative label never takes the disabled colour. They take the accent and the
+     secondary instead — 8.3:1 and 7.3:1 on #202020. The BAR mock-up keeps its dim green:
+     that one is a picture of a product, and a picture does not repaint. */
+
+  /* The ladder's rung rule was --primary-pressed (#184537) — a very dark green on a dark
+     card, 1.66:1, so the one line saying WHICH SIZES a rung covers could not be read. It
+     carries information, so it takes a neutral grey: 7.5:1. (Rose, 7 Sep) */
+  html:not([data-theme="light"]) .step .rl{color:#A8A8A8}
+  /* the caption sits on the PAGE, so it flips with the page: dark grey on white. */
+  html[data-theme="light"] .cap{color:#5A5A5A}
+  html:not([data-theme="light"]) h2{color:#9A9A9A}   /* 6.4:1 on #161616 */
+  /* the badges that sit on the PAGE (not on a specimen) follow the page */
+  html:not([data-theme="light"]) [data-el]::before{color:#8C8C8C}
+  html:not([data-theme="light"]) .panel.dark[data-el]::before,
+  html:not([data-theme="light"]) .lock.dark[data-el]::before,
+  html:not([data-theme="light"]) .live[data-el]::before,
+  html:not([data-theme="light"]) .step .art[data-el]::before,
+  html:not([data-theme="light"]) .bar[data-el]::before,
+  html:not([data-theme="light"]) .tile.d[data-el]::before,
+  html:not([data-theme="light"]) .tile.g[data-el]::before{color:#B0B0B0}
+  html:not([data-theme="light"]) .panel.light[data-el]::before,
+  html:not([data-theme="light"]) .lock:not(.dark)[data-el]::before{color:#6E6E6E}
+  html:not([data-theme="light"]) .chip,
+  html:not([data-theme="light"]) .chip0{background:#16362A;color:#96B7AC}
+  html:not([data-theme="light"]) .chip-x{background:var(--purple-bg);color:#C9B4F5}
+  /* the specimens keep their grounds */
+  html:not([data-theme="light"]) .panel.light{background:#FFFFFF;color:#000000;border-color:#D1D6D4}
+  html:not([data-theme="light"]) .tile.w{background:#FFFFFF;color:#000000}
+  html:not([data-theme="light"]) .step{background:var(--bg)}
+
+  /* ── element ids ──────────────────────────────────────────────────────────
+     Every drawing and specimen on this page carries one, so a note can say
+     "OC-03 is too heavy" instead of "the third one on the right".
+     QUIET, NOT INVISIBLE (Rose, 7 Sep: "too invisible"; AA sweep, same day). They were
+     the page's faintest colour at half opacity — 1.9:1 on white and 4.0:1 at best on the
+     dark panels, and an id you cannot read cannot be quoted, which is the only reason it
+     is there. Opacity is gone and each ground states a colour that measures:
+        the page, light   #6E6E6E  5.1:1 on white
+        the page, dark    #8C8C8C  5.4:1 on #161616
+        a dark specimen   #B0B0B0  7.5:1 on #202020, 9.7:1 on black
+        a white specimen  #6E6E6E  5.1:1
+     Still the smallest type on the page at 9px, so it reads as a label, not as content. */
+  [data-el]{position:relative}
+  [data-el]::before{content:attr(data-el);position:absolute;top:8px;left:10px;z-index:4;
+        font:400 9px/1.6 var(--font-mono);letter-spacing:.06em;
+        color:#6E6E6E;opacity:1;pointer-events:none}
+  .panel.dark[data-el]::before,.lock.dark[data-el]::before,
+  .live[data-el]::before,.step .art[data-el]::before,.bar[data-el]::before,.tile.d[data-el]::before,.tile.g[data-el]::before{
+        color:#B0B0B0;opacity:1}
+  .panel.light[data-el]::before,.lock:not(.dark)[data-el]::before{color:#6E6E6E;opacity:1}
+
+  /* download buttons — one pair on every drawing */
+  .panel,.lock,.step .art{position:relative}
+  .dlb{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+  /* SVG / PNG at opacity .5 measured 3.0:1 against the panel they sit on. They are the
+     controls that hand you the file, so they are not decoration. .82 clears AA on every
+     ground the panels use, and full strength is still the hover. (AA sweep, 7 Sep 2026.) */
+  .dlb button{height:28px;padding:0 11px;border-radius:999px;border:1px solid currentColor;
+              background:transparent;color:inherit;font:600 12px/1 var(--font-mono);
+              cursor:pointer;opacity:.82}
+  .dlb button:hover{opacity:1}
+  /* ── THE RESPONSIVE MARK ──────────────────────────────────────────────────
+     One element. The drawing inside it changes with the width it is given:
+     the smaller it gets, the less it carries. */
+  .fm{container-type:inline-size;display:inline-block;line-height:0}
+  .fm>svg{display:block;width:100%;height:auto}
+  .fm [data-step]{display:none}
+  .fm [data-step="l"]{display:block}
+  @container (max-width:19.98px){ .fm [data-step]{display:none} .fm [data-step="xs"]{display:block} }
+  @container (min-width:20px) and (max-width:31.98px){ .fm [data-step]{display:none} .fm [data-step="s"]{display:block} }
+  @container (min-width:32px) and (max-width:47.98px){ .fm [data-step]{display:none} .fm [data-step="m"]{display:block} }
+  @container (min-width:48px){ .fm [data-step]{display:none} .fm [data-step="l"]{display:block} }
+
+  @media (max-width:900px){
+    .duo,.steps{grid-template-columns:1fr}
+    .mast h1{font-size:34px}
+  }
+  /* Under ~370px the 220px drawing plus 104px of padding is wider than the screen.
+     The padding halves and the drawing is allowed to shrink with the card. */
+  @media (max-width:560px){
+    .lock{padding:36px 24px 68px;min-height:250px}
+    .lock > span{width:100%!important;max-width:220px}
+  }
+</style>
+</head>
+<body data-theme-switch>
+
+<nav class="fn-bar" data-nav="logo2" data-shape="flush" data-root=".."></nav>
+
+<div class="wrap">
+
+  <header class="mast">
+    <span class="chip">Candidate · not ratified</span>
+    <h1>Logo 2.0</h1>
+    <p>Four rings around one shared centre. This page is deliberately on its own — nothing
+       in the estate uses this mark, and the brand system does not know it exists.</p>
+  </header>
+
+  <section>
+    <h2>01</h2>
+    <h3>The logo</h3>
+    <p class="lede">Mark and name side by side &mdash; word 0.50&times; the mark, gap 0.26&times;, tracking &minus;0.025em. One centre: the shape the four rings share, filled. On both grounds. (The two hole versions were withdrawn on 10 Sep 2026 &mdash; they are kept in <code>brand/_archive/</code>.) The letters are Lexend outlines, so what is on screen is what downloads. Previews and SVG downloads are static.</p>
+    <div class="wordmarks">
+      <div class="lock dark" id="lk1"></div>
+      <div class="lock" id="lk2"></div>
+    </div>
+
+  </section>
+
+  <section>
+    <h2>02</h2>
+    <h3>The mark</h3>
+    <p class="lede">The drawing as it stands in the hero bar: four rings, wall 1.5, the shape
+       all four share filled. This is the logo.</p>
+    <div class="duo">
+      <div class="panel dark"><span class="fm" style="width:176px" id="big1"></span></div>
+      <div class="panel light"><span class="fm" style="width:176px" id="big2"></span></div>
+    </div>
+  </section>
+
+  
+
+
+  <section>
+    <h2>03</h2>
+    <h3>The detail ladder</h3>
+    <p class="lede">One mark, four drawings. The smaller it is asked to be, the less it
+       carries &mdash; the same way a road sign gets simpler the further off you read it.
+       Shown here at one size so the steps can be compared.</p>
+    <div class="steps" id="ladder"></div>
+  </section>
+
+  <section>
+    <h2>04</h2>
+    <h3>It steps down by itself</h3>
+    <p class="lede">The same one element at seven widths. Nothing is chosen by hand &mdash; each
+       box measures itself and shows the step it can carry. Drawn at true pixel size.</p>
+    <div class="live" id="live"></div>
+  </section>
+
+  <section>
+    <h2>05</h2>
+    <h3>In place</h3>
+    <p class="lede">The bar at 40px, app tiles at 96, and the favicon at 16.</p>
+    <div class="bar">
+      <span class="lk"><span class="fm" style="width:40px" id="barmark"></span><span class="wd">Finna</span></span>
+      <nav><span>Your family office</span><span>How it works</span><span>Pricing</span>
+        <span class="cta">Get started</span></nav>
+    </div>
+    <div class="tiles">
+      <div><div class="tile d"><span class="fm" style="width:56px" id="t1"></span></div><div class="cap">96 &middot; dark</div></div>
+      <div><div class="tile g"><span class="fm" style="width:56px" id="t2"></span></div><div class="cap">96 &middot; green</div></div>
+      <div><div class="tile w"><span class="fm" style="width:56px" id="t3"></span></div><div class="cap">96 &middot; white</div></div>
+      <div><div class="tile d" style="width:32px;height:32px;border-radius:8px"><span class="fm" style="width:22px" id="t4"></span></div><div class="cap">32 &middot; tab</div></div>
+      <div><div class="tile d" style="width:16px;height:16px;border-radius:4px"><span class="fm" style="width:16px" id="t5"></span></div><div class="cap">16 &middot; favicon</div></div>
+    </div>
+  </section>
+
+  
+
+</div>
+
+<script src="../chrome/nav.js"></script>
+<script>
+/* ── one geometry, every drawing ────────────────────────────────────────────
+   Radius 16.5, spread 7, about the centre of a 128 box — the three numbers the hero
+   bar uses. Every shape on this page falls out of them; nothing is drawn by hand. */
+(function () {
+  'use strict';
+  var R = 16.5, S = 7, C = 64, VB = '38.75 38.75 50.5 50.5';
+  var W = '#FFFFFF';
+  /* THE LOGO HAS TWO COLOURS (Rose, 18 Sep 2026): true white on the dark ground, true
+     black on the light one. Nothing on this page draws the mark in any other colour,
+     and the downloads match the boxes exactly. The green renderings are re-cut. */
+  var BK = '#000000';
+  function n(x) { return Math.round(x * 1000) / 1000; }
+
+  function ringSet(w) {
+    var out = '', q = [[-1,-1],[1,-1],[1,1],[-1,1]];
+    for (var i = 0; i < 4; i++)
+      out += '<circle cx="' + (C + q[i][0]*S) + '" cy="' + (C + q[i][1]*S) + '" r="' + R +
+             '" stroke="currentColor" stroke-width="' + w + '" fill="none"/>';
+    return out;
+  }
+  /* the shape all four rings share. Its sides are arcs of the ring's own radius. */
+  function diaPath(h, r) {
+    var a = ' A' + n(r) + ' ' + n(r) + ' 0 0 1 ';
+    return 'M' + C + ' ' + n(C - h) + a + n(C + h) + ' ' + C +
+           a + C + ' ' + n(C + h) + a + n(C - h) + ' ' + C + a + C + ' ' + n(C - h) + ' Z';
+  }
+  function geom(k) { var d = S * k, r = R * k; return { d:d, r:r, h:Math.sqrt(r*r - d*d) - d }; }
+
+  /* ── the three cores ─────────────────────────────────────────────────────
+     solid · a diamond hole · a round hole. Each takes the scale it is drawn at, so the
+     same core serves every rung of the ladder. */
+  function coreSolid(k) {
+    var g = geom(k);
+    return '<path d="' + diaPath(g.h, g.r) + '" fill="currentColor"/>';
+  }
+  /* ── the ladder, built once per core ─────────────────────────────────────
+     Four rungs. Smaller box, less detail — and the core grows as the rings go, so an
+     open core still has a hole you can see at 24px. */
+  function ladder(core, mk, sk) {
+    return {
+      l:  ringSet(1.5) + core(1),
+      m:  ringSet(2.6) + core(mk),
+      s:  '<circle cx="64" cy="64" r="21.5" stroke="currentColor" stroke-width="3.2" fill="none"/>' +
+          core(sk),
+      xs: core(2.55)
+    };
+  }
+  /* FREYA HAS NO EYE (Rose, 18 Sep 2026): her wordmark takes the four rings with the
+     shared centre left OPEN — the core is the company's, not hers. Only the lock draws
+     this, so 'open' carries the one rung the lock uses. */
+  var SETS = { solid: ladder(coreSolid, 1, 1.55), open: { l: ringSet(1.5) } };
+
+  /* the name, as outlines: Lexend 600 instanced from the variable file, 1000 units to the
+     em, cap height 700, advance 2814. The logo wordmarks draw this, never live text, so what is
+     on screen is byte-for-byte what downloads. */
+  var WORD_D = '<path transform="translate(0 0)" d="M91.0 0V700H241.0V0ZM160.4 277.8V407.4H522.2V277.8ZM160.4 564.9V700H564.1V564.9Z"/><path transform="translate(613 0)" d="M82.8 0V528.9H224.7V0ZM153.0 637.5Q111.8 637.5 89.0 657.6Q66.1 677.7 66.1 714.6Q66.1 748.6 89.5 770.1Q112.8 791.6 153.0 791.6Q194.2 791.6 217.0 771.5Q239.9 751.4 239.9 714.6Q239.9 680.5 216.5 659Q193.2 637.5 153.0 637.5Z"/><path transform="translate(919 0)" d="M71.2 0V528.9H207.3L211.2 420.9L183.4 408.9Q193.8 445.1 222.6 474.6Q251.4 504.1 291.4 522.0Q331.4 539.9 374.6 539.9Q434.6 539.9 475.4 515.8Q516.2 491.7 536.8 443.5Q557.3 395.3 557.3 323.9V0H415.4V313Q415.4 349.1 405.4 372.9Q395.3 396.8 374.6 408.1Q353.9 419.5 323.9 418.3Q299.7 418.3 279.6 410.7Q259.4 403.2 244.6 389.3Q229.8 375.4 221.5 357.4Q213.1 339.3 213.1 318V0H142.7Q119.9 0 102.1 0Q84.2 0 71.2 0Z"/><path transform="translate(1541 0)" d="M71.2 0V528.9H207.3L211.2 420.9L183.4 408.9Q193.8 445.1 222.6 474.6Q251.4 504.1 291.4 522.0Q331.4 539.9 374.6 539.9Q434.6 539.9 475.4 515.8Q516.2 491.7 536.8 443.5Q557.3 395.3 557.3 323.9V0H415.4V313Q415.4 349.1 405.4 372.9Q395.3 396.8 374.6 408.1Q353.9 419.5 323.9 418.3Q299.7 418.3 279.6 410.7Q259.4 403.2 244.6 389.3Q229.8 375.4 221.5 357.4Q213.1 339.3 213.1 318V0H142.7Q119.9 0 102.1 0Q84.2 0 71.2 0Z"/><path transform="translate(2163 0)" d="M268.9 -9.6Q203.2 -9.6 150.2 26.2Q97.3 62 66.1 124.2Q34.9 186.4 34.9 265.6Q34.9 345.7 66.2 407.6Q97.6 469.5 151.9 504.7Q206.2 539.9 275.2 539.9Q314.3 539.9 346.7 528.7Q379.2 517.4 403.7 497.3Q428.2 477.2 444.9 450.9Q461.6 424.7 468.7 394.6L438.7 399.9V528.9H579.7V0H436.8V127.3L468.9 130.1Q461.4 102.3 443.3 77.0Q425.2 51.7 398.4 32.4Q371.7 13.2 338.9 1.8Q306.2 -9.6 268.9 -9.6ZM308.0 112.6Q348 112.6 378.0 131.7Q407.9 150.8 424.6 185.3Q441.2 219.8 441.2 265.6Q441.2 310.7 424.6 345.1Q407.9 379.4 378.0 398.6Q348 417.7 308.0 417.7Q268.6 417.7 239.1 398.6Q209.7 379.4 193.1 345.1Q176.4 310.7 176.4 265.6Q176.4 219.8 193.1 185.3Q209.7 150.8 239.1 131.7Q268.6 112.6 308.0 112.6Z"/>', WORD_ADV = 2814, WORD_CAP = 700;
+
+  var WORDS = { finna: { d: WORD_D, adv: WORD_ADV, label: 'Finna' } };
+
+  /* ── documents ──────────────────────────────────────────────────────────── */
+  function doc(vb, w, h, colour, inner, label) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" width="' + n(w) +
+           '" height="' + n(h) + '" fill="none" role="img" aria-label="' + (label || 'Finna') + '">' +
+           '<g color="' + colour + '">' + inner + '</g></svg>';
+  }
+  function markDoc(set, step, colour, px) {
+    return { svg: doc(VB, px, px, colour, SETS[set][step]), w: px, h: px };
+  }
+  /* TRACKING. The outlines carry plain advances; this shifts each glyph left by a stated
+     amount of the em, so the name closes up a little. Negative tightens. */
+  var TRACK = -0.025;
+  function trackedWord(d) {
+    var i = -1;
+    return (d || WORD_D).replace(/translate\((-?[\d.]+) 0\)/g, function (m, x) {
+      i++; return 'translate(' + n(parseFloat(x) + i * TRACK * 1000) + ' 0)';
+    });
+  }
+  /* The logo wordmark: mark beside the name. The STACKED variant (mark above the name) was
+     removed on 7 Sep 2026 — §01 has been six side-by-side logo wordmarks since the morning and
+     nothing had called mode 'v' since, so half this function was drawing a shape the page
+     no longer has. Beside the name the mark carries more, so the cap is 0.50 of it. */
+  function lockDoc(set, colour, M, word) {
+    word = word || WORDS.finna;
+    var k = M / 50.5, cap = 0.50 * M, sc = cap / WORD_CAP;
+    var wW = (word.adv + 4 * TRACK * 1000) * sc, gap = 0.26 * M;
+    var w = M + gap + wW, h = M;
+    var mark = '<g transform="scale(' + n(k) + ') translate(-38.75,-38.75)">' + SETS[set].l + '</g>';
+    var wt = 'translate(' + n(M + gap) + ',' + n(M/2 + cap/2) + ') scale(' + n(sc) + ',' + n(-sc) + ')';
+    return { svg: doc('0 0 ' + n(w) + ' ' + n(h), w, h, colour,
+                      mark + '<g fill="currentColor" transform="' + wt + '">' +
+                      trackedWord(word.d) + '</g>', word.label),
+             w: w, h: h };
+  }
+
+  /* ── downloads. SVG as written; PNG on a transparent background. ─────────── */
+  function save(name, blob) {
+    var u = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+  }
+  function savePNG(name, d, long) {
+    var sc = long / Math.max(d.w, d.h), w = Math.round(d.w * sc), h = Math.round(d.h * sc);
+    var img = new Image();
+    img.onload = function () {
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var x = c.getContext('2d'); x.clearRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+      c.toBlob(function (b) { save(name + '.png', b); }, 'image/png');
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(d.svg);
+  }
+  function buttons(host, name, build, cls) {
+    if (!host) return;
+    var row = document.createElement('div');
+    row.className = 'dlb' + (cls ? ' ' + cls : '');
+    [['SVG', function () { save(name + '.svg', new Blob([build(1024).svg],
+        { type: 'image/svg+xml;charset=utf-8' })); }],
+     ['PNG', function () { savePNG(name, build(1024), 1024); }]].forEach(function (b) {
+      var el = document.createElement('button');
+      el.type = 'button'; el.textContent = b[0];
+      el.setAttribute('aria-label', b[0] + ' \u2014 ' + name);
+      el.addEventListener('click', b[1]);
+      row.appendChild(el);
+    });
+    host.appendChild(row);
+  }
+
+  /* ── on the page ────────────────────────────────────────────────────────── */
+  var RUNGS = ['l', 'm', 's', 'xs'];
+  var NAME = { l:'Full', m:'Thicker', s:'One ring', xs:'Core' };
+  function stepFor(px) { return px >= 48 ? 'l' : px >= 32 ? 'm' : px >= 20 ? 's' : 'xs'; }
+
+  function responsive(set) {
+    var g = '';
+    RUNGS.forEach(function (k) { g += '<g data-step="' + k + '">' + SETS[set][k] + '</g>'; });
+    return '<svg viewBox="' + VB + '" fill="none" role="img" aria-label="Finna">' + g + '</svg>';
+  }
+  function still(set, step, px) {
+    return '<span style="line-height:0;display:inline-block;width:' + px + 'px">' +
+           '<svg viewBox="' + VB + '" fill="none" aria-hidden="true" ' +
+           'style="width:100%;height:auto;display:block">' + SETS[set][step] + '</svg></span>';
+  }
+  function put(id, html) { var e = document.getElementById(id); if (e) e.innerHTML = html; }
+  function host(id) { var e = document.getElementById(id); return e && e.parentNode; }
+
+  ['barmark','t1','t2','t3','t4','t5'].forEach(function (id) { put(id, responsive('solid')); });
+  put('big1', responsive('solid')); put('big2', responsive('solid'));
+
+  /* 01 · the logo — wordmarks drawn from the outlines */
+  /* id · core · colour · size · file name · what to call it */
+  /* id · core · colour · size · file name · what to call it · whose name */
+  [['lk1', 'solid', W,  220, 'finna-logo-wordmark-white', 'Filled centre', 'finna'],
+   ['lk2', 'solid', BK, 220, 'finna-logo-wordmark-dark',  'Filled centre', 'finna'],
+  ].forEach(function (r) {
+    /* Catalogue previews and downloadable logo files are static. */
+    var wd = WORDS[r[6]];
+    var d = lockDoc(r[1], r[2], r[3], wd);
+    put(r[0], '<span style="line-height:0;display:inline-block;width:' + n(d.w) + 'px">' +
+              d.svg.replace('<svg ', '<svg style="width:100%;height:auto;display:block" ') + '</span>');
+    var box = document.getElementById(r[0]);
+    var open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'logo-open';
+    open.setAttribute('aria-label', 'Full screen — ' + (r[6] === 'finna' ? 'Finna' : 'Freya') + (r[2] === W ? ', white logo' : ', black logo'));
+    open.setAttribute('aria-haspopup', 'dialog');
+    open.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>';
+    box.appendChild(open);
+    var viewer = document.createElement('dialog');
+    viewer.className = 'logo-viewer';
+    viewer.setAttribute('aria-label', (r[6] === 'finna' ? 'Finna' : 'Freya') + ' logo full screen');
+    viewer.setAttribute('data-ground', r[2] === W ? 'dark' : 'light');
+    viewer.innerHTML = d.svg + '<button type="button" class="logo-close" aria-label="Close full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>';
+    box.appendChild(viewer);
+    open.addEventListener('click', function () { viewer.showModal(); viewer.querySelector('button').focus(); });
+    viewer.querySelector('button').addEventListener('click', function () { viewer.close(); });
+    viewer.addEventListener('close', function () { open.focus(); });
+    if (r[6] === 'freya') box.insertAdjacentHTML('beforeend', '<span class="lk-c">' + r[5] + '</span>');
+    buttons(box, r[4], (function (set, colour, word) {
+      return function (px) { return lockDoc(set, colour, px * 0.5, word); };
+    })(r[1], r[2], wd));
+  });
+
+  /* 02 · the mark */
+  buttons(host('big1'), 'finna-mark-white', function (px) { return markDoc('solid', 'l', W, px); });
+  /* THE DARK MARK IS TRUE BLACK (Rose, 12 Sep 2026). It was drawn in --text, a very dark
+     green, which read as green against a dark ground; it takes BK, the same true black
+     the logo wordmark's dark download already uses. */
+  buttons(host('big2'), 'finna-mark-dark',  function (px) { return markDoc('solid', 'l', BK, px); });
+
+  /* 03 · the detail ladder */
+  var LADDER = [
+    ['Full',     '48px and up', 'l',  'Four rings, wall 1.5, the shared shape filled. Nine crossings.', 'finna-mark-full-white'],
+    ['Thicker',  '32 \u2013 47px', 'm',  'The same drawing with the wall at 2.6, so the lines survive.', 'finna-mark-thicker-white'],
+    ['One ring', '20 \u2013 31px', 's',  'The four rings become the one circle they sit inside.', 'finna-mark-onering-white'],
+    ['Core',     'under 20px',  'xs', 'The shape all four rings share, opened up to fill the box.', 'finna-mark-core-white']
+  ];
+  var ladderEl = document.getElementById('ladder');
+  if (ladderEl) {
+    ladderEl.innerHTML = LADDER.map(function (r) {
+      return '<div class="step"><div class="art">' + still('solid', r[2], 108) + '</div>' +
+             '<div class="meta"><p class="nm">' + r[0] + '</p><p class="rl">' + r[1] + '</p>' +
+             '</div></div>';   /* the caption line is gone (Rose, 10 Sep 2026): the drawing
+                                and its size range say it. r[3] stays in the table as the
+                                note for whoever edits this. */
+    }).join('');
+    ladderEl.querySelectorAll('.step .art').forEach(function (art, i) {
+      buttons(art, LADDER[i][4], (function (step) {
+        return function (px) { return markDoc('solid', step, W, px); };
+      })(LADDER[i][2]));
+    });
+  }
+
+  /* 04 · it steps down by itself */
+  put('live', [96, 64, 48, 32, 24, 18, 16].map(function (px) {
+    return '<div class="cell"><span class="fm" style="width:' + px + 'px">' + responsive('solid') +
+           '</span><span class="lbl">' + px + 'px</span>' +
+           '<span class="tag">' + NAME[stepFor(px)] + '</span></div>';
+  }).join(''));
+
+  /* ── the ids ────────────────────────────────────────────────────────────── */
+  function tag(el, id) { if (el) el.setAttribute('data-el', id); }
+  function tagAll(sel, prefix, root) {
+    (root || document).querySelectorAll(sel).forEach(function (el, i) {
+      tag(el, prefix + '-' + ('0' + (i + 1)).slice(-2));
+    });
+  }
+  tag(host('big1'), 'MK-01'); tag(host('big2'), 'MK-02');
+  document.querySelectorAll('#ladder .step .art').forEach(function (el, i) {
+    tag(el, 'LD-0' + (i + 1));
+  });
+  tag(document.getElementById('live'), 'ST-01');
+  tag(document.querySelector('.bar'), 'IP-01');
+  document.querySelectorAll('.tiles > div').forEach(function (el, i) { tag(el, 'IP-0' + (i + 2)); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Lucide 1.39.0 — ISC — https://lucide.dev
+Vendored file by file by build/icons.py --pull. The roster is ICONS in brand/source.py.
+These files are the originals, untouched; the brand versions (stroke 1.75px,
+currentColor) are generated into brand/icons.json by brand/generate.py.

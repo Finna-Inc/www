@@ -1,0 +1,407 @@
+/* COLOURS ARE TOKENS HERE TOO (Rose, 13 Sep 2026: "make all the colors in the color
+   palette tokens"). Ten raw hexes were sitting in this file, and two of them — #1A302A
+   and #E4E6E5 — were the values the neutral text ramp replaced on the morning of the
+   13th, so the chrome was quietly a version behind the system it belongs to. The two
+   nav greys had no token at all: on the dark bar the estate writes white-alpha, and on
+   the white one the ramp already has the rung. */
+/* ══ FINNA ESTATE NAV ═══════════════════════════════════════════════════════════════
+   ONE navigation for every page in design/. Generated from the PAGES table in nav.js,
+   so the estate cannot drift into five slightly-different navigations. Adding a page
+   is one line there.
+
+   Structure borrowed from the Upteko navigation bar; the skin is Finna's own — paper and
+   Gran, flat as print (R4), no cast shadow. Gran marks WHERE YOU ARE and is spent on
+   nothing else in the bar.
+
+   Two lines in any page:
+       <link rel="stylesheet" href="../chrome/nav.css">
+       <nav class="fn-bar" data-nav="landing" data-root=".."></nav>
+       <script src="../chrome/nav.js"></script>
+   ═══════════════════════════════════════════════════════════════════════════════════ */
+
+/* scroll padding is MEASURED by nav.js (--fn-chrome), not guessed here */
+
+/* THE TWO NAVIGATION COLOURS LIVE ON THE ROOT, not on the bar. The section rail is a
+   SIBLING of the bar, so anything declared on .fn-bar never reaches it — which is exactly
+   how the rail kept the dark-theme grey on the white theme and measured 2.2:1 against a
+   near-white rail. Declared here, the bar and the rail cannot disagree.
+   Grey at rest, the primary green on hover, each in the form the system prescribes for its
+   ground: tokens.css says --primary-24 (var(--primary-24)) is "primary-coloured text on the dark
+   background", and the primary proper (var(--primary)) is the one for white. Measured: 8.3:1 and
+   13.8:1 on the dark bar, 7.0:1 and 6.6:1 on the white one. */
+html{--nav-grey:rgba(255,255,255,.66);--nav-hover:var(--primary-24);--nav-chip-bg:var(--primary);--nav-chip-fg:var(--white);--nav-chip-bg-hover:var(--primary-hover);
+     /* the TOP BAR's own pair (Rose, 10 Sep 2026), separate from the rail's: white at
+        rest, FIERY on hover (Rose, 11 Sep 2026) — var(--warning), the warning colour. The rail
+        below keeps its own grey → mint. */
+     --nav-item:var(--white);--nav-item-hover:var(--warning);--nav-item-current:var(--warning);--nav-mark-hover:var(--primary)}
+html[data-theme="light"]{--nav-grey:var(--text-secondary);--nav-hover:var(--primary);--nav-chip-bg:var(--primary);--nav-chip-fg:var(--white);--nav-chip-bg-hover:var(--primary-hover);
+     /* on the white bar white would vanish, so rest is the text colour; hover is the
+        FIERY on hover here too (Rose, 11 Sep 2026) — the same var(--warning) on both grounds,
+        one hover colour for the bar. */
+     --nav-item:var(--text);--nav-item-hover:var(--warning);--nav-item-current:var(--warning);--nav-mark-hover:var(--primary)}
+
+.fn-bar{
+  --nav-ink:var(--white);
+  --nav-line:rgba(255,255,255,.16); --nav-muted:rgba(255,255,255,.72);
+  --nav-app:'Lexend Variable',ui-monospace,'SF Mono',monospace;
+  /* --nav-text was declared here and never referenced — removed 7 Sep 2026. */
+
+  /* fixed, inset from every edge, and centred on the same measure as the pages */
+  position:fixed;top:14px;left:20px;right:20px;z-index:1000;
+  max-width:1240px;margin:0 auto;
+  height:72px;display:flex;align-items:center;gap:20px;padding:0 16px 0 22px;
+  border-radius:20px;border:0;
+  background:rgba(0,0,0,.70);
+  backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  font-family:var(--nav-app);-webkit-font-smoothing:antialiased;
+}
+.fn-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--nav-ink);flex:0 0 auto}
+/* 48px — the ladder's FULL rung (Rose, 11 Sep 2026). The mark's 1.5 wall is only legal
+   from 48px up, so the bar now carries the drawing the system prescribes at its size. */
+.fn-brand svg{display:block;width:48px;height:48px;flex:0 0 auto;color:inherit}
+
+/* ── THE MARK DRAWS ITSELF (Rose, 11 Sep 2026) ──────────────────────────────────
+   ONE DIRECTION, NEVER REVERSING (Rose, 11 Sep 2026). The stroke draws OUT — the tail
+   leaves the start point and runs round until the ring is empty — and then draws back IN
+   behind it, still travelling the same way. Two passes, and the second one closes the ring,
+   so the gesture always ends where it began: whole.
+
+   The mechanism: r 16.5 → circumference 103.67, rounded to 104. The dash pattern is one
+   dash and one gap, each a whole ring long, so the pattern repeats every 208. Offset 0 is
+   the ring whole; sliding the offset to -208 runs the gap past it and brings the dash back
+   round. Because it only ever slides one way, there is no moment where the line changes
+   its mind — which is what the retract-and-redraw version did.
+
+   Every ten seconds it plays this once and then sits still. Hovering loops it for as long
+   as the pointer is there, and takes the mark to the primary green. */
+.fn-brand svg circle{stroke-dasharray:104 104;stroke-dashoffset:0}
+.fn-brand svg path{transform-box:fill-box;transform-origin:center}
+
+/* one pass out and one pass back in — 208 is the dash pattern's full period */
+@keyframes fn-mark-pass{from{stroke-dashoffset:0} to{stroke-dashoffset:-208}}
+
+/* the ten-second cycle: 2.8s of travel, then 7.2s of stillness */
+@keyframes fn-mark-cycle{
+  0%{stroke-dashoffset:0} 28%{stroke-dashoffset:-208} 100%{stroke-dashoffset:-208}
+}
+/* THE CENTRE WAITS FOR THE RINGS. It leaves as they open and does not come back until
+   they have closed again at 28% — the shared shape cannot exist before the circles cut it. */
+@keyframes fn-mark-core{
+  0%{opacity:1} 6%{opacity:0} 28%{opacity:0} 34%{opacity:1} 100%{opacity:1}
+}
+.fn-brand svg circle{animation:fn-mark-cycle 10s cubic-bezier(.45,0,.3,1) infinite}
+/* the rings answer in order rather than as one object */
+.fn-brand svg circle:nth-of-type(2){animation-delay:.09s}
+.fn-brand svg circle:nth-of-type(3){animation-delay:.18s}
+.fn-brand svg circle:nth-of-type(4){animation-delay:.27s}
+.fn-brand svg path{animation:fn-mark-core 10s ease-in-out infinite}
+
+/* AND IT GOES FIERY WHILE IT DRAWS — the colour arrives with the first pass and leaves
+   once the rings are whole again. It lives on the <svg>, not on the link, so the hover
+   rule below can switch it off and take over. */
+@keyframes fn-mark-fiery{
+  0%{color:var(--nav-ink)} 8%{color:var(--warning)} 28%{color:var(--warning)}
+  38%{color:var(--nav-ink)} 100%{color:var(--nav-ink)}
+}
+.fn-brand svg{animation:fn-mark-fiery 10s ease-in-out infinite}
+
+/* HOVER: the same pass, looping for as long as the pointer is held, at an even speed —
+   a loop that eases in and out would stutter at the seam. The mark takes the primary
+   green, and the centre stays down for the whole hover: the rings are only whole for a
+   single frame between passes, and a centre blinking there would read as a fault. */
+.fn-brand{color:var(--nav-ink);transition:color 300ms ease}
+.fn-brand:hover{color:var(--nav-mark-hover,var(--primary))}
+.fn-brand:hover svg{animation:none;color:var(--nav-mark-hover,var(--primary))}
+.fn-brand:hover svg circle{animation:fn-mark-pass 2.4s linear infinite}
+.fn-brand:hover svg circle:nth-of-type(2){animation-delay:.09s}
+.fn-brand:hover svg circle:nth-of-type(3){animation-delay:.18s}
+.fn-brand:hover svg circle:nth-of-type(4){animation-delay:.27s}
+@keyframes fn-mark-core-hold{0%{opacity:1} 22%{opacity:0} 100%{opacity:0}}
+.fn-brand:hover svg path{animation:fn-mark-core-hold .8s ease-in-out both}
+
+/* A MARK THAT REDRAWS ITSELF IS MOTION, AND MOTION IS OPTIONAL. */
+@media (prefers-reduced-motion:reduce){
+  .fn-brand svg,.fn-brand svg circle,.fn-brand svg path,
+  .fn-brand:hover svg circle,.fn-brand:hover svg path{animation:none}
+}
+
+/* EVERY R&D page carries a rail under the bar, and that rail starts at the left margin.
+   Centring the bar's own items above it read as two navigations that could not agree, so
+   the items start at the left on all of them (Rose, 3 Sep; extended to the portal 5 Sep). */
+.fn-links{display:flex;align-items:center;gap:30px;margin:0 auto 0 0}
+/* the items are set the way the SITE's navigation bar sets them (landing/site.css
+   .nav-links, Rose 5 Sep): 16px Schibsted at normal weight and tracking, 30px apart,
+   white at 90%. The uppercase mono chips this bar used to wear read as a second, louder
+   navigation stacked on the rail below it. */
+:is(.fn-links,.fn-misc-panel) a,.fn-misc-toggle{
+  font-family:'Lexend Variable','Helvetica Neue',Arial,sans-serif;
+  /* WHITE AND LIGHT (Rose, 10 Sep 2026): 300 rather than 400, and white rather than the
+     grey. Heavier and larger than the first pass (Rose, 10 Sep 2026): 500 at 18px. */
+  display:inline-flex;align-items:center;   /* the chip and the icon centre on the label
+                                              instead of hanging off its baseline */
+  /* SMALLER AND IN CAPITALS (Rose, 11 Sep 2026): 14px at 500, uppercase with .08em
+     tracking. Caps set at the old 18px would have shouted; at 14px the bar reads as a
+     label row above the document rather than a second headline. Tracking is not
+     decoration — capitals set at normal tracking close up and stop being scannable. */
+  font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+  color:var(--nav-item,var(--white));padding:6px 0;border-radius:0;white-space:nowrap;
+  /* FOUR SECONDS to fade back (Rose, 10 Sep 2026 — was three). The two transitions are
+     lopsided on purpose:
+     arriving is quick so the hover feels answered, leaving is slow so a trail of where you
+     have just been stays readable. The slow one belongs HERE, on the base rule — that is
+     the state being transitioned TO on mouse-out. box-shadow keeps its own 140ms. */
+  transition:color 4s ease,box-shadow 140ms;
+}
+/* GREY AT REST, THE PRIMARY GREEN ON HOVER (Rose, 7 Sep — this replaces the gold). The
+   green is taken in the form the system itself prescribes for each ground: tokens.css says
+   --primary-24 (var(--primary-24)) is "primary-coloured text on the dark background", and the
+   primary proper (var(--primary)) is the one for white. Measured: grey 8.3:1 and green 13.8:1 on
+   the dark bar; 7.0:1 and 6.6:1 on the white one. The plain primary on the dark bar is
+   3.0:1, which is why it is not used there.
+   Arriving is quick, leaving takes three seconds — the lopsided pair Rose asked for, with
+   the slow half on the base rule because that is the state transitioned TO on mouse-out. */
+/* HOVER IS FIERY (Rose, 11 Sep 2026) — var(--warning), the same on both grounds. */
+:is(.fn-links,.fn-misc-panel) a:hover{color:var(--nav-item-hover,rgba(255,255,255,.66));background:transparent;transition:color 120ms ease}
+:is(.fn-links,.fn-misc-panel) a .ic{width:16px;height:16px;display:inline-block;vertical-align:-3px;margin-left:5px}
+/* the bar is MONOCHROME (Rose, 3 Sep): the current page is marked by a white chip,
+   not a mint one, and focus and the section underline are white too. Colour on the
+   navigation bar competed with the colour being documented underneath it. */
+/* THE CURRENT PAGE IS MARKED BY COLOUR ALONE (Rose, 11 Sep 2026). The underline under the
+   middle of the label is gone: the page you are on is Fiery, everything else is the rest
+   colour. One mark, not two. */
+:is(.fn-links,.fn-misc-panel) a[aria-current="page"]{background:transparent;
+  color:var(--nav-item-current,var(--warning));position:relative;box-shadow:none}
+/* the current item answers too — [aria-current] outranks :hover on its own, so the hover
+   has to be stated again at the same weight or the page you are on never answers */
+:is(.fn-links,.fn-misc-panel) a[aria-current="page"]:hover{color:var(--nav-item-current,var(--warning));transition:color 120ms ease}
+.fn-sections .links a.on:hover{color:var(--nav-hover,var(--primary-24));transition:color 120ms ease}
+/* The Lab's purple is WITHDRAWN (Rose, 7 Sep: "make all topbar menu text grey"). It was
+   the one coloured item in the bar since 3 Sep; every item shares one colour and one
+   hover, and the current page is marked by Fiery alone (Rose, 11 Sep 2026). */
+.fn-slot{flex:0 0 auto;display:flex;align-items:center;gap:10px}
+.fn-bar a:focus-visible,.fn-bar button:focus-visible{outline:2px solid var(--nav-ink);outline-offset:2px}
+.fn-spacer{height:102px}
+
+/* ── theme switch, rendered into the bar for pages that opt in with
+      <body data-theme-switch>. Both cells always visible, the live one lit —
+      a control that hides its other half makes you click to find out. ── */
+.fn-theme{display:inline-flex;border:1px solid var(--nav-line);border-radius:6px;overflow:hidden}
+.fn-theme button{
+  display:grid;place-items:center;width:40px;height:34px;cursor:pointer;
+  background:transparent;border:0;color:var(--nav-muted);
+  transition:background 140ms,color 140ms;
+}
+.fn-theme button:hover{color:var(--nav-ink);background:var(--nav-line)}
+.fn-theme button[aria-pressed="true"]{background:var(--nav-line);color:var(--nav-ink)}
+.fn-theme svg{width:16px;height:16px;display:block}
+
+/* MOBILE PASS (REV 40, Esben + design team): the links used to VANISH under 820px,
+   leaving the bar with no navigation at all. Now the row stays and scrolls sideways
+   inside itself, with a fade telling you there is more.
+   SEVEN ITEMS (15 Oct 2026, Old Brand System joined the bar): the row needs about 1280px
+   now, so it scrolls inside itself below 1300px rather than pushing the theme key off the
+   edge — on a laptop as well as a phone. */
+@media (max-width:1300px){
+  .fn-links{overflow-x:auto;flex-wrap:nowrap;gap:22px;min-width:0;
+    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+    mask-image:linear-gradient(90deg,#000 88%,transparent);
+    -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .fn-links::-webkit-scrollbar{display:none}
+  :is(.fn-links,.fn-misc-panel) a{white-space:nowrap}
+}
+
+
+/* ── flush: the full-width shape, for a page that wants the bar hard against the top
+      edge with a section rail tucked under it, no gap. Opt in per page with
+      <nav class="fn-bar" data-shape="flush">. The page supplies the colours. ── */
+/* the flush bar's BACKGROUND is full width, but its ITEMS sit on the page's own measure —
+   the same start as the section rail under it and the masthead under that, so the three
+   left edges agree (Rose, 5 Sep). Below the measure it falls back to the plain gutter.
+   --maxw and --gutter come from the page's role layer (build/portal.css). */
+.fn-bar[data-shape="flush"]{position:fixed;top:0;left:0;right:0;max-width:none;margin:0;
+  height:76px;border-radius:0;border-bottom:1px solid rgba(255,255,255,.10);
+  padding:0 max(var(--gutter,clamp(20px,5vw,64px)),
+                calc((100% - var(--maxw,1280px)) / 2 + var(--gutter,clamp(20px,5vw,64px))))}
+.fn-bar[data-shape="flush"] + .fn-spacer{height:76px}
+
+/* ── the BETA chip ──
+   A page that is usable but not finished. Green — the brand colour — and round, because a
+   tag is not a link and must not read as one. On the brand green with white on it, on both grounds, and it
+   rides 4px above the label's centre. Remove `isBeta` from the entry in nav.js when the page
+   leaves beta; nothing else has to change. */
+:is(.fn-links,.fn-misc-panel) a .fn-beta{
+  display:inline-flex;align-items:center;flex:none;
+  margin-left:9px;padding:4px 9px;border-radius:999px;
+  position:relative;top:-4px;   /* riding 4px above the label (Rose, 10 Sep 2026) */
+  background:var(--nav-chip-bg,var(--primary));color:var(--nav-chip-fg,var(--white));
+  font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  line-height:1;
+}
+:is(.fn-links,.fn-misc-panel) a:hover .fn-beta{background:var(--nav-chip-bg-hover,var(--primary-hover))}
+
+/* ── light mode: a WHITE bar, black words, black mark (Rose, 6 Sep) ──
+   The frosted rgba(0,0,0,.70) recipe is the DARK theme's. On the light theme the bar
+   turns over completely: a near-solid white band, the text colour for every word and for
+   the mark, and a hairline instead of the lit top edge. */
+html[data-theme="light"] .fn-bar{
+  --nav-ink:var(--text);
+  --nav-muted:rgba(44,44,44,.66);
+  --nav-line:rgba(44,44,44,.16);
+  background:rgba(255,255,255,.94);
+  color:var(--text);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 10px 30px rgba(44,44,44,.06);
+}
+
+/* ── the section rail: one sticky row under the bar, for pages that ask with
+      <nav class="fn-sections"></nav>. Built by nav.js from the page's own sections.
+      Colours are the page's role tokens, so it follows the page's theme; the
+      fallbacks are for a page that has no role layer at all. ── */
+.fn-sections{position:sticky;top:var(--fn-bar-bottom,58px);z-index:100;
+  background:linear-gradient(120deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.02) 34%,
+             rgba(255,255,255,0) 60%),var(--navbg,rgba(13,35,27,.58));
+  backdrop-filter:blur(20px) saturate(1.5) brightness(1.12);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5) brightness(1.12);
+  border-bottom:1px solid var(--line,rgba(255,255,255,.12));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.fn-sections .bar{max-width:var(--maxw,1280px);margin:0 auto;
+  padding:8px var(--gutter,clamp(20px,5vw,64px));display:flex;align-items:center;gap:16px}
+/* the rail's items carry 9px of their own side padding for their hover, which pushed the
+   first label 9px LEFT of the mark and the page's measure. Pulling the row back by that
+   9px puts the first word on the same edge as everything else (Rose, 11 Sep 2026). */
+.fn-sections .links{flex:1;min-width:0;display:flex;gap:1px;overflow-x:auto;margin-left:-9px;
+  scrollbar-width:none;-ms-overflow-style:none;margin-left:-9px}
+.fn-sections .links::-webkit-scrollbar{display:none}
+/* Rose, 2 Sep: thirteen sections in one row — smaller, closer, and at full strength rather
+   than the secondary colour. --fg is white on the dark theme and the text colour on the light
+   one, so the row reads as white where it is dark without going invisible on white. */
+.fn-sections .links a{font:500 13px/1.4 'Lexend Variable','Helvetica Neue',Arial,sans-serif;
+  color:var(--nav-grey,rgba(255,255,255,.66));text-decoration:none;padding:7px 9px;
+  border-radius:var(--r-chip,8px);white-space:nowrap;position:relative;
+  transition:color 120ms,background 120ms}
+.fn-sections .links a{transition:color 3s ease}
+.fn-sections .links a:hover{color:var(--nav-hover,var(--primary-24));background:transparent;transition:color 120ms ease}
+/* the section you are in is the one item at full strength, and its underline says so */
+.fn-sections .links a.on{color:var(--fg,var(--text,var(--white)))}
+.fn-sections .links a.on::after{content:'';position:absolute;left:9px;right:9px;bottom:1px;
+  height:2px;border-radius:2px;background:var(--white)}
+.fn-sections .links a:focus-visible{outline:2px solid var(--white);outline-offset:2px}
+@media (max-width:760px){.fn-sections .bar{padding:6px var(--gutter,20px)}}
+
+/* ── the decrypt (vendor/cipher.js) ──
+   The version chip decrypts on hover: the line scrambles, then locks left to right into the
+   real text and stays readable. Each character is its own span; a scrambled one wears .cx and
+   the page's --cipher colour. Tabular figures and a fixed advance keep the line from twitching
+   as characters change. */
+.rev-chip span.cw{display:inline;white-space:pre-wrap}                     /* one wrapper per text run, so flex parents still see one child */
+.rev-chip span[data-c]{display:inline;font-variant-numeric:tabular-nums}   /* the chips style their own child spans as blocks — a character is not one */
+.rev-chip .cx{color:var(--cipher,var(--gold))}
+html[data-theme="light"] .fn-bar{--nav-new-fg:var(--white)}
+
+/* touch targets (REV 40): hit areas clear the 48px touch rule; the drawings stay. */
+@media (pointer:coarse){
+  .fn-theme button{position:relative}
+  .fn-theme button::after{content:"";position:absolute;inset:-7px 0}  /* no sideways halo between the two cells */
+  .fn-theme button:first-child::after{left:-6px}
+  .fn-theme button:last-child::after{right:-6px}
+  .fn-sections .links a{padding-block:14px}
+  .fn-brand{position:relative}
+  .fn-brand::after{content:"";position:absolute;inset:-8px}
+}
+/* the section rail already scrolls; on touch the same fade says so */
+@media (max-width:760px){
+  .fn-sections .links{mask-image:linear-gradient(90deg,#000 88%,transparent);
+    -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+}
+
+/* Misc is a disclosure containing ordinary navigation links. */
+.fn-misc-toggle{background:none;border:0;cursor:pointer;flex:none}
+.fn-misc-toggle::after{content:' ▾';margin-left:var(--space-2)}
+.fn-misc-toggle:hover,.fn-misc-toggle.is-current{color:var(--nav-item-current)}
+.fn-misc-panel{position:absolute;top:100%;width:max-content;max-width:100%;
+  padding:var(--space-3);background:var(--black);border:1px solid var(--border);
+  border-radius:var(--r-card);display:flex;flex-direction:column;gap:var(--space-2)}
+.fn-misc-panel[hidden]{display:none}
+.fn-misc-panel a{padding:var(--space-3);min-height:var(--space-7)}
+.fn-misc-panel a .fn-beta{top:0}
+@media(prefers-reduced-motion:reduce){.fn-misc-toggle,.fn-misc-panel a{transition:none}}
+
+html[data-theme="light"] .fn-misc-panel{background:var(--white)}
+
+.fn-links a.fn-versioned{flex-direction:row;align-items:center;gap:var(--space-2)}
+.fn-revision{font-size:var(--text-label);line-height:1;letter-spacing:normal;
+  color:var(--nav-item);border:1px solid var(--nav-line);border-radius:var(--r-chip);
+  padding:var(--space-1) var(--space-2);opacity:.7}
+
+/* Branded section disclosure: ordinary links, no native select. */
+.fn-sections{border:0;box-shadow:none}
+.fn-section-picker{width:100%;max-width:60ch;position:relative}
+.fn-section-toggle{display:flex;align-items:center;gap:var(--space-3);cursor:pointer;list-style:none;width:fit-content;border-radius:var(--r-chip);padding:var(--space-2) var(--space-3);color:var(--fg,var(--nav-item));font-size:var(--text-label)}
+.fn-section-toggle::-webkit-details-marker{display:none}
+.fn-section-label{color:var(--mut,var(--nav-grey))}
+.fn-section-current{font-weight:var(--weight-label)}
+.fn-section-chevron{margin-left:var(--space-2)}
+.fn-section-picker[open] .fn-section-chevron{transform:rotate(180deg)}
+.fn-section-panel{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2);padding:var(--space-3);background:var(--card,var(--black));border-radius:var(--r-card);box-shadow:0 var(--space-3) var(--space-5) rgba(0,0,0,.2);max-height:60vh;overflow:auto}
+.fn-section-panel a{padding:var(--space-3);color:var(--fg,var(--nav-item));font-size:var(--text-label);text-decoration:none;border:0;border-radius:var(--r-chip)}
+.fn-section-panel a:hover,.fn-section-panel a[aria-current]{background:var(--card2,var(--nav-line))}
+.fn-section-toggle:focus,.fn-section-panel a:focus{outline:none}
+.fn-section-toggle:focus-visible,.fn-section-panel a:focus-visible{background:var(--card2,var(--nav-line));text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+.fn-revision,.fn-misc-panel{border:0}
+@media(max-width:600px){.fn-section-panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* The Brand System interface is monochrome; colour specimens keep their own tokens. */
+html:has(.fn-bar[data-nav="brand2"]){
+  --nav-item:var(--fg);--nav-item-hover:var(--fg);--nav-item-current:var(--fg);
+  --nav-mark-hover:var(--fg);--nav-hover:var(--fg);
+  --nav-chip-bg:var(--fg);--nav-chip-fg:var(--bg);--nav-chip-bg-hover:var(--fg)
+}
+.fn-bar[data-nav="brand2"] .fn-brand svg,
+.fn-bar[data-nav="brand2"] .fn-brand svg :is(circle,path){animation:none}
+.fn-bar[data-nav="brand2"] .fn-brand{color:var(--nav-ink);transition:none}
+.fn-bar[data-nav="brand2"] .fn-brand svg circle{stroke-dasharray:none}
+html:has(.fn-bar[data-nav="brand2"]) :is(.fn-links,.fn-misc-panel) a:hover,
+html:has(.fn-bar[data-nav="brand2"]) .fn-misc-toggle:hover{
+  text-decoration:underline;text-underline-offset:.3em
+}
+html:has(.fn-bar[data-nav="brand2"]) .fn-sections .links a:focus-visible{outline-color:var(--fg)}
+
+/* Keep the intentionally long button specimen inside the guide canvas on phones. */
+html:has(.fn-bar[data-nav="brand2"]) .k-sizes .k-wide{
+  max-width:100%;min-width:0;overflow-x:auto;justify-content:flex-start;
+  padding-block:var(--space-2)
+}
+html:has(.fn-bar[data-nav="brand2"]) .k-sizes .k-wide .key{flex-shrink:0}
+
+/* Keep the section name and the shared chevron aligned as one control. */
+.fn-section-toggle{min-height:var(--key-height-l);box-sizing:border-box}
+.fn-section-value{display:inline-flex;align-items:center;gap:var(--space-2);min-width:0}
+.fn-section-chevron{display:inline-flex;align-items:center;justify-content:center;margin-left:0;flex:none}
+.fn-section-chevron .ic{display:block;width:var(--space-4);height:var(--space-4)}
+
+/* Stable chrome and one coordinated theme fade. */
+html{scrollbar-gutter:stable}
+.fn-links>a[data-page="brand2"]{width:232px;flex:none}
+.fn-links>a[data-page="films"]{width:110px;flex:none}
+.fn-links>a[data-page="landing"]{width:124px;flex:none}
+.fn-links>a[data-page="app"]{width:98px;flex:none}
+.fn-misc-toggle{width:64px;text-align:left;padding-inline:0}
+.fn-revision{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(.fn-links,.fn-misc-panel) a,.fn-misc-toggle{transition:color 120ms ease}
+@keyframes fn-theme-fade{from{opacity:0}to{opacity:1}}
+::view-transition-old(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:fn-theme-fade 220ms ease-in-out both;mix-blend-mode:normal}
+html[data-theme-changing] *,html[data-theme-changing] *::before,html[data-theme-changing] *::after{transition:none!important}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* The guide's two links fit alongside the mark and theme switch. */
+.fn-bar[data-nav="brand2"] .fn-links{mask-image:none;-webkit-mask-image:none}
+.fn-bar[data-nav="brand2"] .fn-links>a{width:auto}
+@media (max-width:560px){
+  .fn-bar[data-nav="brand2"]{gap:10px;padding-inline:12px}
+  .fn-bar[data-nav="brand2"] .fn-brand svg{width:34px;height:34px}
+  .fn-bar[data-nav="brand2"] .fn-links{gap:12px}
+  .fn-bar[data-nav="brand2"] .fn-links>a{font-size:11px;letter-spacing:.04em}
+  .fn-bar[data-nav="brand2"] .fn-revision{display:none}
+  .fn-bar[data-nav="brand2"] .fn-theme button{width:31px}
+}
