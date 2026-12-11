@@ -348,7 +348,8 @@ html[data-theme="light"] .fn-bar[data-brand-version] .fn-version-number{color:va
 .fn-section-chevron{margin-left:var(--space-2)}
 .fn-section-picker[open] .fn-section-chevron{transform:rotate(180deg)}
 .fn-section-panel{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2);padding:var(--space-3);background:var(--card,var(--black));border-radius:var(--r-card);box-shadow:0 var(--space-3) var(--space-5) rgba(0,0,0,.2);max-height:60vh;overflow:auto}
-.fn-section-panel a{padding:var(--space-3);color:var(--fg,var(--nav-item));font-size:var(--text-label);text-decoration:none;border:0;border-radius:var(--r-chip)}
+.fn-section-panel a{display:flex;align-items:baseline;gap:var(--space-2);padding:var(--space-3);color:var(--fg,var(--nav-item));font-size:var(--text-label);text-decoration:none;border:0;border-radius:var(--r-chip)}
+.fn-section-number{flex:none;min-width:2ch;font-variant-numeric:tabular-nums;color:var(--mut,var(--nav-grey))}
 .fn-section-panel a:hover,.fn-section-panel a[aria-current]{background:var(--card2,var(--nav-line))}
 .fn-section-toggle:focus,.fn-section-panel a:focus{outline:none}
 .fn-section-toggle:focus-visible,.fn-section-panel a:focus-visible{background:var(--card2,var(--nav-line));text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}

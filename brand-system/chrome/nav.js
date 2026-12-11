@@ -263,7 +263,12 @@
         });
       }
       secs.forEach(function(section) {
-        var link = el('a', '', section.getAttribute('data-rail') || section.querySelector('h2').textContent.trim());
+        var label = section.getAttribute('data-rail') || section.querySelector('h2').textContent.trim();
+        var sectionLabel = section.querySelector('.sec-n');
+        var number = sectionLabel && sectionLabel.textContent.match(/\bsection\s+(\d+)\b/i);
+        var link = el('a', '');
+        if (number) link.appendChild(el('span', 'fn-section-number', number[1] + ' '));
+        link.appendChild(el('span', '', label));
         link.href = '#' + section.id;
         link.addEventListener('click', function() {
           picker.open = false;
