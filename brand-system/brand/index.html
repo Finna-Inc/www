@@ -1884,21 +1884,23 @@ html[data-theme="dark"] #buttons,
   .sw-open,.palette-viewer button{color:inherit;background:transparent;border:1px solid currentColor;
     border-radius:var(--r-pill);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
   .sw-open{position:absolute;inset-block-start:12px;inset-inline-end:12px;z-index:2;
-    width:36px;height:36px;color:var(--sw-ink);opacity:.85}
+    width:36px;height:36px;color:var(--sw-ink,inherit)}
   .sw-open svg,.palette-viewer button svg{width:18px;height:18px;flex:none}
   .sw-open:hover,.palette-viewer button:hover{opacity:1;background:color-mix(in srgb,currentColor 10%,transparent)}
   .sw-open:focus-visible,.palette-viewer button:focus-visible{outline:2px solid currentColor;outline-offset:3px;opacity:1}
   html:has(.palette-viewer[open]){overflow:hidden}
   .palette-viewer{position:fixed;inset:0;margin:0;padding:clamp(20px,5vw,68px);width:var(--palette-viewport-width,100vw);height:100dvh;
     max-width:none;max-height:none;min-height:0;border:0;border-radius:0;
-    background:var(--preview-colour);color:var(--preview-ink);overflow:auto}
+    background-color:var(--preview-colour);background-image:var(--preview-image);color:var(--preview-ink);overflow:auto}
   .palette-viewer[open]{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch}
   .palette-viewer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
   .palette-viewer-top .sw-mk{width:clamp(32px,5vw,56px);height:auto}
-  .palette-caption{margin-top:auto;padding-top:32px}
-  .palette-caption h2{color:inherit;font:600 clamp(28px,6vw,80px)/1.08 var(--font);letter-spacing:-.03em;margin:0;overflow-wrap:anywhere}
-  .palette-caption code{display:block;color:inherit;font:500 clamp(15px,2vw,24px)/1.3 var(--font);margin-top:8px}
-  .palette-viewer-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px}
+  .palette-sample{margin-block:auto;padding-block:clamp(24px,6vh,64px)}
+  .palette-sample h2{color:inherit;font:600 clamp(32px,6vw,80px)/1.08 var(--font);letter-spacing:-.03em;margin:0;text-wrap:balance}
+  .palette-sample p{color:inherit;font:400 clamp(16px,2vw,22px)/1.5 var(--font);max-width:42ch;margin:12px 0 0}
+  #palette-name{color:inherit;font:600 clamp(16px,2vw,22px)/1.25 var(--font);margin:0}
+  .palette-caption code{display:block;color:inherit;font:500 var(--text-label)/1.3 var(--font-mono);margin-top:4px}
+  .palette-viewer-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
   .palette-viewer button{height:48px;min-width:48px;padding:0 12px;font:500 var(--text-label)/1 var(--font)}
   #palette-count{margin-inline-start:8px;font-size:var(--text-label)}
   @media(max-width:640px),(any-pointer:coarse){.sw-open{width:48px;height:48px;inset-block-start:8px;inset-inline-end:8px}}
@@ -2620,15 +2622,19 @@ html[data-theme="dark"] #buttons,
   </footer>
 </div>
 
-<dialog class="palette-viewer" id="palette-viewer" aria-label="Full-screen colours">
+<dialog class="palette-viewer" id="palette-viewer" aria-label="Full-screen background preview">
   <div class="palette-viewer-top">
     <svg viewBox="0 0 57 57" fill="none" aria-hidden="true" class="sw-mk"><use href="#mk-thick"/></svg>
-    <button type="button" data-palette-close aria-label="Close full-screen colour" autofocus>
+    <button type="button" data-palette-close aria-label="Close full-screen preview" autofocus>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
     </button>
   </div>
+  <div class="palette-sample">
+    <h2>Finna. More than investments.</h2>
+    <p>See your investments, property, and family finances in one place.</p>
+  </div>
   <div class="palette-caption">
-    <div role="status" aria-atomic="true"><h2 id="palette-name"></h2><code id="palette-value"></code></div>
+    <div role="status" aria-atomic="true"><p id="palette-name"></p><code id="palette-value"></code></div>
     <div class="palette-viewer-actions">
       <button type="button" data-palette-prev aria-label="Previous colour" title="Previous colour">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
@@ -2647,14 +2653,18 @@ html[data-theme="dark"] #buttons,
 
 
 <script>
-/* Full-screen colour browsing keeps the swatches' existing click-to-copy action. */
+/* Browse colours and gradients in the same full-screen viewer. */
 (() => {
   const swatches = [...document.querySelectorAll('#gran .sw[data-token], #rationed .sw[data-token], #core .sw[data-token]')];
+  const gradients = [...document.querySelectorAll('#primary-gradients .wash-demo')];
   const viewer = document.querySelector('#palette-viewer');
   const name = document.querySelector('#palette-name');
   const value = document.querySelector('#palette-value');
   const count = document.querySelector('#palette-count');
+  const previous = viewer.querySelector('[data-palette-prev]');
+  const next = viewer.querySelector('[data-palette-next]');
   const expandIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg>';
+  let samples = swatches;
   let selected = 0;
   let opener = null;
 
@@ -2662,47 +2672,65 @@ html[data-theme="dark"] #buttons,
     viewer.style.setProperty('--palette-viewport-width', `${window.innerWidth}px`);
   }
 
-  function show(index) {
-    selected = (index + swatches.length) % swatches.length;
-    const swatch = swatches[selected];
-    const style = getComputedStyle(swatch);
-    viewer.style.setProperty('--preview-colour', style.backgroundColor);
-    viewer.style.setProperty('--preview-ink', style.color);
-    name.textContent = swatch.querySelector('.sw-nm').textContent.trim();
-    value.textContent = swatch.dataset.copy;
-    count.textContent = `${selected + 1} / ${swatches.length}`;
+  function sampleValue(sample) {
+    return sample.dataset.copy ?? sample.querySelector('.sw-hex').textContent.trim();
   }
 
-  swatches.forEach((swatch, index) => {
-    const cell = document.createElement('div');
-    cell.className = 'swatch-cell';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'sw-open';
-    button.innerHTML = expandIcon;
-    const label = `Full screen — ${swatch.querySelector('.sw-nm').textContent.trim()}`;
-    button.setAttribute('aria-label', label);
-    button.setAttribute('aria-haspopup', 'dialog');
-    button.title = label;
-    button.style.setProperty('--sw-ink', swatch.style.getPropertyValue('--on'));
-    swatch.before(cell);
-    cell.append(swatch, button);
-    button.addEventListener('click', () => {
-      opener = button;
-      show(index);
-      sizeViewer();
-      viewer.showModal();
+  function show(index) {
+    selected = (index + samples.length) % samples.length;
+    const sample = samples[selected];
+    const style = getComputedStyle(sample);
+    viewer.style.setProperty('--preview-colour', style.backgroundColor);
+    viewer.style.setProperty('--preview-image', style.backgroundImage);
+    viewer.style.setProperty('--preview-ink', style.color);
+    name.textContent = sample.querySelector('.sw-nm').textContent.trim();
+    value.textContent = sampleValue(sample);
+    count.textContent = `${selected + 1} / ${samples.length}`;
+  }
+
+  for (const group of [swatches, gradients]) {
+    const isGradient = group === gradients;
+    const kind = isGradient ? 'gradient' : 'colour';
+    group.forEach((sample, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'sw-open';
+      button.innerHTML = expandIcon;
+      const label = `Full screen — ${sample.querySelector('.sw-nm').textContent.trim()}`;
+      button.setAttribute('aria-label', label);
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.title = label;
+      if (isGradient) {
+        sample.querySelector('figcaption').before(button);
+      } else {
+        const cell = document.createElement('div');
+        cell.className = 'swatch-cell';
+        button.style.setProperty('--sw-ink', sample.style.getPropertyValue('--on'));
+        sample.before(cell);
+        cell.append(sample, button);
+      }
+      button.addEventListener('click', () => {
+        opener = button;
+        samples = group;
+        for (const [control, direction] of [[previous, 'Previous'], [next, 'Next']]) {
+          control.title = `${direction} ${kind}`;
+          control.setAttribute('aria-label', control.title);
+        }
+        show(index);
+        sizeViewer();
+        viewer.showModal();
+      });
     });
-  });
+  }
 
   viewer.querySelector('[data-palette-close]').addEventListener('click', () => viewer.close());
-  viewer.querySelector('[data-palette-prev]').addEventListener('click', () => show(selected - 1));
-  viewer.querySelector('[data-palette-next]').addEventListener('click', () => show(selected + 1));
+  previous.addEventListener('click', () => show(selected - 1));
+  next.addEventListener('click', () => show(selected + 1));
   viewer.querySelector('[data-palette-shuffle]').addEventListener('click', () => {
-    const currentHex = swatches[selected].dataset.copy.toUpperCase();
-    const alternatives = swatches.map((swatch, index) => ({hex: swatch.dataset.copy.toUpperCase(), index}))
-      .filter((swatch) => swatch.hex !== currentHex);
-    if (alternatives.length) show(alternatives[Math.floor(Math.random() * alternatives.length)].index);
+    const current = sampleValue(samples[selected]).toUpperCase();
+    const alternatives = samples.map((sample, index) => index)
+      .filter((index) => sampleValue(samples[index]).toUpperCase() !== current);
+    if (alternatives.length) show(alternatives[Math.floor(Math.random() * alternatives.length)]);
   });
   viewer.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
