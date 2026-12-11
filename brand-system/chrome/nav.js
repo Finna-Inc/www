@@ -61,7 +61,7 @@
   var brand = el('a', 'fn-brand');
   /* HOME IS THE BRAND SYSTEM (Rose, 10 Sep 2026). The portal page is retired — the
      navigation bar is the way around the estate, so the mark opens the document. */
-  brand.href = root + 'brand/index.html';   /* 2.0 is home (15 Oct 2026) */
+  brand.href = root + 'brand/index.html';
   brand.setAttribute('aria-label', 'Finna R&D — home');   /* the mark carries no text */
   /* the ring mark — four rings about one shared centre, r 16.5 at ±7 in a 128 box, wall 1.5,
      the shape all four share filled. Drawn in brand/logo-source.html; the F and the dot were
@@ -157,7 +157,7 @@
   if (bar.dataset.brandVersion) {
     setRevision({version: bar.dataset.brandVersion, revision: Number(bar.dataset.brandRevision)});
   } else {
-    fetch(root + 'brand-v2/version.json').then(function (response) {
+    fetch(root + 'brand-v3/version.json').then(function (response) {
       if (!response.ok) throw new Error('Brand metadata unavailable');
       return response.json();
     }).then(setRevision).catch(function () { /* The navigation link remains usable without metadata. */ });

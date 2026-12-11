@@ -8,7 +8,7 @@
 "caps": "round",
 "stroke": "--line-icon",
 "vendored": "Assets/Icons/lucide/",
-"emitted": "brand-v2/icons.json",
+"emitted": "brand-v3/icons.json",
 "floor": "16px",
 "why": "Consistent 24-grid, round caps, ~2,000 glyphs, permissive licence, and a stroke we can set to ours. Finance-adjacent glyphs are covered; the the icon set carries identity, so it never has to shout.",
 "stroke_px": "1.75",

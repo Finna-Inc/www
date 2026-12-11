@@ -17,7 +17,7 @@ Version 2.0 is available in the [historical archive](../_archive/brand-system-2.
 4. Treat approved examples as guidance. Ask before using an Alpha or Beta pattern, inventing a missing state, or resolving conflicting rules. Freya’s replacement logo is pending.
 5. Verify the result in light and dark modes, at desktop and mobile widths, and with keyboard focus. Name the components and tokens used and flag anything unverified.
 
-For maintainers: edit the definitions in [source.py](source.py) or the relevant templates and rebuild with `python brand-v2/build/build.py`. The guide and tokens are generated.
+For maintainers: edit the definitions in [source.py](source.py) or the relevant templates and rebuild with `python brand-v3/build/build.py`. The guide and tokens are generated.
 
 ## The one rule everything must pass
 
@@ -456,10 +456,10 @@ label — the state is carried by the flat face and the cursor, not by fading th
 
 ## Icons
 
-Illustrated icons (Finna's own two-colour drawings, `brand-v2/build/plates.json`) stand at 20px and up. Every
+Illustrated icons (Finna's own two-colour drawings, `brand-v3/build/plates.json`) stand at 20px and up. Every
 other icon is a line icon: **Lucide 1.39.0** (ISC),
 vendored file by file into `Assets/Icons/lucide/` and restyled to `--line-icon`
-(1.75, round caps, `currentColor`) in `brand-v2/icons.json`. Floor 16px. Use the
+(1.75, round caps, `currentColor`) in `brand-v3/icons.json`. Floor 16px. Use the
 brand key, never the raw file. A name not in this table is not a brand icon.
 
 | key | Lucide | job |
@@ -557,7 +557,7 @@ Atomic Design, with Finna's own names kept: TOKENS are the sub-atomic values; AT
 | Text input | atom | element | `.input · textarea.input` | — | rest · hover · focus · invalid · disabled | shared · in Figma |
 | Selection controls | atom | element | `.choice (checkbox/radio) · .switch` | — | rest · chosen · focus · disabled · disabled+chosen | shared · in Figma |
 | Select | atom | element | `select.input` | — | rest · hover · focus · disabled | shared (REV 36) · in Figma |
-| Slider | atom | element | `.slider · .slider-row (label + range + output)` | brand-v2/components.js (fill + output follow the value) | rest · drag · keyboard (native arrows) · focus · disabled | shared (REV 39) — consolidated from the §Controls drawing · in Figma |
+| Slider | atom | element | `.slider · .slider-row (label + range + output)` | brand-v3/components.js (fill + output follow the value) | rest · drag · keyboard (native arrows) · focus · disabled | shared (REV 39) — consolidated from the §Controls drawing · in Figma |
 | Status label | atom | element | `.status-label .ok/.attention/.neutral/.notify (REV 58: the calm chip in the box for you)` | — | ok · attention · neutral | shared (REV 36) — promoted from the site’s .chip · in Figma |
 | Section introduction | molecule | pattern | `.intro (.eyebrow/.title/.lead)` | — | — | shared · in Figma |
 | Prose | molecule | pattern | `.prose` | — | — | shared · in Figma |
@@ -566,15 +566,15 @@ Atomic Design, with Finna's own names kept: TOKENS are the sub-atomic values; AT
 | Panel | molecule | pattern | `.panel · .panel-body` | — | — | shared · in Figma |
 | Actions row | molecule | pattern | `.actions` | — | — | shared · in Figma |
 | Page head | organism | pattern | `.page-head · .page-head-actions` | — | — | shared (REV 36) · in Figma |
-| Label/value pairs | molecule | pattern | `dl.pairs (.num/.pair-note/.unknown)` | brand-v2/components.js (data-amount / data-date formatting) | value · unknown | shared (REV 36) — the site’s .rec drawing · in Figma |
-| Record row | molecule | pattern | `.record (-title/-sub/-meta) · .is-selected · .is-unavailable` | brand-v2/components.js (formatting) | rest · hover(link) · focus · selected · unavailable | shared (REV 36) · in Figma |
-| Data table | organism | pattern | `.data-table (.num/.cell-sub)` | brand-v2/components.js (collection wiring optional) | populated · loading · empty · no-results · error | shared (REV 36) · in Figma |
-| Toolbar | organism | pattern | `.toolbar · .search/.search-clear · select.input · .filter-tags/.filter-tag · .result-count` | brand-v2/components.js ([data-collection] wiring) | empty · filled search · active filters (tags) | shared (REV 36) · in Figma |
-| Pager | molecule | pattern | `.pager · .pager-range` | brand-v2/components.js ([data-pager]) | mid · first (prev disabled) · last (next disabled) · hidden when one page | shared (REV 36) · in Figma |
+| Label/value pairs | molecule | pattern | `dl.pairs (.num/.pair-note/.unknown)` | brand-v3/components.js (data-amount / data-date formatting) | value · unknown | shared (REV 36) — the site’s .rec drawing · in Figma |
+| Record row | molecule | pattern | `.record (-title/-sub/-meta) · .is-selected · .is-unavailable` | brand-v3/components.js (formatting) | rest · hover(link) · focus · selected · unavailable | shared (REV 36) · in Figma |
+| Data table | organism | pattern | `.data-table (.num/.cell-sub)` | brand-v3/components.js (collection wiring optional) | populated · loading · empty · no-results · error | shared (REV 36) · in Figma |
+| Toolbar | organism | pattern | `.toolbar · .search/.search-clear · select.input · .filter-tags/.filter-tag · .result-count` | brand-v3/components.js ([data-collection] wiring) | empty · filled search · active filters (tags) | shared (REV 36) · in Figma |
+| Pager | molecule | pattern | `.pager · .pager-range` | brand-v3/components.js ([data-pager]) | mid · first (prev disabled) · last (next disabled) · hidden when one page | shared (REV 36) · in Figma |
 | Collection states | molecule | pattern | `.collection-state · .skeleton` | — | loading (skeleton, aria-busy) · first-use empty · no-results · error+retry · unavailable | shared (REV 36) · in Figma |
-| Collection | organism | composition | `[data-collection] — no class of its own; it IS the toolbar + a data table or record list + the pager + the states` | brand-v2/components.js ([data-collection] with data-page-size, data-noun) | live · filtered · no-results · paged at either limit | shared (REV 36) — named as the organism in REV 37 · in Figma |
+| Collection | organism | composition | `[data-collection] — no class of its own; it IS the toolbar + a data table or record list + the pager + the states` | brand-v3/components.js ([data-collection] with data-page-size, data-noun) | live · filtered · no-results · paged at either limit | shared (REV 36) — named as the organism in REV 37 · in Figma |
 | Screen | template | composition | `.screen` | — | — | shared (REV 37) — promoted from the lab page's container · drawn in Figma’s templates |
-| Record detail | organism | composition | `composition only — .panel > .intro + dl.pairs + .actions` | brand-v2/components.js (formatting) | value · unknown | shared (REV 37) — composed entirely from existing parts, no new drawing · in Figma |
+| Record detail | organism | composition | `composition only — .panel > .intro + dl.pairs + .actions` | brand-v3/components.js (formatting) | value · unknown | shared (REV 37) — composed entirely from existing parts, no new drawing · in Figma |
 | Scene | organism | pattern | `.scene (.scene-records/-policy/-investment/-protection/-succession: one desk colour) · .sc-words .eyebrow/.sc-answer/.sc-sub · .scene.on-wash` | — | one desk colour for every desk — Boreal Green 7% into the raised background with a Desk green 24% edge (REV 63; Harbour blue in 2.0, the Succession tint before) · Learn's green ground on Learn · on the wash (the very top of a page) · light and dark | shared (REV 54) · in Figma |
 | Fact tiles | molecule | pattern | `.sc-facts.hl > li (.hl-k/.hl-kt/.hl-v/.hl-l) · li.att` | — | rest · needs you (Champagne, a Bullion hairline, its status label) | shared (REV 54) · in Figma |
 | Freya’s summary | organism | pattern | `.scene.brief.on-tint · .br-head/.br-who/.br-when/.br-ask · .br-boxes > .br-box (.br-k/.br-v/.br-l/.br-act) · .br-keys` | — | up to four boxes in order: For you (the bell and Freya’s dot, REV 58) · Noticed · Coming up · Opens next · on the wash · phone (one box a row, no Ask key) | shared (REV 54) · in Figma |
@@ -585,5 +585,5 @@ Atomic Design, with Finna's own names kept: TOKENS are the sub-atomic values; AT
 | Detail sheet | organism | pattern | `.scrim(.on) + .sheet(.on) (.sheet-head/.sheet-body)` | the host page (open, close, focus) | closed · open · phone (the full width) | shared (REV 54) · in Figma |
 Notes per family live in the system-data.js export (system.components[].note).
 
-`brand-v2/components.css` holds the shared components — the key family, link, input, selection controls, and the composed text and form patterns — written once, one level above the tokens. Link it after `tokens.css` on any page or product surface and reuse its classes; never re-draw a component that exists there. Two of its rules: a switch acts the moment it is flipped, so a setting deferred behind Save/Cancel is a checkbox; and the prose-link treatment is proposed, not yet ratified.
+`brand-v3/components.css` holds the shared components — the key family, link, input, selection controls, and the composed text and form patterns — written once, one level above the tokens. Link it after `tokens.css` on any page or product surface and reuse its classes; never re-draw a component that exists there. Two of its rules: a switch acts the moment it is flipped, so a setting deferred behind Save/Cancel is a checkbox; and the prose-link treatment is proposed, not yet ratified.
 
