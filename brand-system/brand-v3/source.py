@@ -505,14 +505,14 @@ KEY_VARIANTS = [
  ("Disabled",  "background-sunken face, text-secondary label; no offset, no motion",
                "The label is still information — it is never faded into the disabled colour."),
  # added 10 Sep 2026 — the family was five variants and a product needs these five more
- ("Destructive", "warning face, a step lighter on hover and darker pressed; offset the warning darkened; white label",
+ ("Destructive", "Fiery mixed with Night Bordeaux on the face and hover; Night Bordeaux when pressed and for the offset; white label",
                "Deleting or removing something that cannot be got back. Never a surface's default, and always beside a quiet way out."),
  ("With an icon", "any variant's colours; the icon takes the size's own icon value and leads the label",
                "When the icon says something the label cannot — a download, a link that leaves."),
  ("Icon only",  "any variant's colours, square: the width equals the height",
                "A toolbar or the corner of a card, where the symbol is unmistakable. It always carries a spoken label."),
- ("Pending",    "the variant's colours; the label steps aside for a turning ring and the key stops taking clicks",
-               "A save that takes a moment — under five seconds. Longer than that belongs in a progress bar, not a button."),
+ ("Pending",    "the label and button size stay in place; a spinner accompanies the label and repeat activation is blocked",
+               "Announce saving, success and errors in nearby status text. Restore the action when the user can retry."),
  ("Full width", "any variant's colours, stretched to its container",
                "The phone, and the last row of a form."),
 ]

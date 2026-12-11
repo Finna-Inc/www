@@ -48,20 +48,20 @@
   font:var(--weight-label) var(--klabel)/1 var(--font-sans); letter-spacing:.01em;
   background-color:var(--primary); color:var(--primary-ink, var(--white));
   background-image:var(--key-sheen);
-  box-shadow:0 var(--ko) 0 var(--primary-pressed), var(--key-edge);
+  box-shadow:0 var(--ko) 0 var(--key-primary-shelf, var(--primary-pressed)), var(--key-edge);
   transition:background-color var(--t-state) var(--ease,ease),
              box-shadow var(--t-state) var(--ease,ease),
              transform var(--t-state) var(--ease,ease);
 }
-.key:hover{ background-color:var(--primary-hover);
-  transform:translateY(calc(var(--ko) / 2)); box-shadow:0 calc(var(--ko) / 2) 0 var(--primary-pressed), var(--key-edge) }
-.key:active{ transform:translateY(var(--ko)); background-color:var(--primary-pressed);
+.key:is(:hover, :where(#buttons) [data-state="hover"]){ background-color:var(--primary-hover);
+  transform:translateY(calc(var(--ko) / 2)); box-shadow:0 calc(var(--ko) / 2) 0 var(--key-primary-shelf, var(--primary-pressed)), var(--key-edge) }
+.key:is(:active, :where(#buttons) [data-state="pressed"]){ transform:translateY(var(--ko)); background-color:var(--primary-pressed);
   box-shadow:0 0 0 var(--primary-pressed), var(--key-edge) }
 /* THE FOCUS RING HOLDS THE SHELF (Rose, 29 Sep 2026: "it looks off"). An outline hugs the face
    only, so the shelf crowded the ring's bottom edge while the top had air. The ring is drawn
    round face AND shelf, with the same gap all round. */
-.key:focus-visible{ outline:none }
-.key:focus-visible::before{ --kfo:3px; content:""; position:absolute; pointer-events:none;
+.key:is(:focus-visible, :where(#buttons) [data-state="focus"]){ outline:none }
+.key:is(:focus-visible, :where(#buttons) [data-state="focus"])::before{ --kfo:3px; content:""; position:absolute; pointer-events:none;
   inset:calc(-1 * var(--kfo)) calc(-1 * var(--kfo)) calc(-1 * (var(--kfo) + var(--ko))) calc(-1 * var(--kfo));
   border:2px solid var(--focus, var(--primary)); border-radius:calc(var(--kr) + var(--kfo)) }
 .key[disabled],.key:disabled{ background-color:var(--bg-sunken); color:var(--text-secondary);
@@ -86,13 +86,13 @@
    clean. The key is border-box with a fixed height, so the border costs no size. */
 /* The shelf is stacked (½px, 1px, half, whole): a single shadow and the border each soften
    their own edge, and a hairline of the ground showed between them at the corners. */
-.key-secondary{ --kse:var(--key-secondary-edge, var(--border-strong));
+.key-secondary{ --kse:var(--key-secondary-edge, var(--text-tertiary));
   background-color:transparent; background-image:none; border:var(--line-object) solid var(--kse);
   color:var(--key-secondary-text, var(--text-link, var(--primary)));
   box-shadow:0 .5px 0 var(--kse), 0 1px 0 var(--kse), 0 calc(var(--ko) / 2) 0 var(--kse), 0 var(--ko) 0 var(--kse) }
-.key-secondary:hover{ background-color:var(--key-secondary-wash, var(--primary-12)); color:var(--key-secondary-text, var(--text-link, var(--primary)));
+.key-secondary:is(:hover, :where(#buttons) [data-state="hover"]){ background-color:var(--key-secondary-wash, var(--primary-12)); color:var(--key-secondary-text, var(--text-link, var(--primary)));
   transform:translateY(calc(var(--ko) / 2)); box-shadow:0 .5px 0 var(--kse), 0 calc(var(--ko) / 2) 0 var(--kse) }
-.key-secondary:active{ transform:translateY(var(--ko)); background-color:var(--key-secondary-wash, var(--primary-12));
+.key-secondary:is(:active, :where(#buttons) [data-state="pressed"]){ transform:translateY(var(--ko)); background-color:var(--key-secondary-wash, var(--primary-12));
   box-shadow:0 0 0 var(--kse) }
 .key-secondary:disabled,.key-secondary[disabled]{ border-color:var(--border); box-shadow:none }
 .on-tint{ --key-secondary-text:var(--heading); --key-secondary-edge:var(--heading);
@@ -108,9 +108,9 @@
 .key-white{ --kwt:color-mix(in srgb, var(--white) 30%, transparent);
   background-color:var(--white); color:var(--button-white-text); background-image:var(--key-sheen);
   box-shadow:0 var(--ko) 0 var(--kwt), inset 0 1px 0 rgba(255,255,255,.6) }
-.key-white:hover{ background-color:color-mix(in srgb, var(--white) 92%, var(--black));
+.key-white:is(:hover, :where(#buttons) [data-state="hover"]){ background-color:color-mix(in srgb, var(--white) 92%, var(--black));
   transform:translateY(calc(var(--ko) / 2)); box-shadow:0 calc(var(--ko) / 2) 0 var(--kwt), inset 0 1px 0 rgba(255,255,255,.6) }
-.key-white:active{ transform:translateY(var(--ko));
+.key-white:is(:active, :where(#buttons) [data-state="pressed"]){ transform:translateY(var(--ko));
   background-color:color-mix(in srgb, var(--white) 88%, var(--black));
   box-shadow:0 0 0 var(--kwt), inset 0 1px 0 rgba(255,255,255,.6) }
 
@@ -122,11 +122,10 @@
 .key-bullion{ --kbs:color-mix(in srgb, var(--gold) 75%, var(--black));
   background-color:var(--gold-light); color:var(--black);
   box-shadow:0 var(--ko) 0 var(--kbs), var(--key-edge) }
-.key-bullion:hover{ background-color:color-mix(in srgb, var(--gold-light) 80%, var(--gold));
+.key-bullion:is(:hover, :where(#buttons) [data-state="hover"]){ background-color:color-mix(in srgb, var(--gold-light) 80%, var(--gold));
   transform:translateY(calc(var(--ko) / 2)); box-shadow:0 calc(var(--ko) / 2) 0 var(--kbs), var(--key-edge) }
-.key-bullion:active{ transform:translateY(var(--ko)); background-color:var(--gold);
+.key-bullion:is(:active, :where(#buttons) [data-state="pressed"]){ transform:translateY(var(--ko)); background-color:var(--gold);
   box-shadow:0 0 0 var(--kbs), var(--key-edge) }
-.key-bullion:focus-visible::before{ border-color:var(--gold) }
 
 /* SELECTED — a key that stays on: a filter, a view switch, the current page in a row of
    section keys. Promoted from the brand page's drawing (§Buttons, "Selected") in REV 44. The
@@ -134,8 +133,8 @@
    says "this one is chosen" — pressed, not just tinted. Mark it aria-pressed="true" for a
    toggle, aria-current="page" for the page you are on. */
 .key[aria-pressed="true"],.key[aria-current="page"],
-.key[aria-pressed="true"]:hover,.key[aria-current="page"]:hover,
-.key[aria-pressed="true"]:active,.key[aria-current="page"]:active{
+.key[aria-pressed="true"]:is(:hover, :where(#buttons) [data-state="hover"]),.key[aria-current="page"]:is(:hover, :where(#buttons) [data-state="hover"]),
+.key[aria-pressed="true"]:is(:active, :where(#buttons) [data-state="pressed"]),.key[aria-current="page"]:is(:active, :where(#buttons) [data-state="pressed"]){
   background-color:var(--primary-pressed); background-image:none; color:var(--primary-ink, var(--white));
   box-shadow:0 0 0 var(--primary-pressed), inset 0 0 0 1px color-mix(in srgb, var(--primary-ink, var(--white)) 22%, transparent);
   transform:translateY(var(--ko)) }
@@ -146,28 +145,23 @@
    sets, so a quiet key and the outlined key beside it always agree about the ground. */
 .key-quiet{ background-color:transparent; background-image:none; box-shadow:none;
   color:var(--key-secondary-text, var(--text-link, var(--primary))) }
-.key-quiet:hover{ background-color:var(--key-secondary-wash, var(--primary-12));
+.key-quiet:is(:hover, :where(#buttons) [data-state="hover"]){ background-color:var(--key-secondary-wash, var(--primary-12));
   color:var(--key-secondary-text, var(--text-link, var(--primary)));
   transform:none; box-shadow:none }
-.key-quiet:active{ background-color:var(--key-secondary-wash, var(--primary-12));
+.key-quiet:is(:active, :where(#buttons) [data-state="pressed"]){ background-color:var(--key-secondary-wash, var(--primary-12));
   transform:none; box-shadow:none }
 
-/* DESTRUCTIVE — deleting or removing something that cannot be got back (KEY_VARIANTS). Never a
-   surface's default, and always beside a quiet way out. Fiery face, white words; the shelf is
-   Night Bordeaux, which is the token's own stated job ("the pressed face of a destructive key")
-   and keeps the rule that a coloured key's shelf is its face darkened. Hover lightens the face
-   a step; pressed is Night Bordeaux.
-   MEASURED, NOT ESTIMATED: white on Fiery is 3.9:1 — under the 4.5:1 this estate holds itself
-   to. Built to the written spec and flagged rather than quietly redrawn; making the face
-   --warning-dark instead takes it to 11.9:1. Rose's call (30 Sep 2026). */
+/* DESTRUCTIVE — Fiery tinted toward Night Bordeaux so white text holds through
+   the full sheen, including hover. The pressed face and the shelf use Night Bordeaux. */
 .key-destructive{ --kds:var(--warning-dark);
-  background-color:var(--warning); color:var(--white); background-image:var(--key-sheen);
+  --key-destructive-hover:color-mix(in srgb, var(--warning) 52%, var(--warning-dark));
+  background-color:color-mix(in srgb, var(--warning) 42%, var(--warning-dark));
+  color:var(--white); background-image:var(--key-sheen);
   box-shadow:0 var(--ko) 0 var(--kds), var(--key-edge) }
-.key-destructive:hover{ background-color:color-mix(in srgb, var(--warning) 88%, var(--white));
+.key-destructive:is(:hover, :where(#buttons) [data-state="hover"]){ background-color:var(--key-destructive-hover);
   transform:translateY(calc(var(--ko) / 2)); box-shadow:0 calc(var(--ko) / 2) 0 var(--kds), var(--key-edge) }
-.key-destructive:active{ background-color:var(--warning-dark); transform:translateY(var(--ko));
+.key-destructive:is(:active, :where(#buttons) [data-state="pressed"]){ background-color:var(--warning-dark); transform:translateY(var(--ko));
   box-shadow:0 0 0 var(--kds), var(--key-edge) }
-.key-destructive:focus-visible::before{ border-color:var(--warning) }
 
 /* FULL WIDTH — the phone, and the last row of a form (KEY_VARIANTS). Any variant's colours,
    stretched to its container. Width only: height, radius, shelf and label stay the size's. */
@@ -183,8 +177,8 @@
    specificity and come later in the file, so without this a disabled secondary or white
    key still lit up under the pointer. Stated once, for every variant and pointer state. */
 .key:disabled,.key[disabled],
-.key:disabled:hover,.key[disabled]:hover,
-.key:disabled:active,.key[disabled]:active{
+.key:disabled:is(:hover, :where(#buttons) [data-state="hover"]),.key[disabled]:is(:hover, :where(#buttons) [data-state="hover"]),
+.key:disabled:is(:active, :where(#buttons) [data-state="pressed"]),.key[disabled]:is(:active, :where(#buttons) [data-state="pressed"]){
   background-color:var(--bg-sunken); color:var(--text-secondary); background-image:none;
   box-shadow:inset 0 0 0 1px var(--border); transform:none; cursor:not-allowed }
 
@@ -798,18 +792,20 @@ select.input{ width:auto; padding-right:42px; cursor:pointer;
    A role colour keeps its face in dark mode — white words still read 6.6:1 on
    Boreal Green — while its words take the 48% step and its tints re-mix over the dark page;
    tokens.css swaps those by itself. One role per place: never nest a desk inside Learn. */
+/* A gentler highlight keeps the white label readable on the green hover face. */
+:root{--key-boreal-sheen:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 56%,rgba(0,0,0,.12) 100%)}
 .on-desk,
 :is(.scene-records,.scene-policy,.scene-investment,.scene-protection,.scene-succession),
 .hm-desk:not(.hm-learn){
   --primary:var(--desk); --primary-hover:var(--desk-hover); --primary-pressed:var(--desk-pressed);
   --primary-72:var(--desk-72); --primary-48:var(--desk-48); --primary-24:var(--desk-24);
-  --primary-12:var(--desk-12); --primary-6:var(--desk-6); --primary-ink:var(--white);
+  --primary-12:var(--desk-12); --primary-6:var(--desk-6); --primary-ink:var(--white); --key-sheen:var(--key-boreal-sheen);
   --text-link:var(--desk-text); --bg-selected:var(--desk-12); --text-selected:var(--desk-text);
   --focus:var(--desk-text) }
 .on-learn,.hm-desk.hm-learn{
   --primary:var(--learn); --primary-hover:var(--learn-hover); --primary-pressed:var(--learn-pressed);
   --primary-72:var(--learn-72); --primary-48:var(--learn-48); --primary-24:var(--learn-24);
-  --primary-12:var(--learn-12); --primary-6:var(--learn-6); --primary-ink:var(--white);
+  --primary-12:var(--learn-12); --primary-6:var(--learn-6); --primary-ink:var(--white); --key-sheen:var(--key-boreal-sheen);
   --text-link:var(--learn-text); --bg-selected:var(--learn-12); --text-selected:var(--learn-text);
   --focus:var(--learn-text) }
 /* the current place stays the base's black whatever role a page belongs to: where you are is

@@ -436,10 +436,10 @@ Padding either side is half the height; a key is never narrower than 2.25x its h
 | Outline / Ink text | outlined in the primary (white on dark); offset alone, no face | The second action beside a primary. On a coloured or tinted surface it is drawn in black (white on dark) — words, outline and shelf — so it holds on the tint and still reads as the second action; the link-coloured words and grey outline are for white backgrounds only. The surface carries .on-tint, or sets --key-secondary-text, -edge and -wash (Rose, 29 Sep 2026). |
 | Quiet | text only, primary-12 wash on hover; no offset | A third action, or one inside a card. |
 | Disabled | background-sunken face, text-secondary label; no offset, no motion | The label is still information — it is never faded into the disabled colour. |
-| Destructive | warning face, a step lighter on hover and darker pressed; offset the warning darkened; white label | Deleting or removing something that cannot be got back. Never a surface's default, and always beside a quiet way out. |
+| Destructive | Fiery mixed with Night Bordeaux on the face and hover; Night Bordeaux when pressed and for the offset; white label | Deleting or removing something that cannot be got back. Never a surface's default, and always beside a quiet way out. |
 | With an icon | any variant's colours; the icon takes the size's own icon value and leads the label | When the icon says something the label cannot — a download, a link that leaves. |
 | Icon only | any variant's colours, square: the width equals the height | A toolbar or the corner of a card, where the symbol is unmistakable. It always carries a spoken label. |
-| Pending | the variant's colours; the label steps aside for a turning ring and the key stops taking clicks | A save that takes a moment — under five seconds. Longer than that belongs in a progress bar, not a button. |
+| Pending | the label and button size stay in place; a spinner accompanies the label and repeat activation is blocked | Announce saving, success and errors in nearby status text. Restore the action when the user can retry. |
 | Full width | any variant's colours, stretched to its container | The phone, and the last row of a form. |
 
 Every property that changes on hover is in one transition on one curve (`--t-move`, 
