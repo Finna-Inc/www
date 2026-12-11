@@ -152,13 +152,13 @@ Use these names and values exactly.
 
 | token | value | what it is for |
 |---|---|---|
-| `--c-cash` | `#A2BF51` | Cash — Liquid, lime. Money you can have in days — always first. |
-| `--c-bonds` | `#2D9C75` | Bonds — Liquid, jade. |
-| `--c-eq` | `#0D6338` | Listed equities — Liquid, deep green. White words. |
-| `--c-hf` | `#26C5E5` | Hedge funds — Illiquid, sky. Money that takes a quarter to a decade. |
-| `--c-re` | `#9889E3` | Real estate — Illiquid, lavender. |
-| `--c-pc` | `#167FA6` | Private credit — Illiquid, cerulean. |
-| `--c-pe` | `#2746A7` | Private equity — Illiquid, royal blue. White words. |
+| `--c-cash` | `#BB9C4D` | Cash — Liquid, ochre. |
+| `--c-bonds` | `#52819B` | Bonds — Liquid, slate blue. |
+| `--c-eq` | `#1E6737` | Listed equities — Liquid, pine green. |
+| `--c-hf` | `#38B4B3` | Hedge funds — Illiquid, teal. |
+| `--c-re` | `#BD89CE` | Real estate — Illiquid, heather violet. |
+| `--c-pc` | `#B65F32` | Private credit — Illiquid, copper. |
+| `--c-pe` | `#3B4CA6` | Private equity — Illiquid, indigo. |
 | `--fam-liquid` | `#298954` | Liquid — The liquid family as one colour, when a chart shows only the two. |
 | `--fam-illiquid` | `#2B58B1` | Illiquid — The illiquid family as one colour. |
 | `--other` | `#A6A6A6` | Other — Valuables, vehicles, anything without a class. Never a colour of its own. |
@@ -167,41 +167,41 @@ Use these names and values exactly.
 
 | token | value | what it is for |
 |---|---|---|
-| `--h-cash-1` | `#404F0A` | Cash 1 — The largest holding inside the class. |
-| `--h-cash-2` | `#566A0D` | Cash 2 — Holding 2 inside cash, by size. |
-| `--h-cash-3` | `#6D860F` | Cash 3 — Holding 3 inside cash, by size. |
-| `--h-cash-4` | `#86A324` | Cash 4 — Holding 4 inside cash, by size. |
-| `--h-cash-5` | `#A2BF51` | Cash 5 — Holding 5 inside cash, by size. |
-| `--h-bonds-1` | `#094631` | Bonds 1 — The largest holding inside the class. |
-| `--h-bonds-2` | `#0B6246` | Bonds 2 — Holding 2 inside bonds, by size. |
-| `--h-bonds-3` | `#147F5C` | Bonds 3 — Holding 3 inside bonds, by size. |
-| `--h-bonds-4` | `#2D9C75` | Bonds 4 — Holding 4 inside bonds, by size. |
-| `--h-bonds-5` | `#43BA8E` | Bonds 5 — Holding 5 inside bonds, by size. |
-| `--h-eq-1` | `#094627` | Listed equities 1 — The largest holding inside the class. |
-| `--h-eq-2` | `#0D6338` | Listed equities 2 — Holding 2 inside listed equities, by size. |
-| `--h-eq-3` | `#1C7F4C` | Listed equities 3 — Holding 3 inside listed equities, by size. |
-| `--h-eq-4` | `#3F9B65` | Listed equities 4 — Holding 4 inside listed equities, by size. |
-| `--h-eq-5` | `#5DB780` | Listed equities 5 — Holding 5 inside listed equities, by size. |
-| `--h-hf-1` | `#0D505E` | Hedge funds 1 — The largest holding inside the class. |
-| `--h-hf-2` | `#156C7E` | Hedge funds 2 — Holding 2 inside hedge funds, by size. |
-| `--h-hf-3` | `#16889F` | Hedge funds 3 — Holding 3 inside hedge funds, by size. |
-| `--h-hf-4` | `#1EA6C2` | Hedge funds 4 — Holding 4 inside hedge funds, by size. |
-| `--h-hf-5` | `#26C5E5` | Hedge funds 5 — Holding 5 inside hedge funds, by size. |
-| `--h-re-1` | `#361B73` | Real estate 1 — The largest holding inside the class. |
-| `--h-re-2` | `#4C378F` | Real estate 2 — Holding 2 inside real estate, by size. |
-| `--h-re-3` | `#6451AC` | Real estate 3 — Holding 3 inside real estate, by size. |
-| `--h-re-4` | `#7D6CCA` | Real estate 4 — Holding 4 inside real estate, by size. |
-| `--h-re-5` | `#9889E3` | Real estate 5 — Holding 5 inside real estate, by size. |
-| `--h-pc-1` | `#0A4961` | Private credit 1 — The largest holding inside the class. |
-| `--h-pc-2` | `#106383` | Private credit 2 — Holding 2 inside private credit, by size. |
-| `--h-pc-3` | `#167FA6` | Private credit 3 — Holding 3 inside private credit, by size. |
-| `--h-pc-4` | `#1C9CCC` | Private credit 4 — Holding 4 inside private credit, by size. |
-| `--h-pc-5` | `#3BB9ED` | Private credit 5 — Holding 5 inside private credit, by size. |
-| `--h-pe-1` | `#10288F` | Private equity 1 — The largest holding inside the class. |
-| `--h-pe-2` | `#2746A7` | Private equity 2 — Holding 2 inside private equity, by size. |
-| `--h-pe-3` | `#3B60CA` | Private equity 3 — Holding 3 inside private equity, by size. |
-| `--h-pe-4` | `#537CE9` | Private equity 4 — Holding 4 inside private equity, by size. |
-| `--h-pe-5` | `#749BFB` | Private equity 5 — Holding 5 inside private equity, by size. |
+| `--h-cash-1` | `#443300` | Cash 1 — The largest holding inside the class. |
+| `--h-cash-2` | `#6C5304` | Cash 2 — Holding 2 inside cash, by size. |
+| `--h-cash-3` | `#947623` | Cash 3 — Holding 3 inside cash, by size. |
+| `--h-cash-4` | `#BB9C4D` | Cash 4 — Holding 4 inside cash, by size. |
+| `--h-cash-5` | `#E4C475` | Cash 5 — Holding 5 inside cash, by size. |
+| `--h-bonds-1` | `#053A51` | Bonds 1 — The largest holding inside the class. |
+| `--h-bonds-2` | `#2D5D75` | Bonds 2 — Holding 2 inside bonds, by size. |
+| `--h-bonds-3` | `#52819B` | Bonds 3 — Holding 3 inside bonds, by size. |
+| `--h-bonds-4` | `#77A7C2` | Bonds 4 — Holding 4 inside bonds, by size. |
+| `--h-bonds-5` | `#9DCFEB` | Bonds 5 — Holding 5 inside bonds, by size. |
+| `--h-eq-1` | `#02411C` | Listed equities 1 — The largest holding inside the class. |
+| `--h-eq-2` | `#1E6737` | Listed equities 2 — Holding 2 inside listed equities, by size. |
+| `--h-eq-3` | `#468C59` | Listed equities 3 — Holding 3 inside listed equities, by size. |
+| `--h-eq-4` | `#6CB37E` | Listed equities 4 — Holding 4 inside listed equities, by size. |
+| `--h-eq-5` | `#94DBA4` | Listed equities 5 — Holding 5 inside listed equities, by size. |
+| `--h-hf-1` | `#023E3E` | Hedge funds 1 — The largest holding inside the class. |
+| `--h-hf-2` | `#046463` | Hedge funds 2 — Holding 2 inside hedge funds, by size. |
+| `--h-hf-3` | `#088C8B` | Hedge funds 3 — Holding 3 inside hedge funds, by size. |
+| `--h-hf-4` | `#38B4B3` | Hedge funds 4 — Holding 4 inside hedge funds, by size. |
+| `--h-hf-5` | `#68DDDB` | Hedge funds 5 — Holding 5 inside hedge funds, by size. |
+| `--h-re-1` | `#4C1D5A` | Real estate 1 — The largest holding inside the class. |
+| `--h-re-2` | `#70407F` | Real estate 2 — Holding 2 inside real estate, by size. |
+| `--h-re-3` | `#9663A5` | Real estate 3 — Holding 3 inside real estate, by size. |
+| `--h-re-4` | `#BD89CE` | Real estate 4 — Holding 4 inside real estate, by size. |
+| `--h-re-5` | `#E6B0F7` | Real estate 5 — Holding 5 inside real estate, by size. |
+| `--h-pc-1` | `#5A2201` | Private credit 1 — The largest holding inside the class. |
+| `--h-pc-2` | `#8D3A02` | Private credit 2 — Holding 2 inside private credit, by size. |
+| `--h-pc-3` | `#B65F32` | Private credit 3 — Holding 3 inside private credit, by size. |
+| `--h-pc-4` | `#E08559` | Private credit 4 — Holding 4 inside private credit, by size. |
+| `--h-pc-5` | `#FFB38F` | Private credit 5 — Holding 5 inside private credit, by size. |
+| `--h-pe-1` | `#1E277E` | Private equity 1 — The largest holding inside the class. |
+| `--h-pe-2` | `#3B4CA6` | Private equity 2 — Holding 2 inside private equity, by size. |
+| `--h-pe-3` | `#5B72CF` | Private equity 3 — Holding 3 inside private equity, by size. |
+| `--h-pe-4` | `#7F99FA` | Private equity 4 — Holding 4 inside private equity, by size. |
+| `--h-pe-5` | `#B3C5FF` | Private equity 5 — Holding 5 inside private equity, by size. |
 
 ### Chart colours · lines, gains and losses, what you owe
 
@@ -210,13 +210,13 @@ Use these names and values exactly.
 | `--you` | `#246853` | You — Your line: the desk green, solid. The household is always the green line. |
 | `--ref-1` | `#A95F23` | Reference — Copper: an index, the indicator in focus, a second scenario. Solid. |
 | `--ref-2` | `#9A9A9A` | Second reference — Grey, dashed. A third line becomes small multiples, never a fourth colour. |
-| `--gain-1` | `#1F507C` | Gain, strong — Gains and losses: three equal steps each way around a grey, blue for gains. |
-| `--gain-2` | `#547EA8` | Gain — The middle gain step. |
-| `--gain-3` | `#94B5D6` | Gain, slight — The slightest gain. |
-| `--mid` | `#ECECEC` | Neither — No change: the grey the two sides meet at. |
-| `--loss-3` | `#DA9FA3` | Loss, slight — The slightest loss. Money called into a fund sits on the loss side. |
-| `--loss-2` | `#B25D65` | Loss — The middle loss step. |
-| `--loss-1` | `#812A37` | Loss, strong — Bordeaux, never Fiery: a loss is not an error. |
+| `--gain-1` | `#1F507C` | Gain, strong — North Sea. Gains and losses: three equal steps each way around a grey, blue for gains. |
+| `--gain-2` | `#547EA8` | Gain — Fjord Blue. The middle gain step. |
+| `--gain-3` | `#94B5D6` | Gain, slight — Glacier Blue. The slightest gain. |
+| `--mid` | `#ECECEC` | Neither — Snowfield. No change: the grey the two sides meet at. |
+| `--loss-3` | `#DA9FA3` | Loss, slight — Frosted Rosehip. The slightest loss. Money called into a fund sits on the loss side. |
+| `--loss-2` | `#B25D65` | Loss — Lingonberry. The middle loss step. |
+| `--loss-1` | `#812A37` | Loss, strong — Use Iron Red for the strongest loss. |
 | `--owe-1` | `#485955` | What you owe — Under what you own, to the same scale. The brand's grey, never red. |
 | `--owe-2` | `#687672` | What you owe, second — The second band of what you owe; the smaller debts. |
 
@@ -244,12 +244,12 @@ Use these names and values exactly.
 | `--h-cash-5-ink` | `var(--black)` | Words on Cash 5 — Measured: black or white, whichever reads. |
 | `--h-bonds-1-ink` | `var(--white)` | Words on Bonds 1 — Measured: black or white, whichever reads. |
 | `--h-bonds-2-ink` | `var(--white)` | Words on Bonds 2 — Measured: black or white, whichever reads. |
-| `--h-bonds-3-ink` | `var(--white)` | Words on Bonds 3 — Measured: black or white, whichever reads. |
+| `--h-bonds-3-ink` | `var(--black)` | Words on Bonds 3 — Measured: black or white, whichever reads. |
 | `--h-bonds-4-ink` | `var(--black)` | Words on Bonds 4 — Measured: black or white, whichever reads. |
 | `--h-bonds-5-ink` | `var(--black)` | Words on Bonds 5 — Measured: black or white, whichever reads. |
 | `--h-eq-1-ink` | `var(--white)` | Words on Listed equities 1 — Measured: black or white, whichever reads. |
 | `--h-eq-2-ink` | `var(--white)` | Words on Listed equities 2 — Measured: black or white, whichever reads. |
-| `--h-eq-3-ink` | `var(--white)` | Words on Listed equities 3 — Measured: black or white, whichever reads. |
+| `--h-eq-3-ink` | `var(--black)` | Words on Listed equities 3 — Measured: black or white, whichever reads. |
 | `--h-eq-4-ink` | `var(--black)` | Words on Listed equities 4 — Measured: black or white, whichever reads. |
 | `--h-eq-5-ink` | `var(--black)` | Words on Listed equities 5 — Measured: black or white, whichever reads. |
 | `--h-hf-1-ink` | `var(--white)` | Words on Hedge funds 1 — Measured: black or white, whichever reads. |
@@ -259,7 +259,7 @@ Use these names and values exactly.
 | `--h-hf-5-ink` | `var(--black)` | Words on Hedge funds 5 — Measured: black or white, whichever reads. |
 | `--h-re-1-ink` | `var(--white)` | Words on Real estate 1 — Measured: black or white, whichever reads. |
 | `--h-re-2-ink` | `var(--white)` | Words on Real estate 2 — Measured: black or white, whichever reads. |
-| `--h-re-3-ink` | `var(--white)` | Words on Real estate 3 — Measured: black or white, whichever reads. |
+| `--h-re-3-ink` | `var(--black)` | Words on Real estate 3 — Measured: black or white, whichever reads. |
 | `--h-re-4-ink` | `var(--black)` | Words on Real estate 4 — Measured: black or white, whichever reads. |
 | `--h-re-5-ink` | `var(--black)` | Words on Real estate 5 — Measured: black or white, whichever reads. |
 | `--h-pc-1-ink` | `var(--white)` | Words on Private credit 1 — Measured: black or white, whichever reads. |
@@ -269,7 +269,7 @@ Use these names and values exactly.
 | `--h-pc-5-ink` | `var(--black)` | Words on Private credit 5 — Measured: black or white, whichever reads. |
 | `--h-pe-1-ink` | `var(--white)` | Words on Private equity 1 — Measured: black or white, whichever reads. |
 | `--h-pe-2-ink` | `var(--white)` | Words on Private equity 2 — Measured: black or white, whichever reads. |
-| `--h-pe-3-ink` | `var(--white)` | Words on Private equity 3 — Measured: black or white, whichever reads. |
+| `--h-pe-3-ink` | `var(--black)` | Words on Private equity 3 — Measured: black or white, whichever reads. |
 | `--h-pe-4-ink` | `var(--black)` | Words on Private equity 4 — Measured: black or white, whichever reads. |
 | `--h-pe-5-ink` | `var(--black)` | Words on Private equity 5 — Measured: black or white, whichever reads. |
 
@@ -278,10 +278,10 @@ Use these names and values exactly.
 | token | value | what it is for |
 |---|---|---|
 | `--d-equities` | `var(--c-eq)` | Equities (1.x name) — Now Listed equities, deep green. |
-| `--d-fixed` | `var(--c-bonds)` | Fixed income (1.x name) — Now Bonds, jade. |
-| `--d-private` | `var(--c-pe)` | Private markets (1.x name) — Now Private equity, royal blue. |
-| `--d-real` | `var(--c-re)` | Real assets (1.x name) — Now Real estate, lavender. |
-| `--d-cash` | `var(--c-cash)` | Cash (1.x name) — Now Cash, lime. |
+| `--d-fixed` | `var(--c-bonds)` | Fixed income (1.x name) — Now Bonds, slate blue. |
+| `--d-private` | `var(--c-pe)` | Private markets (1.x name) — Now Private equity, indigo. |
+| `--d-real` | `var(--c-re)` | Real assets (1.x name) — Now Real estate, heather violet. |
+| `--d-cash` | `var(--c-cash)` | Cash (1.x name) — Now Cash, ochre. |
 | `--l-property` | `var(--map-1)` | Property (1.x name) — Earth is retired: property is your wealth's green, like everything you own. |
 | `--l-owed` | `var(--owe-1)` | What is owed (1.x name) — Now --owe-1. |
 | `--l-owed-2` | `var(--owe-2)` | What is owed, second (1.x name) — Now --owe-2. |

@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Finna">
-  <symbol id="tab-mark" viewBox="35.5 35.5 57 57" fill="none">
-    <circle cx="57" cy="57" r="16.5" stroke="currentColor" stroke-width="3.1" fill="none"/>
-    <circle cx="71" cy="57" r="16.5" stroke="currentColor" stroke-width="3.1" fill="none"/>
-    <circle cx="71" cy="71" r="16.5" stroke="currentColor" stroke-width="3.1" fill="none"/>
-    <circle cx="57" cy="71" r="16.5" stroke="currentColor" stroke-width="3.1" fill="none"/>
-    <path d="M64 56.058 A16.5 16.5 0 0 1 71.942 64 A16.5 16.5 0 0 1 64 71.942 A16.5 16.5 0 0 1 56.058 64 A16.5 16.5 0 0 1 64 56.058 Z" fill="currentColor"/>
+  <symbol id="tab-mark" viewBox="0 0 32 32">
+    <g transform="translate(16 16) scale(0.59319) translate(-64 -64)">
+      <g fill="none" stroke="currentColor" stroke-width="2.0904">
+        <circle cx="57" cy="57" r="16.5"/>
+        <circle cx="71" cy="57" r="16.5"/>
+        <circle cx="71" cy="71" r="16.5"/>
+        <circle cx="57" cy="71" r="16.5"/>
+      </g>
+      <path d="M64 56.058 A16.5 16.5 0 0 1 71.942 64 A16.5 16.5 0 0 1 64 71.942 A16.5 16.5 0 0 1 56.058 64 A16.5 16.5 0 0 1 64 56.058 Z" fill="currentColor"/>
+    </g>
   </symbol>
   <rect width="32" height="32" fill="#000000"/>
   <use href="#tab-mark" width="32" height="32" color="#FFFFFF"/>

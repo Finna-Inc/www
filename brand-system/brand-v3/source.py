@@ -184,24 +184,24 @@ WEALTH = [
  ("--map-6","#CADBD6","Your wealth 6","The smallest block, and the +n block that folds the rest."),
 ]
 CLASSES = [
- ("--c-cash","#A2BF51","Cash","Liquid, lime. Money you can have in days — always first."),
- ("--c-bonds","#2D9C75","Bonds","Liquid, jade."),
- ("--c-eq","#0D6338","Listed equities","Liquid, deep green. White words."),
- ("--c-hf","#26C5E5","Hedge funds","Illiquid, sky. Money that takes a quarter to a decade."),
- ("--c-re","#9889E3","Real estate","Illiquid, lavender."),
- ("--c-pc","#167FA6","Private credit","Illiquid, cerulean."),
- ("--c-pe","#2746A7","Private equity","Illiquid, royal blue. White words."),
+ ("--c-cash","#BB9C4D","Cash","Liquid, ochre."),
+ ("--c-bonds","#52819B","Bonds","Liquid, slate blue."),
+ ("--c-eq","#1E6737","Listed equities","Liquid, pine green."),
+ ("--c-hf","#38B4B3","Hedge funds","Illiquid, teal."),
+ ("--c-re","#BD89CE","Real estate","Illiquid, heather violet."),
+ ("--c-pc","#B65F32","Private credit","Illiquid, copper."),
+ ("--c-pe","#3B4CA6","Private equity","Illiquid, indigo."),
  ("--fam-liquid","#298954","Liquid","The liquid family as one colour, when a chart shows only the two."),
  ("--fam-illiquid","#2B58B1","Illiquid","The illiquid family as one colour."),
  ("--other","#A6A6A6","Other","Valuables, vehicles, anything without a class. Never a colour of its own."),
 ]
-_HOLD = [("cash","Cash",["#404F0A","#566A0D","#6D860F","#86A324","#A2BF51"]),
-         ("bonds","Bonds",["#094631","#0B6246","#147F5C","#2D9C75","#43BA8E"]),
-         ("eq","Listed equities",["#094627","#0D6338","#1C7F4C","#3F9B65","#5DB780"]),
-         ("hf","Hedge funds",["#0D505E","#156C7E","#16889F","#1EA6C2","#26C5E5"]),
-         ("re","Real estate",["#361B73","#4C378F","#6451AC","#7D6CCA","#9889E3"]),
-         ("pc","Private credit",["#0A4961","#106383","#167FA6","#1C9CCC","#3BB9ED"]),
-         ("pe","Private equity",["#10288F","#2746A7","#3B60CA","#537CE9","#749BFB"])]
+_HOLD = [("cash","Cash",["#443300","#6C5304","#947623","#BB9C4D","#E4C475"]),
+         ("bonds","Bonds",["#053A51","#2D5D75","#52819B","#77A7C2","#9DCFEB"]),
+         ("eq","Listed equities",["#02411C","#1E6737","#468C59","#6CB37E","#94DBA4"]),
+         ("hf","Hedge funds",["#023E3E","#046463","#088C8B","#38B4B3","#68DDDB"]),
+         ("re","Real estate",["#4C1D5A","#70407F","#9663A5","#BD89CE","#E6B0F7"]),
+         ("pc","Private credit",["#5A2201","#8D3A02","#B65F32","#E08559","#FFB38F"]),
+         ("pe","Private equity",["#1E277E","#3B4CA6","#5B72CF","#7F99FA","#B3C5FF"])]
 HOLDINGS = [(f"--h-{k}-{i+1}", hx, f"{nm} {i+1}",
              "The largest holding inside the class." if i == 0 else f"Holding {i+1} inside {nm.lower()}, by size.")
             for k, nm, ramp in _HOLD for i, hx in enumerate(ramp)]
@@ -209,32 +209,32 @@ CHART_LINES = [
  ("--you","#246853","You","Your line: the desk green, solid. The household is always the green line."),
  ("--ref-1","#A95F23","Reference","Copper: an index, the indicator in focus, a second scenario. Solid."),
  ("--ref-2","#9A9A9A","Second reference","Grey, dashed. A third line becomes small multiples, never a fourth colour."),
- ("--gain-1","#1F507C","Gain, strong","Gains and losses: three equal steps each way around a grey, blue for gains."),
- ("--gain-2","#547EA8","Gain","The middle gain step."),
- ("--gain-3","#94B5D6","Gain, slight","The slightest gain."),
- ("--mid","#ECECEC","Neither","No change: the grey the two sides meet at."),
- ("--loss-3","#DA9FA3","Loss, slight","The slightest loss. Money called into a fund sits on the loss side."),
- ("--loss-2","#B25D65","Loss","The middle loss step."),
- ("--loss-1","#812A37","Loss, strong","Bordeaux, never Fiery: a loss is not an error."),
+ ("--gain-1","#1F507C","Gain, strong","North Sea. Gains and losses: three equal steps each way around a grey, blue for gains."),
+ ("--gain-2","#547EA8","Gain","Fjord Blue. The middle gain step."),
+ ("--gain-3","#94B5D6","Gain, slight","Glacier Blue. The slightest gain."),
+ ("--mid","#ECECEC","Neither","Snowfield. No change: the grey the two sides meet at."),
+ ("--loss-3","#DA9FA3","Loss, slight","Frosted Rosehip. The slightest loss. Money called into a fund sits on the loss side."),
+ ("--loss-2","#B25D65","Loss","Lingonberry. The middle loss step."),
+ ("--loss-1","#812A37","Loss, strong","Use Iron Red for the strongest loss."),
  ("--owe-1","#485955","What you owe","Under what you own, to the same scale. The brand's grey, never red."),
  ("--owe-2","#687672","What you owe, second","The second band of what you owe; the smaller debts."),
 ]
 # ── the dark twins, in the same order (dark mode, opt-in through data-mode) ──
 _CHART_DARK = {
  "--map-1":"#CADBD6","--map-2":"#96B7AC","--map-3":"#619283","--map-4":"#33735F","--map-5":"#246853","--map-6":"#184537",
- "--c-cash":"#C2DF72","--c-bonds":"#46B68C","--c-eq":"#187C49","--c-hf":"#61E2FD","--c-re":"#B0A2FD","--c-pc":"#1696C4","--c-pe":"#3559C3",
+ "--c-cash":"#D0B062","--c-bonds":"#8BBCD7","--c-eq":"#589E6B","--c-hf":"#52C9C8","--c-re":"#D29DE3","--c-pc":"#CA7145","--c-pe":"#6C85E4",
  "--fam-liquid":"#46A16B","--fam-illiquid":"#4777D2","--other":"#6E6E6E",
  "--you":"#96B7AC","--ref-1":"#CB7B48","--ref-2":"#6E6E6E",
  "--gain-1":"#96C3F0","--gain-2":"#6697C7","--gain-3":"#3D6D9A","--mid":"#3A3A3A","--loss-3":"#A24852","--loss-2":"#CC757C","--loss-1":"#EDA9AD",
  "--owe-1":"#485955","--owe-2":"#687672",
 }
-_HOLD_DARK = {"cash":["#C2DF72","#A4C34B","#89A628","#70890F","#586D0D"],
-              "bonds":["#7AF3C2","#5AD5A6","#46B68C","#169A70","#147B5A"],
-              "eq":["#8DF1B2","#6FD395","#51B67A","#309960","#187C49"],
-              "hf":["#61E2FD","#21C5E3","#1AA7C0","#1A889D","#136C7C"],
-              "re":["#CCC6FD","#B0A2FD","#9584E5","#7B69C6","#614EA9"],
-              "pc":["#6ACFFC","#1CB3EA","#1696C4","#10799F","#115D7B"],
-              "pe":["#BED1FC","#93B2FC","#6892FC","#4A74E7","#3559C3"]}
+_HOLD_DARK = {"cash":["#FBDA8B","#D0B062","#A78838","#7F6204","#543F00"],
+              "bonds":["#B9E5FF","#8BBCD7","#6393AE","#3D6D85","#17485F"],
+              "eq":["#AAF2BB","#81C892","#589E6B","#307746","#025124"],
+              "hf":["#80F4F2","#52C9C8","#15A09F","#037575","#034D4C"],
+              "re":["#F3CFFE","#D29DE3","#A975B9","#814F90","#5A2B68"],
+              "pc":["#FFD3C0","#F6996C","#CA7145","#9F4A1B","#6E2B01"],
+              "pe":["#D2DDFF","#99B0FF","#6C85E4","#495DB8","#29368E"]}
 for _k, _r in _HOLD_DARK.items():
     for _i, _h in enumerate(_r): _CHART_DARK[f"--h-{_k}-{_i+1}"] = _h
 def dark_of(tok):
@@ -261,10 +261,10 @@ CHART_INKS_DARK = [(i[0], _ink(_CHART_DARK[t]), "") for i, (t, *_ ) in zip(CHART
 # Write new work with the 2.0 names; these go when nothing reads them.
 ALIASES = [
  ("--d-equities","var(--c-eq)","Equities (1.x name)","Now Listed equities, deep green."),
- ("--d-fixed","var(--c-bonds)","Fixed income (1.x name)","Now Bonds, jade."),
- ("--d-private","var(--c-pe)","Private markets (1.x name)","Now Private equity, royal blue."),
- ("--d-real","var(--c-re)","Real assets (1.x name)","Now Real estate, lavender."),
- ("--d-cash","var(--c-cash)","Cash (1.x name)","Now Cash, lime."),
+ ("--d-fixed","var(--c-bonds)","Fixed income (1.x name)","Now Bonds, slate blue."),
+ ("--d-private","var(--c-pe)","Private markets (1.x name)","Now Private equity, indigo."),
+ ("--d-real","var(--c-re)","Real assets (1.x name)","Now Real estate, heather violet."),
+ ("--d-cash","var(--c-cash)","Cash (1.x name)","Now Cash, ochre."),
  ("--l-property","var(--map-1)","Property (1.x name)","Earth is retired: property is your wealth's green, like everything you own."),
  ("--l-owed","var(--owe-1)","What is owed (1.x name)","Now --owe-1."),
  ("--l-owed-2","var(--owe-2)","What is owed, second (1.x name)","Now --owe-2."),
