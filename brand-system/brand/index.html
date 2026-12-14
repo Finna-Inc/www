@@ -1843,30 +1843,8 @@ header.mast .std{max-width:none}
 #for-ai .sec-h{row-gap:var(--space-5)}
 #for-ai .sec-ico{position:relative}
 #for-ai .ai-launch{position:absolute;top:-18px;left:-4px;width:62px;height:44px;z-index:2;appearance:none;background:transparent;border:0;padding:0;border-radius:12px;cursor:pointer;touch-action:manipulation}
-#for-ai .ai-burst{position:absolute;pointer-events:none;left:-65px;top:-104px;width:240px;height:480px;max-width:none;image-rendering:pixelated}
-/* Staggered pixel stars drift from the pompom through the space above the title. */
-@media screen and (prefers-reduced-motion:no-preference){
-  #for-ai .ai-glint{
-    position:absolute;left:54px;top:17px;width:2px;height:2px;pointer-events:none;
-    background:#fffbd6;opacity:0;
-    box-shadow:-2px 0 #ffbf26,2px 0 #ffbf26,0 -2px #ffd952,0 2px #ffd952,
-      0 -4px #ffcf46,0 4px #ffcf46,-6px 5px #ffb525,0 0 6px 2px #ffc12566;
-    animation:ai-hat-drift 2.8s linear infinite;
-    animation-delay:var(--delay);
-  }
-  #for-ai .ai-glint:nth-of-type(even){
-    box-shadow:-2px 0 #ffb41c,2px 0 #ffb41c,0 -2px #ffd952,0 2px #ffd952,
-      5px -4px #ffca38,0 0 4px 1px #ffc12566;
-  }
-}
-@keyframes ai-hat-drift{
-  0%{opacity:0;transform:translate(0,0) scale(.4)}
-  15%{opacity:1}
-  35%{opacity:.7;transform:translate(15px,var(--lift)) scale(.85)}
-  55%{opacity:1}
-  70%{opacity:.8;transform:translate(38px,calc(var(--lift) - 3px)) scale(1)}
-  100%{opacity:0;transform:translate(var(--drift),-17px) scale(.35)}
-}
+#for-ai .ai-burst{position:absolute;pointer-events:none;left:-155px;top:-142px;max-width:none}
+@media print,(prefers-reduced-motion:reduce){#for-ai .ai-burst{display:none}}
 #for-ai .ai-launch:focus-visible{outline:2px solid var(--heading);outline-offset:3px}
 #for-ai .sec-ico .ai-hat{width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgb(0 0 0 / .24))}
 @media (prefers-reduced-motion:no-preference){
@@ -3703,16 +3681,6 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
   ];
   const backLegs = sprite('...kbbkk........kbbk','..kbbk...........kkbbkk','kkbbk..............kkbbkk','kkk...................kkk');
   const hat = section.querySelector('.ai-launch');
-  // A fixed set of stars keeps the stream independent of the tap burst.
-  for (let i=0; i<7; i++) {
-    const star = document.createElement('span');
-    star.className = 'ai-glint';
-    star.setAttribute('aria-hidden','true');
-    star.style.setProperty('--delay', (-i*400)+'ms');
-    star.style.setProperty('--lift', (-3-(i*5)%11)+'px');
-    star.style.setProperty('--drift', (58+(i*11)%24)+'px');
-    hat.append(star);
-  }
   const flight = document.createElement('div');
   const dust = document.createElement('canvas');
   const team = document.createElement('canvas');
@@ -3919,56 +3887,107 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
     trail(dt,x+4,y+sled+38);
     if (!sounded && armed && elapsed >= (duration-jingleLength)/2 && elapsed < duration+1.5-jingleLength) jingle();
   }
-  // The same square sparks as the runner, anchored to the pom-pom as the page scrolls.
+  // The stream and the tap burst share one surface, in CSS pixels from the pompom.
   const burst = document.createElement('canvas');
   burst.className = 'ai-burst';
-  burst.width = 120;
-  burst.height = 240;
   burst.setAttribute('aria-hidden','true');
   hat.append(burst);
   const glitter = burst.getContext('2d');
-  let burstFrame;
+  const card = section.querySelector('.ai-start');
+  const stars = [];
+  const tones = ['#ffb41c','#ffd952','#fff6bd','#ffcd38'];
+  let ledge, nextStar = 0;
+  function sizeStars() {
+    if (!glitter) return;
+    const box = burst.getBoundingClientRect();
+    const edge = card.getBoundingClientRect();
+    const x = box.left + 210, y = box.top + 160;
+    const w = Math.min(640, Math.floor(edge.right - box.left));
+    const h = Math.ceil(edge.top - box.top + 90);
+    ledge = {left:edge.left-x, right:edge.right-x, top:edge.top-y};
+    burst.style.width = w+'px';
+    burst.style.height = h+'px';
+    burst.width = w*2;
+    burst.height = h*2;
+    glitter.setTransform(2,0,0,2,420,320);
+    const range = document.createRange();
+    ledge.labels = [...section.querySelectorAll('.sec-n, h2')].map(el => {
+      range.selectNodeContents(el);
+      const r = range.getBoundingClientRect();
+      return {left:r.left-x, right:r.right-x, top:r.top-y, bottom:r.bottom-y};
+    });
+  }
+  function newStar(angle, dust=false) {
+    const tap = angle !== undefined;
+    // Fan out from vertical toward the card interior. Leave room for the rebounds.
+    const kick = tap ? 24+random()*48 : 0;
+    const spread = Math.max(0,Math.min(1,(ledge.right-12)/270));
+    stars.push({
+      tap, dust, x:0, y:0, age:0, spin:random()*tau,
+      vx:(4+random()*60)*spread,
+      vy:-(tap ? 70+random()*58 : 94+random()*58),
+      kickX:tap ? Math.sin(angle)*kick*spread : 0,
+      kickY:tap ? -Math.cos(angle)*kick : 0,
+      life:dust ? 1.65+random()*1.1 : 2.85+random()*.65,
+      bounce:.41+random()*.14, colour:tones[Math.floor(random()*tones.length)]
+    });
+  }
   function pop() {
     if (!glitter || reduced.matches) return;
-    cancelAnimationFrame(burstFrame);
-    const startTime = performance.now();
-    const pix = Array.from({length:42},(_,i) => ({
-      angle: tau*(i+random())/42, reach: 18+random()*34,
-      life: i%5 === 0 ? 2600+random()*750 : 1500+random()*1200,
-      speed: 30+random()*11, spin: random()*tau, star: i%5 === 0,
-      colour: ['#ffb41c','#ffd952','#fff6bd','#ffcd38'][i%4]
-    }));
-    const end = Math.max(...pix.map(p => p.life));
-    function scatter(now) {
-      glitter.clearRect(0,0,burst.width,burst.height);
-      if (reduced.matches || document.hidden) return;
-      const ms = Math.max(0,now-startTime);
-      if (ms >= end) return;
-      // The launch stays quick even as the stars linger and drift down.
-      const seconds = ms/1000;
-      const spread = 1 - (1 - Math.min(1,ms/680))**3;
-      const fall = seconds - .48*(1-Math.exp(-seconds/.48));
-      for (const p of pix) {
-        const t = ms/p.life;
-        if (t >= 1) continue;
-        const r = 2+p.reach*spread;
-        const sway = 3*spread*Math.sin(seconds*3+p.spin);
-        const x = Math.round(60+Math.cos(p.angle)*r+sway);
-        const y = Math.round(60+Math.sin(p.angle)*r*.82-6*spread+p.speed*fall);
-        glitter.globalAlpha = Math.min(1,(1-t)*2.5);
-        if (p.star) {
-          glitter.shadowColor = '#ffae00';
-          glitter.shadowBlur = 4;
-          spark(glitter,x,y,Math.sin(10*seconds+p.spin)>.15?2:1,p.colour);
-          glitter.shadowBlur = 0;
-        } else {
-          glitter.fillStyle = p.colour;
-          glitter.fillRect(x,y,Math.abs(Math.cos(t*9+p.spin))>.65?2:1,1);
-        }
-      }
-      burstFrame = requestAnimationFrame(scatter);
+    for (let i=stars.length-1;i>=0;i--) if (stars[i].tap) stars.splice(i,1);
+    for (let i=0;i<42;i++) newStar(Math.PI/4*(i+random())/42, i%5 !== 0);
+  }
+  function moveStar(p,dt) {
+    // The drift speeds up and slows down without reversing toward the left edge.
+    const impulse = Math.exp(-8*p.age)*(1-Math.exp(-8*dt));
+    p.age += dt;
+    p.x += p.kickX*impulse + p.vx*(1+.35*Math.sin(4*p.age+p.spin))*dt;
+    const before = p.y;
+    p.y += p.kickY*impulse + (p.vy + 90*dt)*dt;
+    p.vy += 180*dt;
+    const floor = ledge.top - (p.dust ? 2 : 5);
+    if (p.y >= floor && p.x >= ledge.left && p.x <= ledge.right) {
+      if (before > floor) { p.life = 0; return; }
+      // Reflect the part of this frame past the edge. Each hop loses energy.
+      p.vx *= .76;
+      p.vy = -Math.max(0,p.vy)*p.bounce;
+      p.y = floor - (p.y-floor)*p.bounce;
+      if (p.vy > -22) p.life = Math.min(p.life,p.age+.15);
     }
-    scatter(startTime);
+  }
+  function drawStars(dt) {
+    if (!glitter) return;
+    glitter.clearRect(-210,-160,burst.width/2,burst.height/2);
+    nextStar -= dt;
+    if (nextStar <= 0) {
+      newStar();
+      nextStar = .18+random()*.32;
+    }
+    for (let i=stars.length-1;i>=0;i--) {
+      const p = stars[i];
+      moveStar(p,dt);
+      const edge = Math.min(p.x+210,burst.width/2-210-p.x,ledge.top+90-p.y);
+      if (p.age >= p.life || edge <= 0) { stars.splice(i,1); continue; }
+      let alpha = Math.min(1,edge/30,(p.life-p.age)/.65,p.tap ? 1 : p.age/.16);
+      for (const r of ledge.labels) {
+        const gap = Math.max(r.left-p.x,p.x-r.right,r.top-p.y,p.y-r.bottom);
+        alpha *= Math.max(.12,Math.min(1,(gap+2)/12));
+      }
+      const twinkle = Math.sin(p.age*8+p.spin);
+      glitter.globalAlpha = alpha*(.86+.14*twinkle);
+      glitter.save();
+      glitter.translate(Math.round(p.x*2)/2,Math.round(p.y*2)/2);
+      glitter.scale(2,2);
+      if (p.dust) {
+        glitter.fillStyle = p.colour;
+        glitter.fillRect(-.5,-.5,twinkle>.4?2:1,1);
+      } else {
+        glitter.shadowColor = '#ffae00';
+        glitter.shadowBlur = 7;
+        spark(glitter,-.5,-.5,twinkle>.2?2:1,p.colour);
+      }
+      glitter.restore();
+    }
   }
   hat.addEventListener('click', () => {
     enableSound();
@@ -3981,6 +4000,7 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
     const dt = Math.min((now - last) / 1000, .06);
     last = now;
     fly(dt);
+    drawStars(dt);
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = ctx.strokeStyle = ink;
     ctx.lineCap = 'round';
@@ -4020,9 +4040,14 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
 
   function refresh() {
     cancelAnimationFrame(frame);
-    if (!visible || document.hidden) { hideFlight(); return; }
-    if (reduced.matches) return;
+    if (!visible || document.hidden || reduced.matches) {
+      stars.length = 0;
+      nextStar = 0;
+      hideFlight();
+      return;
+    }
     measure();
+    sizeStars();
     last = performance.now();
     if (width && height) frame = requestAnimationFrame(draw);
   }
