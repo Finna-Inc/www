@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help us decide where Finna opens next · Finna</title>
+<meta name="description" content="Finna opens country by country. Tell us where you live and who you bank and insure with, and help decide where we open next and who we partner with.">
+<!-- THE CROSS-BORDER WAITLIST (13 Dec 2026; live on finnafamilyoffice.com since 14 Dec 2026)
+     From Christian's brief and memo of 11 and 13 Dec 2026 ("Finna cross-border waitlist"). A waitlist
+     for households whose bank, insurer or mortgage lender may sit in another country than the one
+     they live in. It began as a pilot for Denmark and Switzerland and since 14 Dec 2026 covers every
+     European country, the US and Canada. What people ask for decides where Finna opens next and
+     what it connects first. It is separate from the Pro waitlist (waitlist.html), which is not touched.
+
+     TWO STEPS, ONE SEND (one step outside the covered markets). 1 · first name, last name, email and
+     where you live. 2 · optional: the
+     banks, insurers and mortgage lenders to connect, providers abroad, and the one that matters
+     most, or Skip. The site has no server, so it reaches Mailchimp the way the Pro waitlist does,
+     from the page; that can add a contact but never update one, so everything goes in one send at
+     the end (Christian, 13 Dec 2026). Someone who leaves on step 2 has not joined.
+
+     LIVE (14 Dec 2026, Christian: "please integrate on website and to mailchimp"). The page sends
+     to its own Mailchimp audience, "Finna cross-border waitlist" (Christian: "a new audience",
+     13 Dec 2026), never the Pro list. One step: no confirmation email. The privacy page says what
+     it collects (Privacy › What the waitlists collect); that wording is not yet reviewed by
+     counsel. Setting LIVE to false in the script turns it back into the labelled preview. It loads
+     analytics.js like every published page, and sends waitlist_country_join with the country's
+     code and the route (providers, skip or quick) when someone joins.
+
+     WHO IT IS FOR (Christian, 14 Dec 2026). Families everywhere: "we should have all European, US and
+     Canadian on it", and anyone elsewhere "should be able to sign up easily with their name and email
+     and country so we will have that country on our priority list". The covered markets are the
+     directory's "countries" (every European country, the US and Canada): living in one, step 2 asks
+     about providers. Living anywhere else, the first key reads Join the waitlist and the signup is
+     sent from step 1. The intro says what it is for: demand decides where Finna opens next and who
+     it partners with, gathered through social campaigns. Replaces join.html, which now forwards here.
+
+     ENTRY LINKS. ?country=<two letters> preselects that country (?country=dk, ?country=us, …); the
+     person can change it. Without one, the browser's time zone picks a starting country (the table
+     from join.html), and the language's region is the fallback. ?utm_source= is kept as SOURCE, and
+     the ?country= value as ENTRY, so each campaign link can be told apart.
+
+     THE DIRECTORY is cross-border-providers.js (a JSON seed: see its header). It lists what can be
+     asked for, never what Finna can connect today.
+
+     COPY IS A DRAFT for Christian; the consent and privacy lines are for Tanu and counsel. -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#161616">
+<link rel="stylesheet" href="chrome/fonts.css?v=0c6cbb49">
+<link rel="stylesheet" href="brand-v2/tokens.css?v=a082a134">
+<link rel="stylesheet" href="site.css?v=66774536">
+<link rel="stylesheet" href="nav-site.css?v=d8d24f03">
+<link rel="stylesheet" href="vendor/lenis.css?v=599bcc02">
+<link rel="stylesheet" href="site-v2.css?v=6064032a">
+<script src="analytics.js?v=a0795425" async></script>
+<!-- No analytics.js while this is a preview (the brief: no tracking or analytics). build/site.py
+     requires it on every published page, so add it when the page goes live. -->
+<style>
+/* ── THE CROSS-BORDER WAITLIST ── (13 Dec 2026) ────────────────────────────────────────────
+   Built on the waitlist's own pieces: the dark hero, .wl-input for every field, the green key,
+   .wl-note, .wl-done. What is new here is the provider step: labels above the fields (the brief
+   asks for visible labels, which the Pro form does without), a searchable list with chosen
+   names as chips, a row for a provider abroad, and a choice of the one that matters most.
+   White at an alpha is how the waitlist draws on this ground, so the same steps are used here
+   (28% edge, 44% hover, 6–10% fill, 60–82% for words). Kept on the page while it is a preview;
+   move it into site.css when the page goes live. */
+.xb [hidden]{display:none !important}   /* keys, fields and tags set their own display, which beat [hidden] */
+.xb > section{padding:0}            /* the site gives every section a band's padding; these are steps of one form */
+.xb-tag{display:inline-flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-6);
+  padding:var(--space-1) var(--space-3);border:var(--line-hairline) solid color-mix(in srgb,var(--white) 28%,transparent);
+  border-radius:var(--r-chip);font:var(--weight-label) var(--text-label)/1.4 var(--font-sans);
+  color:color-mix(in srgb,var(--white) 82%,transparent)}
+.xb-tag::before{content:"";width:calc(var(--space-1) * 1.5);height:calc(var(--space-1) * 1.5);border-radius:50%;background:var(--gold-light);flex:none}
+.xb h1:focus{outline:none}
+.xb .lede{max-width:44ch;margin-top:var(--space-5)}
+
+/* THE SPLIT (14 Dec 2026, Christian: "a lot of text, and not super exciting … more urgent but still
+   professional"). Words on the left, the form beside them as a card, so on a desktop the whole
+   ask sits above the fold. One column below 1024px, words first. */
+.xb-hero .inner{padding-block:clamp(calc(var(--space-8) + var(--space-6)),11vw,calc(var(--space-8) * 2)) calc(var(--space-8) + var(--space-7))}
+.xb-split{display:grid;gap:var(--space-6)}
+@media (min-width:1024px){
+  .xb-split{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:var(--space-7);align-items:center}
+  #xbStep2.xb-split{align-items:start}
+  #xbStep2 .xb-pitch{position:sticky;top:calc(var(--space-8) + var(--space-6))}
+}
+.xb-pitch > :last-child{margin-bottom:0}
+.xb-done{max-width:42rem;margin-inline:auto}
+
+/* the status label in attention's Champagne (the brand's .status-label.attention): the one thing
+   on the page that keeps moving is its dot */
+.xb-live{display:inline-flex;align-items:center;gap:var(--space-2);margin:0 0 var(--space-6);
+  padding:var(--space-2) var(--space-4);border-radius:var(--r-pill);background:var(--gold-light);color:var(--black);
+  font:var(--weight-heading) var(--text-label)/1 var(--font-sans)}
+.xb-pulse{position:relative;flex:none;width:var(--space-2);height:var(--space-2);border-radius:50%;background:var(--black)}
+.xb-pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--black);animation:xb-pulse 1.8s var(--ease) infinite}
+@keyframes xb-pulse{from{transform:scale(1);opacity:.45}to{transform:scale(2.8);opacity:0}}
+
+/* THE HEADLINE'S LAST LINE IS A COUNTRY. It rolls through a few names and lands on the person's
+   own (the link's ?country=, the time zone, or the list); a Champagne underline marks it as theirs. */
+.xb-pitch h1{max-width:13em}
+.xb-wheel{display:block;position:relative;height:1.24em;margin-bottom:-.16em;overflow:clip;white-space:nowrap}
+.xb-w{position:absolute;inset:auto auto 0 0;line-height:1.24;
+  transition:transform calc(var(--t-move) * 2) var(--ease),opacity calc(var(--t-move) * 2) var(--ease)}
+.xb-w.is-below{transform:translateY(90%);opacity:0}
+.xb-w.is-above{transform:translateY(-90%);opacity:0}
+.xb-w.is-you{text-decoration:underline;text-decoration-color:var(--gold-light);
+  text-decoration-thickness:.055em;text-underline-offset:.14em}
+
+/* the form's card: the waitlist's own glass, a step up from the fields inside it */
+.xb-card{min-width:0;padding:var(--space-6);border-radius:var(--r-card);
+  background:color-mix(in srgb,var(--white) 6%,transparent);
+  border:var(--line-hairline) solid color-mix(in srgb,var(--white) 14%,transparent)}
+.xb-card-h{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-5)}
+.xb-card-t{font-size:var(--text-subhead);font-weight:var(--weight-heading);letter-spacing:var(--track-heading);color:var(--white)}
+.xb-card-n{flex:none;font:var(--weight-label) var(--text-label)/1.3 var(--font-sans);color:color-mix(in srgb,var(--white) 60%,transparent)}
+.xb-card .xb-form{margin-top:0}
+.xb-card .xb-acts .key{flex:1 1 100%}
+.xb-card .wl-msg:empty{margin:0;min-height:0}
+.xb-card > .wl-note{margin-top:var(--space-4);max-width:none}
+.xb-card > :last-child{margin-bottom:0}
+.xb-card-h + .xb-grp{margin-top:0;padding-top:0;border-top:0}
+
+/* THE COUNTRIES IN THE RUNNING, at the hero's foot: a slow, quiet line of names.
+   It stops while the form is in use, and never moves for someone who asks for less motion. */
+.xb-hero > .xb-run{position:absolute;left:0;right:0;bottom:var(--space-7);overflow:clip;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,var(--black) 10%,var(--black) 90%,transparent);
+          mask-image:linear-gradient(90deg,transparent,var(--black) 10%,var(--black) 90%,transparent)}
+.xb-run-t{display:flex;width:max-content;animation:xb-run 360s linear infinite;
+  font:var(--weight-reading) var(--text-title)/1.2 var(--font-sans);letter-spacing:var(--track-heading);
+  color:color-mix(in srgb,var(--white) 16%,transparent)}
+.xb-run-t span{display:inline-flex;align-items:center;white-space:nowrap;transition:color var(--t-move) var(--ease)}
+.xb-run-t span::before{content:"";width:var(--space-1);height:var(--space-1);margin:0 var(--space-6);border-radius:50%;background:currentColor}
+.xb-hero.is-busy .xb-run-t,.xb-hero.is-busy .xb-pulse::after{animation-play-state:paused}
+@keyframes xb-run{to{transform:translateX(-50%)}}
+/* fields: a visible label above each, the error under it */
+.xb-form{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4) var(--space-3);margin-top:var(--space-6)}
+.xb-f{display:grid;gap:var(--space-2);min-width:0;align-content:start}
+.xb-f.wide{grid-column:1 / -1}
+.xb-label{font:var(--weight-label) var(--text-label)/1.3 var(--font-sans);
+  color:color-mix(in srgb,var(--white) 82%,transparent)}
+.xb-label i{font-style:normal;color:color-mix(in srgb,var(--white) 60%,transparent)}
+.xb .wl-input{width:100%}
+.xb .wl-input[aria-invalid="true"]{border-color:var(--warning)}
+.xb-sel{position:relative;min-width:0}
+.xb-sel select{width:100%;padding-right:var(--space-7);cursor:pointer;appearance:none;-webkit-appearance:none;
+  color-scheme:dark;text-overflow:ellipsis}
+.xb-sel select:invalid{color:color-mix(in srgb,var(--white) 45%,transparent)}
+.xb-sel option{background:var(--bg-dark);color:var(--white)}
+.xb-sel .ic,.xb-combo .xb-tog .ic{color:color-mix(in srgb,var(--white) 72%,transparent)}
+.xb-sel .ic{position:absolute;top:50%;right:var(--space-4);transform:translateY(-50%);pointer-events:none}
+.xb-err{margin:0;font:var(--weight-label) var(--text-label)/1.4 var(--font-sans);color:var(--white)}
+.xb-err::before{content:"";display:inline-block;width:calc(var(--space-1) * 1.5);height:calc(var(--space-1) * 1.5);margin-right:var(--space-2);
+  border-radius:50%;background:var(--warning);vertical-align:.15em}
+.xb-err:empty{display:none}
+.xb-hint{margin:0;font-size:var(--text-label);line-height:1.5;color:color-mix(in srgb,var(--white) 60%,transparent)}
+.xb-acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-5);margin-top:var(--space-5)}
+.xb-form .xb-acts{grid-column:1 / -1;margin-top:var(--space-2)}
+.xb .wl-note a,.xb-hint a{color:inherit}
+
+/* a quiet text key on the dark ground: Edit, Remove, Cancel, Skip */
+.xb-q{position:relative;padding:var(--space-1) 0;border:0;background:none;cursor:pointer;
+  font:var(--weight-label) var(--text-label)/1.4 var(--font-sans);color:var(--white);
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.xb-q:hover{text-decoration-thickness:2px}
+.xb-q:focus-visible{outline:2px solid var(--white);outline-offset:3px;border-radius:2px}
+.xb-q.big{font-size:var(--text-reading)}
+
+/* the person, on step 2: who is joining, and a way back to change it */
+.xb-who{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2) var(--space-4);
+  margin:0 0 var(--space-6);padding:var(--space-3) var(--space-4);border-radius:var(--r-card);
+  background:color-mix(in srgb,var(--white) 6%,transparent);
+  border:var(--line-hairline) solid color-mix(in srgb,var(--white) 14%,transparent);font-size:var(--text-label);line-height:1.5;
+  color:color-mix(in srgb,var(--white) 82%,transparent)}
+.xb-who b{color:var(--white);font-weight:var(--weight-label)}
+.xb-opt-note{margin-top:var(--space-5);display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2) var(--space-5)}
+.xb-opt-note .wl-note{margin:0}
+.xb-opt-note .wl-note b{color:var(--white);font-weight:var(--weight-label)}
+
+/* a group of questions on step 2 */
+.xb-grp{margin-top:var(--space-7);padding-top:var(--space-5);
+  border-top:var(--line-hairline) solid color-mix(in srgb,var(--white) 14%,transparent)}
+.xb-grp h2{font-size:var(--text-subhead);font-weight:var(--weight-heading);letter-spacing:var(--track-heading);color:var(--white)}
+.xb-grp > .xb-hint{margin-top:var(--space-2)}
+.xb-fields{display:grid;gap:var(--space-5);margin-top:var(--space-5)}
+
+/* THE SEARCHABLE LIST: a combobox (the field) over a listbox (the names). The list opens under
+   the field on a tap, a click or ↓, filters as you type, ignores accents ("Zurcher" finds
+   Zürcher), and finds old and short names (Topdanmark finds If). Chosen names leave as chips.
+   The list sits in the page's flow and pushes what follows down while it is open: floated over
+   the page it covered the next field and the Add key, where a tap meant for them chose a name.
+   A wheel or a swipe over the list scrolls the list and only the list: the page's smooth scroll
+   (Lenis) skips it (data-lenis-prevent, set by the script), and at either end it does not hand
+   the scroll on to the page (overscroll-behavior). */
+.xb-combo{position:relative}
+.xb-combo .wl-input{padding-right:var(--space-7)}
+.xb-tog{position:absolute;top:0;right:0;height:var(--key-height-l);width:var(--space-7);display:grid;place-items:center;
+  border:0;background:none;cursor:pointer;color:inherit}
+.xb-tog .ic{transition:transform var(--t-state) var(--ease)}
+.xb-combo.open .xb-tog .ic{transform:rotate(180deg)}
+.xb-list{position:relative;margin:var(--space-2) 0 0;padding:var(--space-2);
+  list-style:none;max-height:min(20rem,52vh);overflow:auto;overscroll-behavior:contain;
+  background:var(--bg-dark);border:var(--line-hairline) solid color-mix(in srgb,var(--white) 28%,transparent);
+  border-radius:var(--r-card);box-shadow:0 18px 40px color-mix(in srgb,var(--black) 55%,transparent)}
+.xb-list[hidden]{display:none}
+.xb-opt{display:flex;align-items:center;gap:var(--space-3);min-height:var(--key-touch-target);
+  padding:var(--space-2) var(--space-3);border-radius:var(--r-chip);cursor:pointer;color:var(--white);
+  font-size:var(--text-reading);line-height:1.3}
+.xb-opt span{flex:1;min-width:0}
+.xb-opt small{display:block;font-size:var(--text-label);color:color-mix(in srgb,var(--white) 60%,transparent)}
+.xb-opt .ic{flex:none;opacity:0}
+.xb-opt[aria-selected="true"] .ic{opacity:1}
+.xb-opt.is-active{background:color-mix(in srgb,var(--white) 12%,transparent)}
+.xb-opt.sep{margin-top:var(--space-2);border-top:var(--line-hairline) solid color-mix(in srgb,var(--white) 14%,transparent);
+  border-radius:0 0 var(--r-chip) var(--r-chip)}
+.xb-empty{padding:var(--space-3);font-size:var(--text-label);color:color-mix(in srgb,var(--white) 60%,transparent)}
+@media (hover:hover){.xb-opt:hover{background:color-mix(in srgb,var(--white) 8%,transparent)}
+  .xb-opt.is-active:hover{background:color-mix(in srgb,var(--white) 12%,transparent)}}
+
+/* chosen names: chips with their own remove key, reachable on a phone (the hit area is 44px) */
+.xb-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0;padding:0;list-style:none}
+.xb-chips:empty{display:none}
+.xb-chip{display:inline-flex;align-items:center;gap:var(--space-1);max-width:100%;
+  padding:0 0 0 var(--space-3);border-radius:var(--r-chip);
+  background:color-mix(in srgb,var(--white) 10%,transparent);
+  border:var(--line-hairline) solid color-mix(in srgb,var(--white) 28%,transparent);
+  font:var(--weight-label) var(--text-label)/1.4 var(--font-sans);color:var(--white)}
+.xb-chip > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xb-chip em{font-style:normal;color:color-mix(in srgb,var(--white) 60%,transparent)}
+.xb-x{position:relative;flex:none;display:grid;place-items:center;width:var(--key-height-s);height:var(--key-height-s);border:0;border-radius:var(--r-chip);
+  background:none;color:var(--white);cursor:pointer}
+.xb-x::after{content:"";position:absolute;inset:calc(var(--space-2) * -1)}
+.xb-x:hover{background:color-mix(in srgb,var(--white) 12%,transparent)}
+.xb-x:focus-visible{outline:2px solid var(--white);outline-offset:1px}
+
+/* providers abroad: the list of what was added, and the row that adds one */
+.xb-ab-list{display:grid;gap:var(--space-2);margin:var(--space-4) 0 0;padding:0;list-style:none}
+.xb-ab-list:empty{display:none}
+.xb-ab-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);
+  padding:var(--space-3) var(--space-4);border-radius:var(--r-card);
+  background:color-mix(in srgb,var(--white) 6%,transparent);border:var(--line-hairline) solid color-mix(in srgb,var(--white) 14%,transparent)}
+.xb-ab-item b{display:block;font-weight:var(--weight-label);color:var(--white)}
+.xb-ab-item small{font-size:var(--text-label);color:color-mix(in srgb,var(--white) 60%,transparent)}
+.xb-ab-item .xb-ab-k{display:flex;gap:var(--space-4)}
+.xb-ab-ed{margin-top:var(--space-4);padding:var(--space-5);border-radius:var(--r-card);
+  border:var(--line-hairline) solid color-mix(in srgb,var(--white) 28%,transparent);background:color-mix(in srgb,var(--white) 4%,transparent)}
+.xb-ab-ed legend{padding:0;font:var(--weight-heading) var(--text-reading)/1.3 var(--font-sans);color:var(--white)}
+.xb-ab-ed fieldset{margin:0;padding:0;border:0;min-width:0}
+.xb-ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4) var(--space-3);margin-top:var(--space-4)}
+.xb-ab-grid .wide{grid-column:1 / -1}
+.xb-add{margin-top:var(--space-4)}
+
+/* the one that matters most: a plain radio list */
+.xb-prio{margin:var(--space-4) 0 0;padding:0;border:0;min-width:0}
+.xb-prio legend{padding:0}
+.xb-radios{display:grid;gap:var(--space-2);margin-top:var(--space-3)}
+.xb-radio{display:flex;align-items:center;gap:var(--space-3);min-height:var(--key-touch-target);
+  padding:var(--space-2) var(--space-4);border-radius:var(--r-card);cursor:pointer;
+  border:var(--line-hairline) solid color-mix(in srgb,var(--white) 14%,transparent);color:var(--white);font-size:var(--text-reading)}
+.xb-radio small{color:color-mix(in srgb,var(--white) 60%,transparent);font-size:var(--text-label)}
+.xb-radio input{flex:none;margin:0;accent-color:var(--white);color-scheme:dark}
+.xb-radio:has(input:checked){background:color-mix(in srgb,var(--white) 10%,transparent);
+  border-color:color-mix(in srgb,var(--white) 44%,transparent)}
+.xb-radio:has(input:focus-visible){outline:2px solid var(--white);outline-offset:2px}
+
+/* the end: the waitlist's answer, and in the preview what would have been sent */
+.xb-done .xb-tag{margin:var(--space-6) auto 0}
+.xb-sent{margin:var(--space-7) auto 0;max-width:36rem;text-align:left}
+.xb-sent summary{cursor:pointer;font:var(--weight-label) var(--text-reading)/1.4 var(--font-sans);color:var(--white)}
+.xb-sent summary:focus-visible{outline:2px solid var(--white);outline-offset:3px;border-radius:2px}
+.xb-sent dl{display:grid;grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-4);margin:var(--space-4) 0 0;
+  padding:var(--space-4);border-radius:var(--r-card);background:color-mix(in srgb,var(--white) 6%,transparent);
+  font-size:var(--text-label);line-height:1.5}
+.xb-sent dt{font-family:var(--font-sans);font-weight:var(--weight-label);color:color-mix(in srgb,var(--white) 60%,transparent)}
+.xb-sent dd{margin:0;color:var(--white);overflow-wrap:anywhere}
+.xb-done .jn-acts{animation:none}
+.xb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+@media (max-width:767px){
+  .xb-hero .inner{padding-bottom:calc(var(--space-8) + var(--space-5))}
+  .xb-card{padding:var(--space-5) var(--space-4)}
+  .xb-live{margin-bottom:var(--space-5)}
+  .xb-run-t{font-size:var(--text-subhead)}
+  .xb-hero > .xb-run{bottom:var(--space-6)}
+  .xb-tog{height:var(--key-height-xl)}
+  .xb-form,.xb-ab-grid{grid-template-columns:1fr}
+  .xb-acts .key{flex:1 1 100%}
+  .xb-ab-ed{padding:var(--space-4)}
+  .xb-sent dl{grid-template-columns:1fr;gap:0 var(--space-4)}
+  .xb-sent dd{margin-bottom:var(--space-3)}
+}
+@media (prefers-reduced-motion:reduce){.xb-tog .ic,.xb-w{transition:none}.xb-run-t,.xb-pulse::after{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- THE SITE'S NAVIGATION, 1:1 from the 2026-09 build. The desks menu opens on hover
+     with a pointer and on click or Enter without one; the rows carry the ratified icons. -->
+<div class="nav-outer">
+  <nav class="nav">
+    <a class="brand" href="./" aria-label="Finna, home">
+      <svg class="mark" viewBox="38.75 38.75 50.5 50.5" fill="none" aria-hidden="true"><circle cx="57" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5"/><circle cx="71" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5"/><circle cx="71" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5"/><circle cx="57" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5"/><path d="M64 56.06 A16.5 16.5 0 0 1 71.94 64 A16.5 16.5 0 0 1 64 71.94 A16.5 16.5 0 0 1 56.06 64 A16.5 16.5 0 0 1 64 56.06 Z" fill="currentColor"/></svg>
+      <b>Finna</b>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="how-it-works.html">How it works</a>
+      <div class="nav-has-dd" data-dd>
+        <a href="your-family-office.html" class="nav-dd-t" aria-expanded="false" aria-haspopup="true">Your family office<svg width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true" class="nav-chev"><path d="M1 1.2 4.5 4.8 8 1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-ddw">
+          <div class="nav-dd">
+            <a class="nav-ddl" href="records.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.6" cy="12.4" r="2.3"/> <circle cx="16.4" cy="12.4" r="2.3"/> <path d="M3.9 20v-.5a3.7 3.7 0 0 1 7.4 0V20"/> <path d="M12.7 20v-.5a3.7 3.7 0 0 1 7.4 0V20"/> <path d="M12 3.1A5.734 5.734 0 0 1 13.9 5A5.734 5.734 0 0 1 12 6.9A5.734 5.734 0 0 1 10.1 5A5.734 5.734 0 0 1 12 3.1Z" fill="currentColor" stroke="none"/></svg>Records</a>
+            <a class="nav-ddl" href="governance.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="12.6" height="12.6" rx="4"/> <path d="M6.5 14.4 9 16.9 13.5 11.6"/> <path d="M8 8V6.6A2.6 2.6 0 0 1 10.6 4h7.8A2.6 2.6 0 0 1 21 6.6V15a2.6 2.6 0 0 1-2.6 2.6h-2.8"/></svg>Governance</a>
+            <a class="nav-ddl" href="investment.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="13.6" width="3.8" height="6.8" rx="1.9"/> <rect x="9.1" y="10.4" width="3.8" height="10" rx="1.9"/> <rect x="14.6" y="7" width="3.8" height="13.4" rx="1.9"/> <path d="M16.5 1.6A5.734 5.734 0 0 1 18.4 3.5A5.734 5.734 0 0 1 16.5 5.4A5.734 5.734 0 0 1 14.6 3.5A5.734 5.734 0 0 1 16.5 1.6Z" fill="currentColor" stroke="none"/></svg>Investment</a>
+            <a class="nav-ddl" href="protection.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 4.8 6v5.6c0 4.4 3 7.1 7.2 8.6 4.2-1.5 7.2-4.2 7.2-8.6V6Z"/> <path d="M12 9.1A6.941 6.941 0 0 1 14.3 11.4A6.941 6.941 0 0 1 12 13.7A6.941 6.941 0 0 1 9.7 11.4A6.941 6.941 0 0 1 12 9.1Z" fill="currentColor" stroke="none"/></svg>Protection</a>
+            <a class="nav-ddl" href="succession.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 12h5.8"/> <path d="M16.7 9.3 19.4 12 16.7 14.7"/> <path d="M8 9A9.054 9.054 0 0 1 11 12A9.054 9.054 0 0 1 8 15A9.054 9.054 0 0 1 5 12A9.054 9.054 0 0 1 8 9Z" fill="currentColor" stroke="none"/></svg>Succession</a>
+            <span class="nav-dd-rule"></span>
+            <a class="nav-ddl is-sub" href="what-is-a-family-office.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.8"/> <circle cx="12" cy="4.6" r="1.9"/> <circle cx="4.8" cy="17.4" r="1.9"/> <circle cx="19.2" cy="17.4" r="1.9"/> <path d="M12 9.2V6.5"/> <path d="M9.8 13.8 6.4 16.2"/> <path d="M14.2 13.8 17.6 16.2"/> <path d="M12 10.5A4.527 4.527 0 0 1 13.5 12A4.527 4.527 0 0 1 12 13.5A4.527 4.527 0 0 1 10.5 12A4.527 4.527 0 0 1 12 10.5Z" fill="currentColor" stroke="none"/></svg>What is a family office?</a>
+          </div>
+        </div>
+      </div>
+      <a href="learn.html">Learn</a>
+      <a href="watch.html">Watch</a>
+      <a href="pricing.html">Pricing</a>
+      <div class="nav-has-dd" data-dd>
+        <a href="about.html" class="nav-dd-t" aria-expanded="false" aria-haspopup="true">About<svg width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true" class="nav-chev"><path d="M1 1.2 4.5 4.8 8 1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-ddw">
+          <div class="nav-dd nav-dd-s">
+            <a class="nav-ddl" href="about.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.6" width="18" height="12.4" rx="3.6"/> <path d="M8.9 7.6V6.2A2.2 2.2 0 0 1 11.1 4h1.8a2.2 2.2 0 0 1 2.2 2.2v1.4"/> <path d="M3 12.6h6.2"/> <path d="M14.8 12.6H21"/> <rect x="9.2" y="11.1" width="5.6" height="3" rx="1.5"/></svg>About Finna</a>
+            <a class="nav-ddl" href="news.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.9 3.6H8.2A2.6 2.6 0 0 0 5.6 6.2v11.6a2.6 2.6 0 0 0 2.6 2.6h7.6a2.6 2.6 0 0 0 2.6-2.6V8.1z"/> <path d="M13.9 3.6v4.5h4.5"/> <path d="M9 12.8h6"/> <path d="M9 16.2h3.6"/></svg>News</a>
+            <a class="nav-ddl" href="investors.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.6 9 11.9l3.4 3.2 8.1-8.5"/> <path d="M15.6 6.6h5v5"/></svg>Investors</a>
+          </div>
+        </div>
+      </div>
+      <a class="key key-s nav-cta-m" href="https://app.finnafamilyoffice.com/">Explore your family office<svg width="18" height="18" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+    <a class="key key-s" href="https://app.finnafamilyoffice.com/">Explore your family office<svg width="18" height="18" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  </nav>
+</div>
+
+<div class="hero on-dark xb-hero" id="top">
+  <div class="wrap inner">
+    <div class="xb" id="xb">
+
+      <!-- PREVIEW TAG: says plainly that nothing is sent. The script removes it when LIVE is on. -->
+      <p class="xb-tag" id="xbPreviewTag">Private preview · nothing you type here is sent</p>
+
+      <noscript><p class="lede">This waitlist needs JavaScript. Turn it on and reload the page.</p></noscript>
+
+      <!-- ── STEP 1 · JOIN ─────────────────────────────────────────────────────────────── -->
+      <section id="xbStep1" class="xb-split" aria-labelledby="xbH1" hidden>
+        <div class="xb-pitch">
+          <p class="xb-live"><span class="xb-pulse" aria-hidden="true"></span>Choosing the next countries</p>
+          <h1 id="xbH1" tabindex="-1"><span class="xb-sr">Make your country Finna’s next.</span><span aria-hidden="true">Make Finna’s next country <span class="xb-wheel" id="xbWheel"><span class="xb-w">Germany.</span></span></span></h1>
+          <p class="lede">More countries want Finna than we can open at once. The families who join decide where we go next, and which banks we partner with there.</p>
+        </div>
+
+        <div class="xb-card">
+          <div class="xb-card-h">
+            <h2 class="xb-card-t">Join the waitlist</h2>
+            <span class="xb-card-n" id="xbSteps1">Step 1 of 2</span>
+          </div>
+          <form class="xb-form" id="xbForm1" novalidate>
+            <div class="xb-f wide">
+              <label class="xb-label" for="xbRes">Where you live</label>
+              <div class="xb-sel">
+                <select class="wl-input" id="xbRes" required aria-describedby="xbResErr" autocomplete="country-name">
+                  <option value="" disabled selected>Choose your country</option>
+                </select>
+                <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+              <p class="xb-err" id="xbResErr"></p>
+            </div>
+            <div class="xb-f">
+              <label class="xb-label" for="xbFirst">First name</label>
+              <input class="wl-input" id="xbFirst" type="text" autocomplete="given-name" required aria-describedby="xbFirstErr">
+              <p class="xb-err" id="xbFirstErr"></p>
+            </div>
+            <div class="xb-f">
+              <label class="xb-label" for="xbLast">Last name</label>
+              <input class="wl-input" id="xbLast" type="text" autocomplete="family-name" required aria-describedby="xbLastErr">
+              <p class="xb-err" id="xbLastErr"></p>
+            </div>
+            <div class="xb-f wide">
+              <label class="xb-label" for="xbEmail">Email</label>
+              <input class="wl-input" id="xbEmail" type="email" autocomplete="email" spellcheck="false" required aria-describedby="xbEmailErr">
+              <p class="xb-err" id="xbEmailErr"></p>
+            </div>
+            <div class="wl-bot" aria-hidden="true"><input type="text" id="xbBot" tabindex="-1" value="" autocomplete="off"></div>
+            <div class="xb-acts">
+              <button class="key key-l key-white" type="submit" id="xbGo1">Continue</button>
+            </div>
+          </form>
+          <p class="wl-msg" id="xbMsg1" role="status" aria-live="polite"></p>
+          <p class="wl-note"><span id="xbNote1">Next: the banks and insurers you use. Optional.</span> One email when Finna opens where you live. <a href="privacy.html">How we handle your details</a>.</p>
+        </div>
+      </section>
+
+      <!-- ── STEP 2 · WHAT TO CONNECT (optional) ─────────────────────────────────────────── -->
+      <section id="xbStep2" class="xb-split" aria-labelledby="xbH2" hidden>
+        <div class="xb-pitch">
+          <div class="xb-who">
+            <span>Joining as <b id="xbWhoName"></b> · <span id="xbWhoEmail"></span> · lives in <b id="xbWhoRes"></b></span>
+            <button class="xb-q" type="button" id="xbEdit1">Edit<span class="xb-sr"> your details</span></button>
+          </div>
+          <h1 id="xbH2" tabindex="-1">Which providers should Finna connect first?</h1>
+          <p class="lede">Your choices help us prioritise the connections that matter to you, so you can see more of your finances in one place.</p>
+          <div class="xb-opt-note">
+            <p class="wl-note"><b>Optional.</b> We only ask for provider names. You won’t connect an account or share account details here.</p>
+            <button class="xb-q big" type="button" id="xbSkip">Skip and join</button>
+          </div>
+        </div>
+
+        <div class="xb-card">
+          <div class="xb-card-h">
+            <h2 class="xb-card-t">Your banks and insurers</h2>
+            <span class="xb-card-n">Step 2 of 2</span>
+          </div>
+          <div class="xb-grp" role="group" aria-labelledby="xbDomH">
+            <h2 id="xbDomH">In <span id="xbDomCountry"></span></h2>
+            <p class="xb-hint" id="xbDomHint"></p>
+            <div class="xb-fields" id="xbDomFields"></div>
+          </div>
+
+          <div class="xb-grp" role="group" aria-labelledby="xbAbH">
+            <h2 id="xbAbH">In another country</h2>
+            <p class="xb-hint">A bank account, mortgage or policy abroad. Adding one does not change where you live.</p>
+            <ul class="xb-ab-list" id="xbAbList" aria-label="Providers abroad"></ul>
+            <div class="xb-ab-ed" id="xbAbEd" hidden>
+              <fieldset>
+                <legend id="xbAbLegend">Add a provider abroad</legend>
+                <div class="xb-ab-grid">
+                  <div class="xb-f">
+                    <label class="xb-label" for="xbAbCountry">Country</label>
+                    <div class="xb-sel">
+                      <select class="wl-input" id="xbAbCountry" aria-describedby="xbAbCountryErr">
+                        <option value="" disabled selected>Choose a country</option>
+                      </select>
+                      <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                    <p class="xb-err" id="xbAbCountryErr"></p>
+                  </div>
+                  <div class="xb-f">
+                    <label class="xb-label" for="xbAbType">Type</label>
+                    <div class="xb-sel">
+                      <select class="wl-input" id="xbAbType" aria-describedby="xbAbTypeErr">
+                        <option value="" disabled selected>Choose a type</option>
+                        <option value="bank">Bank</option>
+                        <option value="insurer">Insurer</option>
+                        <option value="mortgage">Mortgage lender</option>
+                      </select>
+                      <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                    <p class="xb-err" id="xbAbTypeErr"></p>
+                  </div>
+                  <div class="xb-f wide" id="xbAbNameF"></div>
+                </div>
+                <div class="xb-acts">
+                  <button class="key key-m key-2" type="button" id="xbAbSave">Add provider</button>
+                  <button class="xb-q" type="button" id="xbAbCancel">Cancel</button>
+                </div>
+              </fieldset>
+            </div>
+            <button class="key key-m key-2 xb-add" type="button" id="xbAbAdd">Add a provider abroad</button>
+          </div>
+
+          <div class="xb-grp" id="xbPrioG" hidden>
+            <fieldset class="xb-prio">
+              <legend><h2>Which one matters most?</h2></legend>
+              <p class="xb-hint">Optional. It can be one abroad.</p>
+              <div class="xb-radios" id="xbPrio"></div>
+            </fieldset>
+          </div>
+
+          <div class="xb-acts xb-grp">
+            <button class="key key-l key-white" type="button" id="xbJoin">Join the waitlist</button>
+          </div>
+          <p class="wl-msg" id="xbMsg" role="status" aria-live="polite"></p>
+          <p class="wl-note">Joining asks nothing of your bank, insurer or lender, and we never send them your name or email. <a href="privacy.html">How we handle your details</a>.</p>
+        </div>
+      </section>
+
+      <!-- ── THE END ─────────────────────────────────────────────────────────────────────── -->
+      <section id="xbDone" class="wl-done xb-done" hidden>
+        <svg class="wl-done-mark" width="104" height="104" viewBox="38.75 38.75 50.5 50.5" fill="none" aria-hidden="true">
+          <circle cx="57" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="71" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="71" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="57" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M64 56.06 A16.5 16.5 0 0 1 71.94 64 A16.5 16.5 0 0 1 64 71.94 A16.5 16.5 0 0 1 56.06 64 A16.5 16.5 0 0 1 64 56.06 Z" fill="currentColor"/>
+        </svg>
+        <p class="xb-tag" id="xbDoneTag">Simulated · nobody has joined</p>
+        <h1 id="xbDoneH" tabindex="-1"></h1>
+        <p class="lede" id="xbDoneP"></p>
+        <details class="xb-sent" id="xbSent">
+          <summary>What the live page would send to Mailchimp</summary>
+          <dl id="xbSentDl"></dl>
+        </details>
+        <div class="jn-acts">
+          <button class="key key-l key-white" type="button" id="xbAgain">Try it again</button>
+          <button class="xb-q big" type="button" id="xbBack">Change the answers</button>
+        </div>
+      </section>
+
+      <p class="xb-sr" id="xbSay" aria-live="polite"></p>
+    </div>
+  </div>
+  <!-- THE COUNTRIES IN THE RUNNING: a slow line of names at the foot of the hero, the person's own
+       lit once it is chosen. Words only, no counts: the page has none to show. -->
+  <div class="xb-run" aria-hidden="true"><div class="xb-run-t" id="xbRun"></div></div>
+</div>
+
+<main id="main"></main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="foot-lockup" href="./" aria-label="Finna, home">
+          <svg viewBox="38.75 38.75 50.5 50.5" fill="none" aria-hidden="true" class="foot-mark">
+            <circle cx="57" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="71" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="71" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="57" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M64 56.06 A16.5 16.5 0 0 1 71.94 64 A16.5 16.5 0 0 1 64 71.94
+                     A16.5 16.5 0 0 1 56.06 64 A16.5 16.5 0 0 1 64 56.06 Z" fill="currentColor"/>
+          </svg>
+          <b>Finna</b>
+        </a>
+        <p class="small" style="color:rgba(255,255,255,.7);margin-top:var(--space-5);max-width:34ch">
+          Your own family office. Everything you own in one place, and a door that opens on
+          what you understand.</p>
+        <!-- FREYA IS NAMED BEFORE SHE EXISTS. The note said so on hover rather than a link
+             that goes nowhere (Rose, 11 Sep 2026). She launches with the site (Christian,
+             27 Sep 2026), so the note is gone and the name stands on its own. -->
+        <span class="freya">
+          <svg class="ring" viewBox="39 39 50 50" fill="none" aria-hidden="true">
+              <circle cx="57" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="71" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="71" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="57" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          <span style="color:rgba(255,255,255,.78);font-size:var(--text-label)">Freya, your AI chief of staff</span>
+        </span>
+      </div>
+
+      <div>
+        <h3>The office</h3>
+        <ul>
+          <li><a href="what-is-a-family-office.html">What is a family office?</a></li>
+          <li><a href="your-family-office.html">Your family office</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="learn.html">Learn</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="security.html">Security</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>The five desks</h3>
+        <ul>
+          <li><a href="records.html">Records</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="investment.html">Investment</a></li>
+          <li><a href="protection.html">Protection</a></li>
+          <li><a href="succession.html">Succession</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Watch</h3>
+        <ul>
+          <li><a href="watch.html">All films</a></li>
+          <li><a href="watch.html#start">Start here</a></li>
+          <li><a href="https://www.youtube.com/channel/UCQ2nL_yV_QnJFkhCeGC7rDQ" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Finna</h3>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="investors.html">Investors</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- THE FOOTER DISCLAIMER IS ONE SHORT PARAGRAPH (Christian, 27 Sep 2026). Finna is not
+         registered or regulated anywhere yet and gives no investment advice: it is a technology
+         platform. So the US and EU regulatory paragraphs and the fund risk warning came out
+         (they are in git history). Bring regulatory language back only when a registration
+         actually exists, and with counsel. -->
+    <div class="legal">
+      <p>Finna is a technology platform that helps people organize and understand their finances.
+        Finna Inc. is not currently registered with or regulated by any financial
+        authority, and does not provide investment, tax or legal advice. Nothing on this site is
+        an offer or solicitation to buy or sell any security or investment.</p>
+
+      <p class="legal-c">&copy; 2026 Finna Inc. &middot; United States &middot; USD
+        &middot; All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<script src="cross-border-providers.js?v=de5b1a9d"></script>
+<script>
+/* ── THE CROSS-BORDER WAITLIST · THE PAGE'S SCRIPT ──────────────────────────────────────────
+   Nothing is stored in the browser. The one send goes to Mailchimp when someone joins. */
+(function(){
+'use strict';
+
+/* ── LIVE SINCE 14 DEC 2026 (Christian: "please integrate on website and to mailchimp") ─────
+   LIVE true: one send to the audience below, as the Pro waitlist does it (Mailchimp's script
+   endpoint, which answers in place). Its values are in Mailchimp → Audience → Signup forms →
+   Embedded forms: the form action carries u= and id=. One step, no confirmation email (the
+   audience's double opt-in is off, Christian's choice the same day). LIVE false turns the page
+   back into the preview: the whole flow works, the end screen says it was simulated, nothing
+   leaves the page. */
+var LIVE = true;
+var MC = {
+  dc: 'us16',
+  u:  'e91f6d86d0a31eefcfb224590',   /* the account (the same as the Pro waitlist's) */
+  id: '560a695de6'                   /* "Finna cross-border waitlist" (created 14 Dec 2026); never the Pro list's eb09d5e362 */
+};
+/* The audience's fields (Audience → Settings → Audience fields and *|MERGE|* tags), created
+   14 Dec 2026 with these exact tags: all text, none required. If a tag ever changes in Mailchimp,
+   change it here and nothing else. */
+var TAG = { residence: 'RESIDENCE', bank: 'BANKS', insurer: 'INSURERS', mortgage: 'MORTGAGES',
+            abroad: 'ABROAD', priority: 'PRIORITY', xbid: 'XBID', source: 'SOURCE', entry: 'ENTRY' };
+var MAX = 255;   /* a Mailchimp text field holds 255 characters */
+
+var D = window.XB_DIRECTORY || { countries: [], types: [], providers: [] };
+var COUNTRIES = [["AF", "Afghanistan"], ["AX", "Åland Islands"], ["AL", "Albania"], ["DZ", "Algeria"], ["AS", "American Samoa"], ["AD", "Andorra"], ["AO", "Angola"], ["AI", "Anguilla"], ["AG", "Antigua and Barbuda"], ["AR", "Argentina"], ["AM", "Armenia"], ["AW", "Aruba"], ["AU", "Australia"], ["AT", "Austria"], ["AZ", "Azerbaijan"], ["BS", "Bahamas"], ["BH", "Bahrain"], ["BD", "Bangladesh"], ["BB", "Barbados"], ["BY", "Belarus"], ["BE", "Belgium"], ["BZ", "Belize"], ["BJ", "Benin"], ["BM", "Bermuda"], ["BT", "Bhutan"], ["BO", "Bolivia"], ["BA", "Bosnia and Herzegovina"], ["BW", "Botswana"], ["BR", "Brazil"], ["VG", "British Virgin Islands"], ["BN", "Brunei"], ["BG", "Bulgaria"], ["BF", "Burkina Faso"], ["BI", "Burundi"], ["KH", "Cambodia"], ["CM", "Cameroon"], ["CA", "Canada"], ["CV", "Cape Verde"], ["BQ", "Caribbean Netherlands"], ["KY", "Cayman Islands"], ["CF", "Central African Republic"], ["TD", "Chad"], ["CL", "Chile"], ["CN", "China"], ["CX", "Christmas Island"], ["CC", "Cocos Islands"], ["CO", "Colombia"], ["KM", "Comoros"], ["CD", "Congo (DRC)"], ["CG", "Congo (Republic)"], ["CK", "Cook Islands"], ["CR", "Costa Rica"], ["CI", "Côte d’Ivoire"], ["HR", "Croatia"], ["CU", "Cuba"], ["CW", "Curaçao"], ["CY", "Cyprus"], ["CZ", "Czechia"], ["DK", "Denmark"], ["DJ", "Djibouti"], ["DM", "Dominica"], ["DO", "Dominican Republic"], ["EC", "Ecuador"], ["EG", "Egypt"], ["SV", "El Salvador"], ["GQ", "Equatorial Guinea"], ["ER", "Eritrea"], ["EE", "Estonia"], ["SZ", "Eswatini"], ["ET", "Ethiopia"], ["FK", "Falkland Islands"], ["FO", "Faroe Islands"], ["FJ", "Fiji"], ["FI", "Finland"], ["FR", "France"], ["GF", "French Guiana"], ["PF", "French Polynesia"], ["GA", "Gabon"], ["GM", "Gambia"], ["GE", "Georgia"], ["DE", "Germany"], ["GH", "Ghana"], ["GI", "Gibraltar"], ["GR", "Greece"], ["GL", "Greenland"], ["GD", "Grenada"], ["GP", "Guadeloupe"], ["GU", "Guam"], ["GT", "Guatemala"], ["GG", "Guernsey"], ["GN", "Guinea"], ["GW", "Guinea-Bissau"], ["GY", "Guyana"], ["HT", "Haiti"], ["HN", "Honduras"], ["HK", "Hong Kong"], ["HU", "Hungary"], ["IS", "Iceland"], ["IN", "India"], ["ID", "Indonesia"], ["IR", "Iran"], ["IQ", "Iraq"], ["IE", "Ireland"], ["IM", "Isle of Man"], ["IL", "Israel"], ["IT", "Italy"], ["JM", "Jamaica"], ["JP", "Japan"], ["JE", "Jersey"], ["JO", "Jordan"], ["KZ", "Kazakhstan"], ["KE", "Kenya"], ["KI", "Kiribati"], ["XK", "Kosovo"], ["KW", "Kuwait"], ["KG", "Kyrgyzstan"], ["LA", "Laos"], ["LV", "Latvia"], ["LB", "Lebanon"], ["LS", "Lesotho"], ["LR", "Liberia"], ["LY", "Libya"], ["LI", "Liechtenstein"], ["LT", "Lithuania"], ["LU", "Luxembourg"], ["MO", "Macau"], ["MG", "Madagascar"], ["MW", "Malawi"], ["MY", "Malaysia"], ["MV", "Maldives"], ["ML", "Mali"], ["MT", "Malta"], ["MH", "Marshall Islands"], ["MQ", "Martinique"], ["MR", "Mauritania"], ["MU", "Mauritius"], ["YT", "Mayotte"], ["MX", "Mexico"], ["FM", "Micronesia"], ["MD", "Moldova"], ["MC", "Monaco"], ["MN", "Mongolia"], ["ME", "Montenegro"], ["MS", "Montserrat"], ["MA", "Morocco"], ["MZ", "Mozambique"], ["MM", "Myanmar"], ["NA", "Namibia"], ["NR", "Nauru"], ["NP", "Nepal"], ["NL", "Netherlands"], ["NC", "New Caledonia"], ["NZ", "New Zealand"], ["NI", "Nicaragua"], ["NE", "Niger"], ["NG", "Nigeria"], ["NU", "Niue"], ["NF", "Norfolk Island"], ["KP", "North Korea"], ["MK", "North Macedonia"], ["MP", "Northern Mariana Islands"], ["NO", "Norway"], ["OM", "Oman"], ["PK", "Pakistan"], ["PW", "Palau"], ["PS", "Palestine"], ["PA", "Panama"], ["PG", "Papua New Guinea"], ["PY", "Paraguay"], ["PE", "Peru"], ["PH", "Philippines"], ["PN", "Pitcairn"], ["PL", "Poland"], ["PT", "Portugal"], ["PR", "Puerto Rico"], ["QA", "Qatar"], ["RE", "Réunion"], ["RO", "Romania"], ["RU", "Russia"], ["RW", "Rwanda"], ["BL", "Saint Barthélemy"], ["SH", "Saint Helena"], ["KN", "Saint Kitts and Nevis"], ["LC", "Saint Lucia"], ["MF", "Saint Martin"], ["PM", "Saint Pierre and Miquelon"], ["VC", "Saint Vincent and the Grenadines"], ["WS", "Samoa"], ["SM", "San Marino"], ["ST", "Sao Tome and Principe"], ["SA", "Saudi Arabia"], ["SN", "Senegal"], ["RS", "Serbia"], ["SC", "Seychelles"], ["SL", "Sierra Leone"], ["SG", "Singapore"], ["SX", "Sint Maarten"], ["SK", "Slovakia"], ["SI", "Slovenia"], ["SB", "Solomon Islands"], ["SO", "Somalia"], ["ZA", "South Africa"], ["KR", "South Korea"], ["SS", "South Sudan"], ["ES", "Spain"], ["LK", "Sri Lanka"], ["SD", "Sudan"], ["SR", "Suriname"], ["SJ", "Svalbard and Jan Mayen"], ["SE", "Sweden"], ["CH", "Switzerland"], ["SY", "Syria"], ["TW", "Taiwan"], ["TJ", "Tajikistan"], ["TZ", "Tanzania"], ["TH", "Thailand"], ["TL", "Timor-Leste"], ["TG", "Togo"], ["TK", "Tokelau"], ["TO", "Tonga"], ["TT", "Trinidad and Tobago"], ["TN", "Tunisia"], ["TR", "Türkiye"], ["TM", "Turkmenistan"], ["TC", "Turks and Caicos Islands"], ["TV", "Tuvalu"], ["VI", "U.S. Virgin Islands"], ["UG", "Uganda"], ["UA", "Ukraine"], ["AE", "United Arab Emirates"], ["GB", "United Kingdom"], ["US", "United States"], ["UY", "Uruguay"], ["UZ", "Uzbekistan"], ["VU", "Vanuatu"], ["VA", "Vatican City"], ["VE", "Venezuela"], ["VN", "Vietnam"], ["WF", "Wallis and Futuna"], ["EH", "Western Sahara"], ["YE", "Yemen"], ["ZM", "Zambia"], ["ZW", "Zimbabwe"]];
+var CNAME = {}; COUNTRIES.forEach(function(c){ CNAME[c[0]] = c[1]; });
+var COVERED = {}; D.countries.forEach(function(c){ COVERED[c.code] = c.region; });   /* every European country, the US and Canada */
+var INDIR = {}; D.providers.forEach(function(p){ INDIR[p.country] = true; });         /* the ones with a list of providers */
+var TZ = 'AD Andorra|AE Dubai|AF Kabul|AG Antigua|AI Anguilla|AL Tirane|AM Yerevan|AO Luanda|AR Buenos_Aires Catamarca ComodRivadavia Cordoba Jujuy La_Rioja Mendoza Rio_Gallegos Salta San_Juan San_Luis Tucuman Ushuaia Rosario|AS Pago_Pago Samoa|AT Vienna|AU Macquarie ACT Adelaide Brisbane Broken_Hill Canberra Currie Darwin Eucla Hobart LHI Lindeman Lord_Howe Melbourne NSW North Perth Queensland South Sydney Tasmania Victoria West Yancowinna|AW Aruba|AX Mariehamn|AZ Baku|BA Sarajevo|BB Barbados|BD Dacca Dhaka|BE Brussels|BF Ouagadougou|BG Sofia|BH Bahrain|BI Bujumbura|BJ Porto-Novo|BL St_Barthelemy|BM Bermuda|BN Brunei|BO La_Paz|BQ Kralendijk|BR Araguaina Bahia Belem Boa_Vista Campo_Grande Cuiaba Eirunepe Fortaleza Maceio Manaus Noronha Porto_Acre Porto_Velho Recife Rio_Branco Santarem Sao_Paulo|BS Nassau|BT Thimbu Thimphu|BW Gaborone|BY Minsk|BZ Belize|CA Atikokan Blanc-Sablon Cambridge_Bay Coral_Harbour Creston Dawson Dawson_Creek Edmonton Fort_Nelson Glace_Bay Goose_Bay Halifax Inuvik Iqaluit Moncton Montreal Nipigon Pangnirtung Rainy_River Rankin_Inlet Regina Resolute St_Johns Swift_Current Thunder_Bay Toronto Vancouver Whitehorse Winnipeg Yellowknife|CC Cocos|CD Kinshasa Lubumbashi|CF Bangui|CG Brazzaville|CH Zurich|CI Abidjan|CK Rarotonga|CL Coyhaique Punta_Arenas Santiago Easter|CM Douala|CN Chongqing Chungking Harbin Kashgar Shanghai Urumqi|CO Bogota|CR Costa_Rica|CU Havana|CV Cape_Verde|CW Curacao|CX Christmas|CY Famagusta Nicosia|CZ Prague|DE Berlin Busingen|DJ Djibouti|DK Copenhagen|DM Dominica|DO Santo_Domingo|DZ Algiers|EC Guayaquil Galapagos|EE Tallinn|EG Cairo|EH El_Aaiun|ER Asmara Asmera|ES Ceuta Canary Madrid|ET Addis_Ababa|FI Helsinki|FJ Fiji|FK Stanley|FM Chuuk Kosrae Pohnpei Ponape Truk Yap|FO Faeroe Faroe|FR Paris|GA Libreville|GB Belfast London|GD Grenada|GE Tbilisi|GF Cayenne|GG Guernsey|GH Accra|GI Gibraltar|GL Danmarkshavn Godthab Nuuk Scoresbysund Thule|GM Banjul|GN Conakry|GP Guadeloupe|GQ Malabo|GR Athens|GT Guatemala|GU Guam|GW Bissau|GY Guyana|HK Hong_Kong|HN Tegucigalpa|HR Zagreb|HT Port-au-Prince|HU Budapest|ID Jakarta Jayapura Makassar Pontianak Ujung_Pandang|IE Dublin|IL Jerusalem Tel_Aviv|IM Isle_of_Man|IN Calcutta Kolkata|IQ Baghdad|IR Tehran|IS Reykjavik|IT Rome|JE Jersey|JM Jamaica|JO Amman|JP Tokyo|KE Nairobi|KG Bishkek|KH Phnom_Penh|KI Enderbury Kanton Kiritimati Tarawa|KM Comoro|KN St_Kitts|KP Pyongyang|KR Seoul|KW Kuwait|KY Cayman|KZ Almaty Aqtau Aqtobe Atyrau Oral Qostanay Qyzylorda|LA Vientiane|LB Beirut|LC St_Lucia|LI Vaduz|LK Colombo|LR Monrovia|LS Maseru|LT Vilnius|LU Luxembourg|LV Riga|LY Tripoli|MA Casablanca|MC Monaco|MD Chisinau Tiraspol|ME Podgorica|MF Marigot|MG Antananarivo|MH Kwajalein Majuro|MK Skopje|ML Bamako Timbuktu|MM Rangoon Yangon|MN Choibalsan Hovd Ulaanbaatar Ulan_Bator|MO Macao Macau|MP Saipan|MQ Martinique|MR Nouakchott|MS Montserrat|MT Malta|MU Mauritius|MV Maldives|MW Blantyre|MX Bahia_Banderas Cancun Chihuahua Ciudad_Juarez Ensenada Hermosillo Matamoros Mazatlan Merida Mexico_City Monterrey Ojinaga Santa_Isabel Tijuana|MY Kuala_Lumpur Kuching|MZ Maputo|NA Windhoek|NC Noumea|NE Niamey|NF Norfolk|NG Lagos|NI Managua|NL Amsterdam|NO Jan_Mayen Oslo|NP Kathmandu Katmandu|NR Nauru|NU Niue|NZ Auckland Chatham|OM Muscat|PA Panama|PE Lima|PF Gambier Marquesas Tahiti|PG Bougainville Port_Moresby|PH Manila|PK Karachi|PL Warsaw|PM Miquelon|PN Pitcairn|PR Puerto_Rico|PS Gaza Hebron|PT Azores Madeira Lisbon|PW Palau|PY Asuncion|QA Qatar|RE Reunion|RO Bucharest|RS Belgrade|RU Anadyr Barnaul Chita Irkutsk Kamchatka Khandyga Krasnoyarsk Magadan Novokuznetsk Novosibirsk Omsk Sakhalin Srednekolymsk Tomsk Ust-Nera Vladivostok Yakutsk Yekaterinburg Astrakhan Kaliningrad Kirov Moscow Samara Saratov Ulyanovsk Volgograd|RW Kigali|SA Riyadh|SB Guadalcanal|SC Mahe|SD Khartoum|SE Stockholm|SG Singapore|SH St_Helena|SI Ljubljana|SJ Longyearbyen|SK Bratislava|SL Freetown|SM San_Marino|SN Dakar|SO Mogadishu|SR Paramaribo|SS Juba|ST Sao_Tome|SV El_Salvador|SX Lower_Princes|SY Damascus|SZ Mbabane|TC Grand_Turk|TD Ndjamena|TG Lome|TH Bangkok|TJ Dushanbe|TK Fakaofo|TL Dili|TM Ashgabat Ashkhabad|TN Tunis|TO Tongatapu|TR Istanbul|TT Port_of_Spain|TV Funafuti|TW Taipei|TZ Dar_es_Salaam|UA Kiev Kyiv Simferopol Uzhgorod Zaporozhye|UG Kampala|US Adak Anchorage Atka Boise Chicago Denver Detroit Fort_Wayne Indianapolis Knox Marengo Petersburg Tell_City Vevay Vincennes Winamac Juneau Louisville Monticello Knox_IN Los_Angeles Menominee Metlakatla New_York Nome Beulah Center New_Salem Phoenix Shiprock Sitka Yakutat Honolulu Johnston|UY Montevideo|UZ Samarkand Tashkent|VA Vatican|VC St_Vincent|VE Caracas|VG Tortola|VI St_Thomas Virgin|VN Ho_Chi_Minh Saigon|VU Efate|WF Wallis|WS Apia|YE Aden|YT Mayotte|ZA Johannesburg|ZM Lusaka|ZW Harare';
+var TYPES = {}; D.types.forEach(function(t){ TYPES[t.id] = t; });
+var BYID = {};  D.providers.forEach(function(p){ BYID[p.id] = p; });
+var ORDER = ['bank', 'insurer', 'mortgage'];
+
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function say(t){ var s = $('xbSay'); s.textContent = ''; setTimeout(function(){ s.textContent = t; }, 40); }
+var ICON_CHECK = '<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+var ICON_X = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+var ICON_CHEV = '<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+/* the country names a sentence needs "the" for */
+function the(n){ return (/^United |Islands$|^(Netherlands|Philippines|Bahamas|Gambia|Maldives|Seychelles|Comoros|Czech Republic|Dominican Republic|Central African Republic)$/.test(n) ? 'the ' : '') + n; }
+
+/* ── MATCHING ──────────────────────────────────────────────────────────────────────────────
+   Case, accents and punctuation are ignored ("zurcher", "alm brand", "slaski"), ø æ ß ł đ þ are
+   spelled out, Danish "aa" also finds "å", and spaces are optional ("lanogspar"). */
+function norm(s){
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ß/g, 'ss').replace(/ł/g, 'l').replace(/[đð]/g, 'd')
+    .replace(/þ/g, 'th').replace(/ı/g, 'i').replace(/aa/g, 'a')
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function rank(p, q){
+  if (!q) return { s: 9, via: null };
+  var qc = q.replace(/ /g, ''), best = null;
+  [p.display_name].concat(p.aliases || []).forEach(function(name, i){
+    var n = norm(name), s;
+    if (n.indexOf(q) === 0) s = i ? 1 : 0;
+    else if ((' ' + n).indexOf(' ' + q) >= 0) s = i ? 3 : 2;
+    else if (n.replace(/ /g, '').indexOf(qc) >= 0) s = i ? 5 : 4;
+    else return;
+    if (!best || s < best.s) best = { s: s, via: i ? name : null };
+  });
+  return best;
+}
+function providers(cc, type){
+  return D.providers.filter(function(p){ return p.country === cc && p.type === type; })
+    .sort(function(a, b){ return a.display_name.localeCompare(b.display_name); });
+}
+function cleanName(s){ return String(s || '').replace(/[;\/|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60); }
+
+/* ── THE SEARCHABLE LIST ───────────────────────────────────────────────────────────────────
+   The WAI-ARIA combobox pattern: the field keeps focus, ↑ ↓ move through the names, Enter
+   chooses, Escape closes. multi: chosen names leave the field as chips, and the list closes
+   until you type or press ↓ again; "Add …" keeps a name that is not in the list; "Not sure"
+   stands alone.
+   single (a provider abroad): choosing fills the field. */
+var uid = 0;
+function Combo(o){
+  var me = this, id = 'xbc' + (++uid);
+  me.o = o; me.items = []; me.picks = []; me.notSure = false; me.value = null; me.active = -1; me.rows = [];
+  var f = el('div', 'xb-f');
+  var lab = el('label', 'xb-label', o.label); lab.htmlFor = id;
+  var wrap = el('div', 'xb-combo');
+  var inp = el('input', 'wl-input');
+  inp.id = id; inp.type = 'text'; inp.autocomplete = 'off'; inp.spellcheck = false;
+  inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list');
+  inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-controls', id + '-l');
+  inp.setAttribute('aria-describedby', id + '-h ' + id + '-e');
+  if (o.placeholder) inp.placeholder = o.placeholder;
+  var tog = el('button', 'xb-tog'); tog.type = 'button'; tog.tabIndex = -1;
+  tog.setAttribute('aria-label', 'Show the list'); tog.innerHTML = ICON_CHEV;
+  var list = el('ul', 'xb-list'); list.id = id + '-l'; list.hidden = true;
+  list.setAttribute('data-lenis-prevent', '');   /* the page's smooth scroll leaves the list's own scrolling alone (Christian, 14 Dec 2026) */
+  list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', o.label);
+  if (o.multi) list.setAttribute('aria-multiselectable', 'true');
+  wrap.append(inp, tog, list);
+  var chips = el('ul', 'xb-chips'); chips.setAttribute('aria-label', 'Chosen: ' + o.label);
+  var hint = el('p', 'xb-hint'); hint.id = id + '-h';
+  var err = el('p', 'xb-err'); err.id = id + '-e';
+  f.append(lab, wrap);
+  if (o.multi) f.append(chips);
+  f.append(hint, err);
+  me.f = f; me.inp = inp; me.list = list; me.wrap = wrap; me.chips = chips; me.hint = hint; me.err = err;
+
+  inp.addEventListener('input', function(){
+    if (!o.multi) { me.value = null; }
+    me.open(); me.render(); me.move(me.rows.length ? 0 : -1);
+  });
+  inp.addEventListener('click', function(){ if (!me.isOpen()) { me.open(); me.render(); } });
+  tog.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  tog.addEventListener('click', function(){ if (me.isOpen()) me.close(); else { me.open(); me.render(); } inp.focus(); });
+  inp.addEventListener('keydown', function(e){
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowUp') {
+      e.preventDefault();
+      if (!me.isOpen()) { me.open(); me.render(); me.move(k === 'ArrowDown' ? 0 : me.rows.length - 1); return; }
+      var n = me.rows.length; if (!n) return;
+      if (me.active < 0) me.move(k === 'ArrowDown' ? 0 : n - 1);
+      else me.move(k === 'ArrowDown' ? (me.active + 1) % n : (me.active - 1 + n) % n);
+    } else if (k === 'Enter') {
+      if (me.isOpen() && me.active >= 0) { e.preventDefault(); me.pick(me.rows[me.active]); }
+      else if (me.isOpen()) e.preventDefault();
+    } else if (k === 'Escape') {
+      if (me.isOpen()) { e.preventDefault(); e.stopPropagation(); me.close(); }
+      else if (inp.value) { inp.value = ''; if (!o.multi) me.value = null; }
+    } else if (k === 'Tab') me.close();
+  });
+  list.addEventListener('mousedown', function(e){ e.preventDefault(); });   /* keep focus in the field */
+  list.addEventListener('click', function(e){
+    var li = e.target.closest('[role="option"]'); if (!li) return;
+    me.pick(me.rows[+li.dataset.i]);
+  });
+  /* closed by a finished click elsewhere, never on the press: the list is in the page's flow,
+     and closing it on the press moved the key being pressed before the click could land */
+  document.addEventListener('click', function(e){ if (!wrap.contains(e.target)) me.close(); });
+}
+Combo.prototype.isOpen = function(){ return !this.list.hidden; };
+Combo.prototype.open = function(){ this.list.hidden = false; this.wrap.classList.add('open'); this.inp.setAttribute('aria-expanded', 'true'); };
+Combo.prototype.close = function(){ this.list.hidden = true; this.wrap.classList.remove('open'); this.inp.setAttribute('aria-expanded', 'false'); this.inp.removeAttribute('aria-activedescendant'); this.active = -1; };
+Combo.prototype.setItems = function(items, hint){ this.items = items; this.hint.textContent = hint || ''; if (this.isOpen()) this.render(); };
+Combo.prototype.has = function(row){
+  if (row.kind === 'notsure') return this.notSure;
+  var key = row.p ? row.p.id : null;
+  if (this.o.multi) return this.picks.some(function(x){ return key ? x.id === key : false; });
+  return !!(this.value && key && this.value.id === key);
+};
+Combo.prototype.render = function(){
+  var me = this, q = norm(me.inp.value), rows = [];
+  me.items.map(function(p){ return { p: p, r: rank(p, q) }; })
+    .filter(function(x){ return x.r; })
+    .sort(function(a, b){ return a.r.s - b.r.s || a.p.display_name.localeCompare(b.p.display_name); })
+    .forEach(function(x){ rows.push({ kind: 'p', p: x.p, via: x.r.via }); });
+  var typed = cleanName(me.inp.value);
+  var exact = typed && me.items.some(function(p){ return [p.display_name].concat(p.aliases || []).some(function(n){ return norm(n) === q; }); });
+  /* someone typing "not sure" means Not sure, not a provider called that */
+  var unsure = me.o.multi && q.length >= 3 && ('not sure'.indexOf(q) === 0 || q.indexOf('not sure') === 0);
+  if (unsure) rows.unshift({ kind: 'notsure' });
+  if (typed && !exact && !unsure) rows.push({ kind: 'other', name: typed });
+  if (me.o.multi && !unsure) rows.push({ kind: 'notsure' });
+  me.rows = rows;
+  me.list.innerHTML = '';
+  if (!rows.length || (rows.length === 1 && rows[0].kind === 'notsure' && !me.items.length && !typed)) {
+    var empty = el('li', 'xb-empty', me.items.length ? 'No match. Keep typing to add the name.' : 'Type the name to add it.');
+    empty.setAttribute('role', 'presentation');
+    me.list.append(empty);
+  }
+  rows.forEach(function(r, i){
+    var li = el('li', 'xb-opt'); li.id = me.inp.id + '-o' + i; li.dataset.i = i;
+    li.setAttribute('role', 'option');
+    var s = el('span');
+    if (r.kind === 'p') {
+      s.textContent = r.p.display_name;
+      if (r.via) s.append(el('small', null, 'Also known as ' + r.via));
+    } else if (r.kind === 'other') {
+      s.textContent = 'Add “' + r.name + '”';
+      s.append(el('small', null, 'Not in our list yet. We keep the name only.'));
+    } else {
+      s.textContent = 'Not sure';
+      s.append(el('small', null, me.o.notSureLine || 'Count me in without a name'));
+      if (i > 0) li.classList.add('sep');
+    }
+    li.setAttribute('aria-selected', me.has(r) ? 'true' : 'false');
+    li.append(s); li.insertAdjacentHTML('beforeend', ICON_CHECK);
+    me.list.append(li);
+  });
+  if (me.active >= rows.length) me.active = rows.length - 1;
+  me.move(me.active);
+};
+Combo.prototype.move = function(i){
+  var me = this; me.active = i;
+  [].forEach.call(me.list.querySelectorAll('.xb-opt'), function(li, j){ li.classList.toggle('is-active', j === i); });
+  if (i >= 0 && me.rows[i]) {
+    var li = $(me.inp.id + '-o' + i); me.inp.setAttribute('aria-activedescendant', li.id);
+    li.scrollIntoView({ block: 'nearest' });
+  } else me.inp.removeAttribute('aria-activedescendant');
+};
+Combo.prototype.pick = function(r){
+  var me = this, o = me.o;
+  me.err.textContent = ''; me.inp.removeAttribute('aria-invalid');
+  if (!o.multi) {
+    me.value = r.kind === 'p' ? { id: r.p.id, name: r.p.display_name } : { id: null, name: r.name };
+    me.inp.value = me.value.name; me.close(); say(me.value.name + ' chosen.');
+    if (o.onChange) o.onChange();
+    return;
+  }
+  var msg;
+  if (r.kind === 'notsure') {
+    me.notSure = !me.notSure;
+    if (me.notSure) me.picks = [];
+    msg = me.notSure ? 'Not sure, chosen. ' : 'Not sure, removed. ';
+  } else {
+    var key = r.kind === 'p' ? r.p.id : null, name = r.kind === 'p' ? r.p.display_name : r.name;
+    var at = me.picks.findIndex(function(x){ return key ? x.id === key : (!x.id && norm(x.name) === norm(name)); });
+    if (at >= 0) { me.picks.splice(at, 1); msg = name + ' removed. '; }
+    else { me.picks.push({ id: key, name: name }); me.notSure = false; msg = name + ' added. '; }
+  }
+  /* the list closes after each choice, so it never covers the next field; typing or ↓ opens it again */
+  me.inp.value = '';
+  me.drawChips(); me.close();
+  say(msg + me.countLine());
+  if (o.onChange) o.onChange();
+};
+Combo.prototype.countLine = function(){
+  var n = this.picks.length;
+  return this.notSure ? this.o.label + ': not sure.' : this.o.label + ': ' + (n ? n + ' chosen.' : 'none chosen.');
+};
+Combo.prototype.drawChips = function(){
+  var me = this; me.chips.innerHTML = '';
+  var all = me.notSure ? [{ notSure: true, name: 'Not sure' }] : me.picks;
+  all.forEach(function(x, i){
+    var li = el('li', 'xb-chip'), s = el('span', null, x.name);
+    if (!x.id && !x.notSure) s.append(el('em', null, ' · not in our list'));
+    var b = el('button', 'xb-x'); b.type = 'button'; b.innerHTML = ICON_X;
+    b.setAttribute('aria-label', 'Remove ' + x.name);
+    b.addEventListener('click', function(){
+      if (x.notSure) me.notSure = false; else me.picks.splice(i, 1);
+      me.drawChips(); if (me.isOpen()) me.render();
+      var next = me.chips.querySelectorAll('.xb-x')[Math.min(i, me.chips.children.length - 1)];
+      (next || me.inp).focus();
+      say(x.name + ' removed. ' + me.countLine());
+      if (me.o.onChange) me.o.onChange();
+    });
+    li.append(s, b); me.chips.append(li);
+  });
+};
+Combo.prototype.reset = function(){ this.picks = []; this.notSure = false; this.value = null; this.inp.value = ''; this.drawChips(); this.close(); this.err.textContent = ''; this.inp.removeAttribute('aria-invalid'); };
+
+/* ── STATE ─────────────────────────────────────────────────────────────────────────────────
+   In memory only: a reload starts again, and nothing is kept in the browser. */
+var S = { first: '', last: '', email: '', res: '', abroad: [], editing: -1, priority: '' };
+var params = new URLSearchParams(location.search);
+var ENTRY = (params.get('country') || params.get('from') || '').toLowerCase();
+if (!CNAME[ENTRY.toUpperCase()]) ENTRY = '';                       /* any two-letter country: ?country=dk, ?country=us */
+var SOURCE = (params.get('utm_source') || params.get('src') || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40);
+
+/* ── STEP 1 ──────────────────────────────────────────────────────────────────────────────
+   One list, in three groups: Europe, the US and Canada, and the rest of the world. */
+var resSel = $('xbRes');
+function countryGroups(sel, skip){
+  var groups = [['europe', 'Europe'], ['north-america', 'United States and Canada'], ['', 'Rest of the world']];
+  groups.forEach(function(g){
+    var og = el('optgroup'); og.label = g[1];
+    COUNTRIES.forEach(function(c){
+      if (c[0] === skip || (COVERED[c[0]] || '') !== g[0]) return;
+      var op = el('option', null, c[1]); op.value = c[0]; og.append(op);
+    });
+    if (og.children.length) sel.append(og);
+  });
+}
+countryGroups(resSel);
+function guessCountry(){
+  var code = ENTRY.toUpperCase();
+  if (code && CNAME[code]) return code;
+  var zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var city = zone.split('/').pop(), hit = '';
+  if (city) TZ.split('|').some(function(g){ var p = g.split(' '); if (p.indexOf(city, 1) > 0) { hit = p[0]; return true; } });
+  if (!hit) (navigator.languages || [navigator.language || '']).some(function(l){
+    var r = (String(l).split('-')[1] || '').toUpperCase(); if (CNAME[r]) { hit = r; return true; } });
+  return CNAME[hit] ? hit : '';
+}
+function preselect(){ var c = guessCountry(); if (c) resSel.value = c; }
+preselect();
+/* living in a covered market: Continue to the providers; anywhere else: join from here */
+function syncRes(){
+  var cc = resSel.value, covered = !!COVERED[cc];
+  if (wheelReady) wheelLand(cc);
+  $('xbGo1').textContent = !cc || covered ? 'Continue' : 'Join the waitlist';
+  $('xbSteps1').hidden = !!cc && !covered;
+  $('xbNote1').textContent = !cc || covered
+    ? 'Next: the banks and insurers you use. Optional.'
+    : 'That’s all we need. Every family from ' + the(CNAME[cc]) + ' moves it up our list.';
+}
+resSel.addEventListener('change', function(){ syncRes(); fieldErr(resSel, ''); });
+syncRes();
+
+/* ── THE HEADLINE'S COUNTRY, AND THE COUNTRIES IN THE RUNNING ────────────────────────────
+   The headline's last line rolls through covered countries until the person's own is known
+   (the link, the time zone or the list), then lands on it, underlined in Champagne. On arriving
+   with a country known it rolls through three names first and lands. Nothing rolls while the
+   form is in use, nor for someone who asks for less motion. */
+var REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+var SPIN = ['DE', 'GB', 'FR', 'CA', 'NL', 'SE', 'ES', 'IE', 'IT', 'NO', 'AT', 'BE', 'PL', 'PT', 'FI', 'DK', 'CH'];
+var wheel = $('xbWheel'), wheelAt = '', wheelReady = false, spinI = 1, spinT = 0, landT = [], busy = false;
+function fitW(w){
+  w.style.fontSize = '';
+  var room = wheel.clientWidth, need = w.offsetWidth;
+  if (room && need > room) w.style.fontSize = (room / need).toFixed(3) + 'em';
+}
+function wheelShow(cc, mine){
+  if (cc + (mine ? '!' : '') === wheelAt) return;
+  wheelAt = cc + (mine ? '!' : '');
+  var w = el('span', 'xb-w' + (mine ? ' is-you' : ''), the(CNAME[cc]) + '.');
+  var cur = [].slice.call(wheel.querySelectorAll('.xb-w:not(.is-above)'));
+  wheel.append(w); fitW(w);
+  if (REDUCED || !cur.length || cur[0].textContent === w.textContent) { cur.forEach(function(o){ o.remove(); }); return; }
+  w.classList.add('is-below'); void w.offsetWidth; w.classList.remove('is-below');
+  cur.forEach(function(o){ o.classList.add('is-above'); setTimeout(function(){ o.remove(); }, 700); });
+}
+function spinOff(){ clearInterval(spinT); spinT = 0; landT.forEach(clearTimeout); landT = []; }
+function spinOn(){
+  if (REDUCED || spinT) return;
+  spinT = setInterval(function(){ if (!busy && !document.hidden) wheelShow(SPIN[spinI++ % SPIN.length]); }, 2200);
+}
+function wheelLand(cc){
+  spinOff();
+  if (cc) wheelShow(cc, true);
+  else { wheelShow(SPIN[0]); spinOn(); }
+}
+function wheelIntro(cc){
+  if (REDUCED || !cc) { wheelLand(cc); return; }
+  var seq = SPIN.filter(function(c){ return c !== cc; }).slice(0, 3);
+  wheelShow(seq[0]);
+  seq.slice(1).concat([cc]).forEach(function(c, i){
+    landT.push(setTimeout(function(){ if (c === cc) wheelLand(cc); else wheelShow(c); }, 420 * (i + 1)));
+  });
+}
+window.addEventListener('resize', function(){ var w = wheel.querySelector('.xb-w:not(.is-above)'); if (w) fitW(w); });
+
+/* the slow line at the hero's foot: the covered countries, twice over so it loops */
+(function(){
+  var run = $('xbRun'), list = SPIN.concat(D.countries.map(function(c){ return c.code; }).filter(function(c){ return SPIN.indexOf(c) < 0; }));
+  for (var k = 0; k < 2; k++) list.forEach(function(cc){ if (CNAME[cc]) run.append(el('span', null, CNAME[cc])); });
+})();
+/* while the form is in use, the page holds still */
+[].forEach.call(document.querySelectorAll('.xb-card'), function(c){
+  c.addEventListener('focusin', function(){ busy = true; $('top').classList.add('is-busy'); });
+  c.addEventListener('focusout', function(e){ if (!c.contains(e.relatedTarget)) { busy = false; $('top').classList.remove('is-busy'); } });
+});
+
+function fieldErr(input, text){
+  var e = $(input.id + 'Err'); e.textContent = text;
+  if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+}
+['xbFirst', 'xbLast', 'xbEmail'].forEach(function(id){ $(id).addEventListener('input', function(){ fieldErr($(id), ''); }); });
+
+$('xbForm1').addEventListener('submit', function(e){
+  e.preventDefault();
+  if ($('xbBot').value) return;                                     /* a bot filled the trap */
+  var bad = [];
+  var fn = $('xbFirst'), ln = $('xbLast'), em = $('xbEmail');
+  fieldErr(fn, fn.value.trim() ? '' : 'Enter your first name.');  if (!fn.value.trim()) bad.push(fn);
+  fieldErr(ln, ln.value.trim() ? '' : 'Enter your last name.');   if (!ln.value.trim()) bad.push(ln);
+  var mail = em.value.trim(), okMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);
+  fieldErr(em, mail ? (okMail ? '' : 'That doesn’t look like an email address. Check it, like name@example.com.') : 'Enter your email.');
+  if (!okMail) bad.push(em);
+  fieldErr(resSel, resSel.value ? '' : 'Choose the country you live in.'); if (!resSel.value) bad.push(resSel);
+  if (bad.length) { bad[0].focus(); say(bad.length === 1 ? 'One thing to fix before you continue.' : bad.length + ' things to fix before you continue.'); return; }
+  var res = resSel.value;
+  var changed = S.res && S.res !== res;
+  S.first = fn.value.trim(); S.last = ln.value.trim(); S.email = mail; S.res = res;
+  if (changed) combos.forEach(function(c){ c.reset(); });          /* those lists were for the old country */
+  if (!COVERED[res]) { S.abroad = []; send(true); return; }        /* outside the covered markets: name, email and country only */
+  toStep2(changed);
+});
+
+/* ── STEP 2 ────────────────────────────────────────────────────────────────────────────── */
+var combos = ORDER.map(function(t){
+  var c = new Combo({ multi: true, label: TYPES[t].many, type: t, onChange: drawPrio,
+                      notSureLine: 'You use one but can’t name it now' });
+  $('xbDomFields').append(c.f);
+  return c;
+});
+function toStep2(changed){
+  var cc = S.res, name = CNAME[cc] || cc, listed = !!INDIR[cc];
+  $('xbWhoName').textContent = S.first + ' ' + S.last;
+  $('xbWhoEmail').textContent = S.email;
+  $('xbWhoRes').textContent = the(name);
+  $('xbDomCountry').textContent = the(name);
+  $('xbDomHint').textContent = listed
+    ? 'Search by name. Choose as many as you use, or Not sure. The list is a first draft; add any name it doesn’t have.'
+    : 'We don’t have a list for ' + the(name) + ' yet. Type a provider’s name to add it, or choose Not sure.';
+  combos.forEach(function(c){
+    var t = c.o.type;
+    c.f.querySelector('.xb-label').textContent = TYPES[t].many + ' in ' + the(name);
+    c.list.setAttribute('aria-label', TYPES[t].many + ' in ' + the(name));
+    c.inp.placeholder = listed ? 'Search ' + TYPES[t].many.toLowerCase() : 'Type a name';
+    c.setItems(providers(cc, t));
+  });
+  fillAbroadCountries();
+  drawAbroad(); drawPrio();
+  show('xbStep2');
+  if (changed) say('Where you live changed, so the providers you chose there were cleared.');
+}
+function show(id){
+  ['xbStep1', 'xbStep2', 'xbDone'].forEach(function(s){ $(s).hidden = s !== id; });
+  $('xbPreviewTag').hidden = id === 'xbDone' || LIVE;
+  if (window.lenis && typeof window.lenis.scrollTo === 'function') window.lenis.scrollTo(0, { immediate: true });
+  else window.scrollTo(0, 0);
+  var h = { xbStep1: 'xbH1', xbStep2: 'xbH2', xbDone: 'xbDoneH' }[id];
+  $(h).focus({ preventScroll: true });
+}
+$('xbEdit1').addEventListener('click', function(){ show('xbStep1'); });
+
+/* ── PROVIDERS ABROAD ──────────────────────────────────────────────────────────────────── */
+var abC = $('xbAbCountry'), abT = $('xbAbType');
+var abName = new Combo({ multi: false, label: 'Provider’s name', placeholder: 'Choose a country and type first' });
+$('xbAbNameF').replaceWith(abName.f); abName.f.classList.add('wide');
+function fillAbroadCountries(){
+  var keep = abC.value;
+  abC.length = 1;
+  [].slice.call(abC.querySelectorAll('optgroup')).forEach(function(g){ g.remove(); });
+  countryGroups(abC, S.res);
+  abC.value = keep && keep !== S.res ? keep : '';
+}
+function syncAbName(){
+  var cc = abC.value, t = abT.value;
+  abName.reset();
+  if (!cc || !t) { abName.setItems([], ''); abName.inp.placeholder = 'Choose a country and type first'; return; }
+  var listed = !!INDIR[cc];
+  abName.inp.placeholder = listed ? 'Search ' + TYPES[t].many.toLowerCase() + ' in ' + the(CNAME[cc]) : 'Type the name';
+  abName.setItems(listed ? providers(cc, t) : [],
+    listed ? 'Not in the list? Type the name and choose Add.' : 'We don’t have a list for ' + the(CNAME[cc]) + ' yet. Type the name and choose Add.');
+}
+abC.addEventListener('change', function(){ fieldErr(abC, ''); syncAbName(); });
+abT.addEventListener('change', function(){ fieldErr(abT, ''); syncAbName(); });
+function openEditor(i){
+  S.editing = i;
+  var a = i >= 0 ? S.abroad[i] : null;
+  $('xbAbEd').hidden = false; $('xbAbAdd').hidden = true;
+  $('xbAbLegend').textContent = a ? 'Change a provider abroad' : 'Add a provider abroad';
+  $('xbAbSave').textContent = a ? 'Save changes' : 'Add provider';
+  abC.value = a ? a.cc : ''; abT.value = a ? a.type : '';
+  fieldErr(abC, ''); fieldErr(abT, '');
+  syncAbName();
+  if (a) { abName.value = { id: a.id, name: a.name }; abName.inp.value = a.name; }
+  abC.focus();
+}
+function closeEditor(focusEl){
+  $('xbAbEd').hidden = true; $('xbAbAdd').hidden = false; S.editing = -1; abName.reset();
+  (focusEl || $('xbAbAdd')).focus();
+}
+$('xbAbAdd').addEventListener('click', function(){ openEditor(-1); });
+$('xbAbCancel').addEventListener('click', function(){ closeEditor(); });
+$('xbAbEd').addEventListener('keydown', function(e){ if (e.key === 'Escape' && !abName.isOpen()) closeEditor(); });
+$('xbAbSave').addEventListener('click', function(){
+  var bad = [];
+  fieldErr(abC, abC.value ? '' : 'Choose the country.'); if (!abC.value) bad.push(abC);
+  fieldErr(abT, abT.value ? '' : 'Choose the type.');    if (!abT.value) bad.push(abT);
+  var v = abName.value, typed = cleanName(abName.inp.value);
+  if (!v && typed) {                                       /* typed, not chosen: use the list's own name if it matches */
+    var q = norm(typed), hit = abName.items.filter(function(p){ return [p.display_name].concat(p.aliases || []).some(function(n){ return norm(n) === q; }); })[0];
+    v = hit ? { id: hit.id, name: hit.display_name } : { id: null, name: typed };
+  }
+  abName.err.textContent = v ? '' : 'Choose or type the provider’s name.';
+  if (!v) { abName.inp.setAttribute('aria-invalid', 'true'); bad.push(abName.inp); }
+  if (bad.length) { bad[0].focus(); return; }
+  var entry = { cc: abC.value, type: abT.value, id: v.id, name: v.name };
+  var dup = S.abroad.some(function(a, i){ return i !== S.editing && keyOf(a) === keyOf(entry); });
+  if (dup) { abName.err.textContent = 'That one is already on your list.'; abName.inp.setAttribute('aria-invalid', 'true'); abName.inp.focus(); return; }
+  var was = S.editing;
+  if (was >= 0) S.abroad[was] = entry; else S.abroad.push(entry);
+  drawAbroad(); drawPrio();
+  var at = was >= 0 ? was : S.abroad.length - 1;
+  closeEditor($('xbAbList').children[at].querySelector('button'));
+  say(entry.name + ', ' + TYPES[entry.type].one.toLowerCase() + ' in ' + the(CNAME[entry.cc]) + (was >= 0 ? ', saved.' : ', added.') + ' Where you live is still ' + the(CNAME[S.res] || S.res) + '.');
+});
+function drawAbroad(){
+  var ul = $('xbAbList'); ul.innerHTML = '';
+  S.abroad.forEach(function(a, i){
+    var li = el('li', 'xb-ab-item'), d = el('div');
+    var b = el('b', null, a.name); d.append(b, el('small', null, TYPES[a.type].one + ' · ' + CNAME[a.cc] + (a.id ? '' : ' · not in our list')));
+    var k = el('div', 'xb-ab-k');
+    var e1 = el('button', 'xb-q', 'Edit'); e1.type = 'button'; e1.setAttribute('aria-label', 'Edit ' + a.name);
+    var e2 = el('button', 'xb-q', 'Remove'); e2.type = 'button'; e2.setAttribute('aria-label', 'Remove ' + a.name);
+    e1.addEventListener('click', function(){ openEditor(i); });
+    e2.addEventListener('click', function(){
+      S.abroad.splice(i, 1); drawAbroad(); drawPrio();
+      var next = $('xbAbList').children[Math.min(i, S.abroad.length - 1)];
+      (next ? next.querySelector('button') : $('xbAbAdd')).focus();
+      say(a.name + ' removed.');
+    });
+    k.append(e1, e2); li.append(d, k); ul.append(li);
+  });
+  $('xbAbAdd').textContent = S.abroad.length ? 'Add another provider abroad' : 'Add a provider abroad';
+}
+
+/* ── THE ONE THAT MATTERS MOST ─────────────────────────────────────────────────────────── */
+function keyOf(a){ return a.id ? a.id : 'other:' + a.cc + '/' + a.type + '/' + a.name; }
+function chosen(){
+  var out = [];
+  combos.forEach(function(c){ c.picks.forEach(function(p){ out.push({ cc: S.res, type: c.o.type, id: p.id, name: p.name, abroad: false }); }); });
+  S.abroad.forEach(function(a){ out.push({ cc: a.cc, type: a.type, id: a.id, name: a.name, abroad: true }); });
+  return out;
+}
+function drawPrio(){
+  var all = chosen(), box = $('xbPrio');
+  if (!all.some(function(a){ return keyOf(a) === S.priority; })) S.priority = '';
+  $('xbPrioG').hidden = all.length < 2;
+  if (all.length < 2) { S.priority = ''; return; }
+  box.innerHTML = '';
+  function radio(value, label, meta){
+    var l = el('label', 'xb-radio'), r = el('input'); r.type = 'radio'; r.name = 'xbPrio'; r.value = value;
+    r.checked = S.priority === value;
+    r.addEventListener('change', function(){ S.priority = value; });
+    var s = el('span', null, label); if (meta) { s.append(document.createElement('br')); s.append(el('small', null, meta)); }
+    l.append(r, s); box.append(l);
+  }
+  all.forEach(function(a){ radio(keyOf(a), a.name, TYPES[a.type].one + (a.abroad ? ' · ' + CNAME[a.cc] : '')); });
+  radio('', 'No single one', null);
+}
+
+/* ── THE SEND ──────────────────────────────────────────────────────────────────────────────
+   Provider choices go as stable ids from the directory ("dk-bank-danske"), a name that is
+   not in it as other:<name>, "not-sure" for Not sure. Abroad: <country>/<type>/<id or other:…>.
+   XBID is a random pseudonymous id for reporting apart from the contact. Values are joined
+   with "; ", and an entry that would take a field past 255 characters is left out (the page
+   then says so in the field rather than cutting a name in half). */
+function fit(parts){
+  var out = [], len = 0;
+  parts.forEach(function(p){ var add = (out.length ? 2 : 0) + p.length; if (len + add <= MAX) { out.push(p); len += add; } });
+  return out.join('; ');
+}
+function newId(){
+  var a = new Uint8Array(10), abc = 'abcdefghijkmnpqrstuvwxyz23456789', s = 'xb-';
+  (window.crypto || window.msCrypto).getRandomValues(a);
+  for (var i = 0; i < a.length; i++) s += abc[a[i] % abc.length];
+  return s;
+}
+function payload(skip){
+  var f = { EMAIL: S.email, FNAME: S.first, LNAME: S.last };
+  f[TAG.residence] = CNAME[S.res] || S.res;
+  if (!skip) {
+    combos.forEach(function(c){
+      var parts = c.notSure ? ['not-sure'] : c.picks.map(function(p){ return p.id || 'other:' + cleanName(p.name); });
+      if (parts.length) f[TAG[c.o.type]] = fit(parts);
+    });
+    var ab = S.abroad.map(function(a){ return a.cc + '/' + a.type + '/' + (a.id || 'other:' + cleanName(a.name)); });
+    if (ab.length) f[TAG.abroad] = fit(ab);
+    if (S.priority) f[TAG.priority] = S.priority.slice(0, MAX);
+  }
+  f[TAG.xbid] = newId();
+  if (SOURCE) f[TAG.source] = SOURCE;
+  if (ENTRY) f[TAG.entry] = ENTRY;
+  return f;
+}
+/* the site's Google Analytics (analytics.js): the country's code and the route, never a name,
+   an email or a provider */
+function track(name, params){
+  if (window.finnaTrack) window.finnaTrack(name, params);
+  else (window.finnaQ = window.finnaQ || []).push([name, params]);
+}
+var sending = false;
+function send(skip){
+  if (sending) return;
+  var f = payload(skip);
+  if (!LIVE) { done(f, skip, false); return; }
+  var msg = $(skip && !COVERED[S.res] ? 'xbMsg1' : 'xbMsg'), key = $(skip && !COVERED[S.res] ? 'xbGo1' : 'xbJoin');
+  if (!MC.id) { msg.textContent = 'The waitlist is not connected yet.'; msg.classList.add('is-bad'); return; }
+  sending = true; key.disabled = true; msg.classList.remove('is-bad'); msg.textContent = 'One moment…';
+  var name = 'mcxb' + Date.now(), s = document.createElement('script'), qs = [];
+  Object.keys(f).forEach(function(k){ qs.push(k + '=' + encodeURIComponent(f[k])); });
+  function clear(){ sending = false; key.disabled = false; delete window[name]; s.remove(); }
+  window[name] = function(res){
+    clear();
+    var text = String((res && res.msg) || '');
+    if (res && res.result === 'success') {
+      msg.textContent = '';
+      track('waitlist_country_join', { country: S.res, route: !COVERED[S.res] ? 'quick' : skip ? 'skip' : 'providers' });
+      done(f, skip, /confirm/i.test(text));
+    }
+    else if (/already subscribed/i.test(text)) { msg.classList.add('is-bad'); msg.textContent = 'This email is already on the waitlist.'; }
+    else { msg.classList.add('is-bad'); msg.textContent = (text || 'Something went wrong. Try again in a moment.').replace(/^\d+\s*-\s*/, '').replace(/<[^>]*>/g, ''); }
+  };
+  s.onerror = function(){ clear(); msg.classList.add('is-bad'); msg.textContent = 'Could not reach the list. Try again in a moment.'; };
+  s.src = 'https://' + MC.dc + '.list-manage.com/subscribe/post-json?u=' + MC.u + '&id=' + MC.id + '&' + qs.join('&') + '&c=' + name;
+  document.body.appendChild(s);
+}
+$('xbJoin').addEventListener('click', function(){ send(false); });
+$('xbSkip').addEventListener('click', function(){ send(true); });
+
+/* ── THE END ───────────────────────────────────────────────────────────────────────────── */
+function done(f, skip, confirm){
+  var where = the(CNAME[S.res] || S.res), n = chosen().length;
+  $('xbDoneTag').hidden = LIVE;
+  $('xbSent').hidden = LIVE;
+  var named = !skip && n ? ' What you named goes into who we partner with first.' : '';
+  $('xbBack').hidden = LIVE || !COVERED[S.res];
+  if (!LIVE) {
+    $('xbDoneH').textContent = 'Preview finished. Nothing was sent.';
+    $('xbDoneP').textContent = 'On the live page, ' + S.first + ' would now be on the list for ' + where +
+      (!COVERED[S.res] ? ', joining with name, email and country only.' : skip || !n ? ', with no providers named.' : ', with ' + n + (n === 1 ? ' provider' : ' providers') + ' named.');
+    var dl = $('xbSentDl'); dl.innerHTML = '';
+    Object.keys(f).forEach(function(k){ dl.append(el('dt', null, k), el('dd', null, f[k])); });
+  } else if (confirm) {
+    $('xbDoneH').textContent = 'One last step.';
+    $('xbDoneP').textContent = 'Open the email we just sent and confirm your address. Then ' + where + ' is counted.';
+  } else {
+    $('xbDoneH').textContent = 'You’re on the list for ' + where + '.';
+    $('xbDoneP').textContent = 'Every family that joins from ' + where + ' moves it up our list. We’ll write once, when Finna opens there.' + named;
+  }
+  $('xbAgain').textContent = LIVE ? 'Back to Finna' : 'Try it again';
+  show('xbDone');
+}
+$('xbAgain').addEventListener('click', function(){
+  if (LIVE) { location.href = './'; return; }
+  S.first = S.last = S.email = S.res = S.priority = ''; S.abroad = [];
+  combos.forEach(function(c){ c.reset(); });
+  $('xbForm1').reset(); preselect(); syncRes();
+  drawAbroad(); drawPrio(); show('xbStep1');
+});
+$('xbBack').addEventListener('click', function(){ show('xbStep2'); });
+
+/* ── START ─────────────────────────────────────────────────────────────────────────────── */
+$('xbStep1').hidden = false;
+$('xbPreviewTag').hidden = LIVE;
+wheelIntro(resSel.value); wheelReady = true;
+})();
+</script>
+<a class="to-top" href="#top" aria-label="Back to top"><svg width="22" height="22" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+
+<script src="vendor/lenis.min.js?v=daec1872"></script>
+<script src="vendor/smooth-scroll.js?v=cb7b0132" defer></script>
+<script src="nav-site.js?v=1646fdc0"></script>
+</body>
+</html>
