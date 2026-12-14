@@ -4019,7 +4019,8 @@ Always prioritise consistency with the Finna Brand System over personal design p
     lastSpark = 0;
     moon.hidden = flight.hidden = false;
     duration = innerWidth < 650 ? 6.3 : 7.2;
-    unit = Math.min(4, Math.max(2, Math.round(innerWidth / 440)), innerWidth/(teamWidth+12));
+    // Keep the team at 2x pixel-art scale, shrinking only to fit narrow screens.
+    unit = Math.min(2, innerWidth/(teamWidth+12));
     distance = innerWidth/unit + teamWidth;
     high = Math.max(1, Math.min(innerHeight*.26, section.querySelector('.ai-start').getBoundingClientRect().top-50*unit)/unit);
     // Oversample the moving layer so even the little vertical bobs stay smooth.
