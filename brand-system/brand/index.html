@@ -1856,8 +1856,37 @@ header.mast .std{max-width:none}
 body .holiday-flight{position:fixed;inset:0;pointer-events:none;z-index:10001;overflow:hidden}
 body .holiday-flight canvas{position:absolute;top:0;left:0;max-width:none;pointer-events:none}
 body .holiday-flight canvas:last-child{will-change:transform}
-body .holiday-flight[hidden]{display:none}
-@media print{body .holiday-flight{display:none}}
+/* Keep the moon behind the guide. Only the sleigh flies in front. */
+body .winter-moon{
+  pointer-events:none;z-index:0;
+  --diameter:min(clamp(132px,22vw,236px),38vh,60vw);
+  position:fixed;left:50%;top:max(calc(var(--diameter)/2 + 8px),var(--crossing));
+  width:var(--diameter);height:var(--diameter);translate:-50% -50%;
+  filter:saturate(.72) drop-shadow(0 0 14px #82c5ec50) drop-shadow(0 0 38px #7380cf55);
+}
+body .winter-moon canvas{
+  display:block;width:100%;height:100%;image-rendering:auto;
+  mask-image:linear-gradient(to bottom,#000 44%,#0007 68%,#000a);
+}
+/* Fade the frosted nav backgrounds at the crossing, leaving the labels alone. */
+body:has(> .winter-moon:not([hidden])) > :is(.fn-bar,.fn-sections){
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  --bar-edge:#000b;
+  background:linear-gradient(90deg,var(--bar-edge) max(0%,50% - 220px),
+    transparent calc(50% - min(12vw,120px)),transparent calc(50% + min(12vw,120px)),
+    var(--bar-edge) min(100%,50% + 220px));
+}
+body:has(> .winter-moon:not([hidden])) > .fn-sections{--bar-edge:#222e}
+@media (prefers-reduced-motion:no-preference){
+  body .winter-moon{animation:winter-moon var(--flight-time) both}
+}
+@keyframes winter-moon{
+  0%{opacity:0;transform:translateY(-42%);animation-timing-function:cubic-bezier(.16,.76,.26,1)}
+  18%,78%{opacity:1;transform:translateY(0)}
+  100%{opacity:0;transform:translateY(-6%)}
+}
+body .holiday-flight[hidden],body .winter-moon[hidden]{display:none}
+@media print{body .holiday-flight,body .winter-moon{display:none}}
 @media print,(prefers-reduced-motion:reduce){#for-ai .ai-snow{display:none}}
 #for-ai .ai-card{min-width:0;padding:var(--space-5);border:var(--line-object) solid var(--border-strong);border-radius:var(--r-card);background:var(--bg-raised)}
 #for-ai .ai-start{background:var(--bg-sunken);border-color:transparent}
@@ -2260,14 +2289,33 @@ html[data-theme="dark"] #buttons,
       <button type="button" class="key key-l" id="ai-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg> Copy AI instructions</button>
     </div>
     <p class="ai-caption ai-message" id="ai-feedback" role="status"></p>
-    <textarea hidden readonly aria-label="Finna project instructions" class="ai-prompt" spellcheck="false">Use the live Finna Brand System 3.0 for every Finna design or UI task.
+    <textarea hidden readonly aria-label="Finna project instructions" class="ai-prompt" spellcheck="false">FINNA BRAND SYSTEM 3.0 — MANDATORY DESIGN INSTRUCTIONS
+
+The live Finna Brand System is the single source of truth for all Finna design and UI work.
+
 https://finnafamilyoffice.com/brand-system/brand/index.html
 
-Before designing, confirm the revision shown on the page and inspect the relevant examples and interaction states. If you cannot access the page, say so and ask for access before continuing.
+BEFORE STARTING
+- Access the live brand system and confirm its current revision.
+- Inspect the relevant guidelines, components and examples.
+- If access fails, inform the user. Never assume or invent design rules.
 
-Reuse approved components and the exact Finna colours, typography, spacing and icons for both themes. Preserve existing interactions. Treat version 2.0 as historical. Ask before using experimental patterns or resolving gaps or conflicts.
+WHEN DESIGNING
+- Reuse approved components and design tokens.
+- Follow the exact typography, colours, spacing, sizing, icons, borders, shadows and layout rules.
+- Follow documented interaction states, animations and responsive behaviour.
+- Support both light and dark modes.
+- Preserve existing functionality unless explicitly asked to change it.
+- Treat archived versions as historical references only.
+- Never introduce undocumented design patterns without approval.
 
-Check desktop and mobile layouts, light and dark themes, contrast, keyboard focus and touch behaviour. Report the components and tokens used, any deviations and what you could not verify.</textarea>
+BEFORE FINISHING
+- Compare the result against the relevant brand system examples.
+- Verify desktop, mobile, light mode, dark mode and accessibility.
+- Correct inconsistencies before presenting the result.
+- Report any deviations, missing guidelines or unverified behaviour.
+
+Always prioritise consistency with the Finna Brand System over personal design preferences and generic AI-generated styling.</textarea>
   </div>
   <canvas class="ai-snow" aria-hidden="true"></canvas>
 </section>
@@ -3685,11 +3733,67 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
   const flight = document.createElement('div');
   const dust = document.createElement('canvas');
   const team = document.createElement('canvas');
+  // Draw the moon at high resolution, independently of the pixel-art sprites.
+  const moon = document.createElement('div');
+  moon.className = 'winter-moon';
+  const disk = document.createElement('canvas');
+  const moonScale = 8;
+  disk.width = disk.height = 120*moonScale;
+  moon.append(disk);
+  moon.setAttribute('aria-hidden','true');
+  moon.hidden = true;
   flight.append(dust,team);
   flight.className = 'holiday-flight';
   flight.hidden = true;
   flight.setAttribute('aria-hidden','true');
-  document.body.append(flight);
+  document.body.append(moon,flight);
+  const lunar = disk.getContext('2d');
+  if (lunar) {
+    // Paint once, with a crooked silhouette and pools of cool island moonlight.
+    lunar.scale(moonScale,moonScale);
+    const shape = (colour, path) => {
+      lunar.fillStyle = colour;
+      lunar.fill(new Path2D(path));
+    };
+    const outline = new Path2D(
+      'M48 4 Q61 0 73 4 L78 6 Q89 7 99 18 Q106 25 106 29 L104 32 '+
+      'Q108 32 111 37 Q119 53 115 68 L112 74 Q113 84 103 95 '+
+      'Q92 109 76 112 L71 111 Q67 116 52 115 Q31 113 20 99 '+
+      'L21 96 Q14 97 8 81 Q1 68 4 54 L7 47 Q6 39 15 27 '+
+      'Q24 14 35 12 L39 13 Q40 7 48 4Z');
+    lunar.clip(outline);
+    const light = lunar.createRadialGradient(36,31,5,49,45,75);
+    for (const [at,colour] of [[0,'#e3faff'],[.47,'#b3edff'],[.78,'#86caff'],[1,'#5779d9']]) {
+      light.addColorStop(at,colour);
+    }
+    lunar.fillStyle = light;
+    lunar.fillRect(0,0,120,120);
+    // Curving banks of shadow wrap around the lower limb.
+    shape('#5267ce55','M94 3 Q119 39 96 59 Q99 52 98 48 C93 79 75 82 66 86 '+
+      'Q78 85 83 82 Q63 104 12 86 L19 120 H120 V3Z');
+    shape('#4038ac40','M119 37 Q110 84 86 91 Q93 91 97 88 Q87 106 30 103 L50 120 H120Z');
+    shape('#e7ffff88','M6 48 Q18 18 42 17 L38 20 Q55 8 80 10 Q59 -4 28 11Z');
+    shape('#6fabe34d','M19 54 C23 44 14 42 27 32 Q26 37 34 31 C57 12 65 34 53 39 '+
+      'Q46 42 49 34 C43 46 32 39 29 52 Q31 49 36 49 Q25 54 28 66 Q16 63 19 54Z');
+    shape('#548bd845','M63 51 C63 39 81 30 91 42 Q84 40 83 44 C95 55 74 64 68 59 '+
+      'Q72 60 75 55 Q60 57 60 68 Q56 58 63 51Z');
+    // Tilt and flatten each hollow towards the horizon. Only the sunward lip catches light.
+    for (const [x,y,r] of [[12,63,5],[22,40,3],[33,34,10],[45,39,3],[42,23,2],
+      [66,14,4],[87,29,6],[94,36,2],[77,48,8],[53,57,2],[95,75,5],[87,82,2],
+      [31,76,6],[24,70,2],[48,86,3],[59,98,8],[71,97,2],[63,108,2],[104,53,3]]) {
+      lunar.save();
+      lunar.translate(x,y);
+      const angle = Math.atan2(y-60,x-60);
+      lunar.rotate(angle);
+      lunar.scale(Math.sqrt(1-((x-60)**2+(y-60)**2)/3600),1);
+      lunar.rotate(-angle);
+      lunar.scale(r,r);
+      shape('#4355ba55','M-1 .1 Q-1 -1 .2 -1 Q1 -.9 1 .1 Q.9 .95 -.2 .88 Q-1 .7 -1 .1Z');
+      shape('#99e6ff99','M-.8 .34 Q-.36 -.65 .7 -.4 Q1.2 .22 .4 .68 Q-.42 1 -.8 .34Z');
+      shape('#d3ffffb0','M-.6 .8 Q.54 1.16 1 -.26 Q1.26 .76 .13 1.11Z');
+      lunar.restore();
+    }
+  }
   const scene = team.getContext('2d');
   const gold = dust.getContext('2d');
   if (!scene || !gold) return;
@@ -3753,7 +3857,7 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
     clearTimeout(stillTimer);
     if (pass) { pass.onfinish = null; pass.cancel(); }
     pass = undefined;
-    flight.hidden = true;
+    moon.hidden = flight.hidden = true;
     fadeJingle();
     embers.length = 0;
   }
@@ -3913,7 +4017,7 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
   }
   function launch() {
     lastSpark = 0;
-    flight.hidden = false;
+    moon.hidden = flight.hidden = false;
     duration = innerWidth < 650 ? 6.3 : 7.2;
     unit = Math.min(4, Math.max(2, Math.round(innerWidth / 440)), innerWidth/(teamWidth+12));
     distance = innerWidth/unit + teamWidth;
@@ -3931,6 +4035,8 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
     start = 30/distance;
     const crossing = (innerWidth/(2*unit) + teamWidth - 29)/distance;
     waveAt = duration*(crossing-start)/(1-start);
+    moon.style.setProperty('--crossing', (pathAt(crossing).y+20)*unit+'px');
+    moon.style.setProperty('--flight-time', duration+'s');
     drawTeam(0);
     if (reduced.matches) {
       team.style.transform = transformAt(.5);
