@@ -1,6 +1,6 @@
 # The Finna Brand System 3.0 — implementation guide for ChatGPT, Codex and Claude
 
-<!-- Finna Brand System · Rev 66 · 14 DEC 2026. -->
+<!-- Finna Brand System · Rev 67 · 14 DEC 2026. -->
 
 Finna is a family-office platform for households: one view of everything owned, owed,
 insured and inherited, with a chief of staff called Freya and a Learn system that opens

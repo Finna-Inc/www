@@ -67,16 +67,10 @@ def build(root):
         content = out[path] if path in out else text(path).encode('utf-8')
         digest = hashlib.sha256(content).hexdigest()[:12]
         page = re.sub(re.escape('../' + path) + r'\?v=[0-9a-f]+', '../' + path + '?v=' + digest, page)
-    for name in ('finna-ai.zip', 'brand-system.json'):
-        link = 'href="../brand-v3/' + name
-        page = replace(re.escape(link) + r'(?:\?rev=\d+)?"', f'{link}?rev={rev}"', page)
     emit('brand/index.html', page)
 
     # Export active rules only. Historical notes can contradict the current guide.
     prompt = html.unescape(page.split('class="ai-prompt" spellcheck="false">', 1)[1].split('</textarea>', 1)[0])
-    checks = re.findall(r'<input type="checkbox"><span>([^<]+)</span>', page.split('class="ai-checks"', 1)[1].split('</div>', 1)[0])
-    if not checks:
-        raise ValueError('Missing AI checklist')
     resources = {
         'version': 'brand-v3/version.json', 'guide': 'brand-v3/FINNA-STYLE-GUIDE.md',
         'visualGuide': 'brand/index.html', 'example': 'brand/index.html#example',
@@ -87,7 +81,7 @@ def build(root):
     parts = re.split(r'^## (.+)$', guide, flags=re.MULTILINE)
     rules = {
         **version_info, 'date': date, 'links': {k: BASE + p for k,p in resources.items()},
-        'projectInstructions': prompt, 'designChecklist': checks,
+        'projectInstructions': prompt,
         'implementationStatus': system['implementationStatus'],
         'usage': 'Implementation status takes priority over examples. Use tokens.css for exact values.',
         'guideSections': {k: body.strip() for k,body in zip(parts[1::2], parts[2::2])},
@@ -98,8 +92,6 @@ def build(root):
 
     # Only public brand assets. No repository files, 2.0 archive or nested ZIP.
     offline = page.replace('../_archive/', BASE + '_archive/')
-    offline = replace(r'<div class="ai-card ai-file" id="ai-offline">[\s\S]+?</a>\s*</div>',
-                      '<p class="ai-caption">Offline package · Open START-HERE.txt for instructions.</p>', offline)
     files = {**out, 'brand/index.html': offline.encode('utf-8')}
     files['brand-v3/FINNA-STYLE-GUIDE.md'] = guide.replace('../_archive/', BASE + '_archive/').encode('utf-8')
     for name in ('apple-touch-icon.png', 'brand-v3/favicon.svg', 'brand-v3/icons.json',
@@ -118,8 +110,7 @@ def build(root):
         'Give your AI brand-v3/brand-system.json and brand-v3/FINNA-STYLE-GUIDE.md.\n'
         'For implementation, include tokens.css, components.css and components.js from brand-v3.\n'
         'Use the local files together. Links to the live guide and archive need internet access.\n\n'
-        'Project instructions\n\n' + prompt + '\n\nDesign checklist\n' +
-        ''.join('\n[ ] ' + c for c in checks) + '\n'
+        'Project instructions\n\n' + prompt + '\n'
     ).encode('utf-8')
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, 'w') as package:

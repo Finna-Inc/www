@@ -635,6 +635,7 @@ FIGURES = [
 ]
 
 REVISIONS = [
+ ("REV 67","14 Dec 2026","Simplified For AI by keeping review checks in the project instructions."),
  ("REV 66","14 Dec 2026","Added project instructions, a design checklist, structured rules and an offline reference in For AI."),
  ("REV 65","14 Dec 2026","Improved chart themes, label contrast, mobile controls and implementation guidance."),
  ("REV 64","10 Dec 2026","Brand System 3.0: a static header mark, simpler navigation and one shared implementation guide."),
