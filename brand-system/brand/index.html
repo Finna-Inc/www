@@ -2227,7 +2227,7 @@ html[data-theme="dark"] #buttons,
   </header>
 
 <svg style="display:none" aria-hidden="true"><symbol id="mk-full" viewBox="35.5 35.5 57 57" fill="none"><circle cx="57" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="71" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="71" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="57" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M64 56.058 A16.5 16.5 0 0 1 71.942 64 A16.5 16.5 0 0 1 64 71.942 A16.5 16.5 0 0 1 56.058 64 A16.5 16.5 0 0 1 64 56.058 Z" fill="currentColor"/></symbol><symbol id="mk-thick" viewBox="35.5 35.5 57 57" fill="none"><circle cx="57" cy="57" r="16.5" stroke="currentColor" stroke-width="2.6" fill="none"/><circle cx="71" cy="57" r="16.5" stroke="currentColor" stroke-width="2.6" fill="none"/><circle cx="71" cy="71" r="16.5" stroke="currentColor" stroke-width="2.6" fill="none"/><circle cx="57" cy="71" r="16.5" stroke="currentColor" stroke-width="2.6" fill="none"/><path d="M64 56.058 A16.5 16.5 0 0 1 71.942 64 A16.5 16.5 0 0 1 64 71.942 A16.5 16.5 0 0 1 56.058 64 A16.5 16.5 0 0 1 64 56.058 Z" fill="currentColor"/></symbol></svg>  <section id="for-ai" data-rail="For AI"><div class="sec-h"><span class="sec-ico" data-plate="pi-timeline"><svg viewBox="0 0 57 57" fill="none" aria-hidden="true" class="sec-mark"><use href="#mk-full"/></svg>
-    <button class="ai-launch" type="button" aria-label="Fly Santa across the screen with sound" title="Fly Santa with sound">
+    <button class="ai-launch" type="button" aria-label="Fly Santa in dark mode with sound" title="Fly Santa in dark mode with sound">
       <svg class="ai-hat" viewBox="0 0 124 88" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="ai-velvet" x1="0" y1=".1" x2=".8" y2=".85">
@@ -3698,15 +3698,39 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
   if (!scene || !gold) return;
   // Glass chimes, Jingle Bells and a CC0 Santa laugh by canucklovingbrit.
   // https://freesound.org/people/canucklovingbrit/sounds/110642/
-  const jingleLength = 7.4;
+  // The switch occupies the first 320 ms. Dark-mode taps skip straight to the ice.
+  const switchLength = .32, chimeLength = .94, jingleLength = 7.4;
+  let introFrame = 0;
   let bells;
-  let delay = 1.6, elapsed = 0, allowed = false;
+  let allowed = false;
   let lastSpark = 0, stillTimer, pass, unit, high, duration, distance, start, waveAt;
   const embers = [];
-  function jingle() {
-    bells = new Audio('../Assets/holiday-bells.wav?v=crystal2');
-    bells.volume = .35;
-    bells.play().catch(() => {}); // The flight also works with audio blocked.
+  function startIntro(light) {
+    const track = new Audio('../Assets/holiday-bells.wav?v=lights-out');
+    bells = track;
+    track.volume = .35;
+    if (!light) track.currentTime = switchLength;
+    const began = performance.now();
+    let blocked = false, burstStarted = false;
+    track.play().catch(() => { blocked = true; });
+    function tick(now) {
+      if (bells !== track) return;
+      // Use playback time so a slow load cannot send the team ahead of the ice.
+      const elapsed = (now-began)/1000;
+      const t = blocked || elapsed > 4 ? elapsed - (light ? switchLength : 0)
+        : track.currentTime - switchLength;
+      if (!burstStarted && t >= 0) {
+        pop();
+        burstStarted = true;
+      }
+      if (t >= chimeLength) {
+        introFrame = 0;
+        launch();
+      } else {
+        introFrame = requestAnimationFrame(tick);
+      }
+    }
+    introFrame = requestAnimationFrame(tick);
   }
 
   // The mix has a two-second tail. Fade interrupted passes separately so a
@@ -3727,16 +3751,14 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
     },16);
   }
   function hideFlight() {
+    cancelAnimationFrame(introFrame);
+    introFrame = 0;
     clearTimeout(stillTimer);
     if (pass) { pass.onfinish = null; pass.cancel(); }
     pass = undefined;
     flight.hidden = true;
     fadeJingle();
     embers.length = 0;
-    if (delay <= 0 || elapsed) {
-      delay = 42 + random()*28;
-      elapsed = 0;
-    }
   }
   new IntersectionObserver(([entry]) => {
     allowed = entry.isIntersecting;
@@ -3837,7 +3859,7 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
   const openO = sprite('.kkk.','kkkkk','krrrk','kRRRk','.kkk.');
   function drawLaugh(sled) {
     if (!bells || bells.paused || bells.ended || reduced.matches) return;
-    const t = bells.currentTime;
+    const t = bells.currentTime - switchLength;
     for (const [on,peak,off] of laughs) {
       if (t <= on || t >= off) continue;
       const opening = Math.min((t-on)/(peak-on),(off-t)/(off-peak));
@@ -3892,9 +3914,8 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
     });
     return sled;
   }
-  function launch(manual) {
-    hideFlight();
-    delay = lastSpark = elapsed = 0;
+  function launch() {
+    lastSpark = 0;
     flight.hidden = false;
     duration = innerWidth < 650 ? 6.3 : 7.2;
     unit = Math.min(4, Math.max(2, Math.round(innerWidth / 440)), innerWidth/(teamWidth+12));
@@ -3910,13 +3931,13 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
     dust.width = innerWidth;
     dust.height = Math.ceil((high+75)*unit);
     gold.setTransform(unit,0,0,unit,0,0);
-    start = manual ? 30/distance : 0;
+    start = 30/distance;
     const crossing = (innerWidth/(2*unit) + teamWidth - 29)/distance;
     waveAt = duration*(crossing-start)/(1-start);
     drawTeam(0);
     if (reduced.matches) {
       team.style.transform = transformAt(.5);
-      stillTimer = setTimeout(hideFlight,jingleLength*1000 + 80);
+      stillTimer = setTimeout(hideFlight,(jingleLength-chimeLength)*1000 + 80);
       return;
     }
     const frames = Array.from({length:97}, (_,i) => ({
@@ -3927,13 +3948,8 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
     pass.onfinish = () => { stillTimer = setTimeout(hideFlight,1550); };
   }
   function fly(dt) {
-    if (!allowed || reduced.matches) return;
-    if (!pass) {
-      delay -= dt;
-      if (delay <= 0) launch(false);
-      return;
-    }
-    elapsed = (pass.currentTime || 0)/1000;
+    if (!pass || !allowed || reduced.matches) return;
+    const elapsed = (pass.currentTime || 0)/1000;
     const progress = elapsed/duration;
     const {x,y} = pathAt(start + (1-start)*progress);
     const sled = drawTeam(elapsed);
@@ -4043,10 +4059,11 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
     }
   }
   hat.addEventListener('click', () => {
+    hideFlight();
     allowed = true;
-    launch(true);
-    jingle();
-    pop();
+    const light = document.documentElement.dataset.theme === 'light';
+    if (light) window.FinnaTheme.set('dark');
+    startIntro(light);
   });
 
   function draw(now) {
