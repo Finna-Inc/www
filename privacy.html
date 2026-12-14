@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy · Finna</title>
-<meta name="description" content="What this site and the Finna waitlist collect, why, who handles it, and how to have it corrected or deleted.">
+<meta name="description" content="What this site and the Finna waitlists collect, why, who handles it, and how to have it corrected or deleted.">
 <!-- A PAGE THAT SAYS IT IS NOT WRITTEN YET (Rose, 13 Sep 2026: "time to make these
      'coming soon' pages"). Five footer items were dead <span>s with a soon chip; a chip
      that cannot be clicked tells a visitor nothing about WHEN or WHAT. Each is a real
@@ -17,7 +17,13 @@
      PRIVACY IS WRITTEN NOW (Christian, 27 Sep 2026). The notice describes what the site
      actually does, checked against the code that day: no cookies, no analytics, no browser
      storage, fonts self-hosted, and one form, the waitlist, which posts to Mailchimp
-     (waitlist.html). If any of that changes, this page changes with it. It has not been
+     (waitlist.html). Since 14 Dec 2026 there are two: the cross-border waitlist
+     (cross-border-waitlist.html, "help us decide where Finna opens next"; join.html forwards to it)
+     posts to its own audience with the name, email, country, a random reference (XBID), where the
+     link was shared and, optionally, the names of the person's banks, insurers and mortgage
+     lenders, at home and abroad, and the one that matters most. Its paragraph below was written
+     that day from the page's code (Christian chose to update it before going live); counsel has
+     not reviewed it yet. If any of that changes, this page changes with it. It has not been
      reviewed by counsel; do that before the site reaches the company domain. The rows use
      the FAQ's .facts component from Service levels.
      GOOGLE ANALYTICS (21 Oct 2026): the site now counts visits (analytics.js, G-5W63H1KSEB), so
@@ -33,11 +39,11 @@
 <meta name="theme-color" content="#161616">
 <link rel="stylesheet" href="chrome/fonts.css?v=0c6cbb49">
 <link rel="stylesheet" href="brand-v2/tokens.css?v=a082a134">
-<link rel="stylesheet" href="site.css?v=81a7face">
+<link rel="stylesheet" href="site.css?v=66774536">
 <link rel="stylesheet" href="nav-site.css?v=d8d24f03">
 <link rel="stylesheet" href="vendor/lenis.css?v=599bcc02">
-<link rel="stylesheet" href="site-v2.css?v=542f87ba">
-<script src="analytics.js?v=ad150779" async></script>
+<link rel="stylesheet" href="site-v2.css?v=6064032a">
+<script src="analytics.js?v=a0795425" async></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -89,8 +95,8 @@
 <div class="hero" id="top">
   <div class="wrap inner">
     <h1>What we hold, and why.</h1>
-    <p class="lede">The short version: this site counts visits, but never learns your name. The waitlist keeps your name and email so we can invite you in when your place opens.</p>
-    <p class="small" style="color:rgba(255,255,255,.72);margin-top:var(--space-5)">Last updated 21 October 2026</p>
+    <p class="lede">The short version: this site counts visits, but never learns your name. The waitlists keep your name and email so we can tell you when your place opens, or when Finna opens where you live.</p>
+    <p class="small" style="color:rgba(255,255,255,.72);margin-top:var(--space-5)">Last updated 14 December 2026</p>
   </div>
 </div>
 
@@ -112,9 +118,11 @@
           </div>
         </div>
         <div>
-          <h3>What the waitlist collects</h3>
+          <h3>What the waitlists collect</h3>
           <div>
-            <p>Your first name, last name and email address, and the date you joined. We use them for one thing: to invite you in when your place opens.</p>
+            <p>The Pro waitlist keeps your first and last name, your email address and the date you joined.</p>
+            <p>The waitlist for where Finna opens next keeps the same, and the country you live in. If you choose to tell us, it also keeps the names of the banks, insurers and mortgage lenders you use, at home or abroad, and which one matters most to you. It asks for names only, never an account number or any account details. It adds a random reference number, so the answers can be counted without your name, and notes where its link was shared (LinkedIn, say) when the link carries that.</p>
+            <p>We use your details to tell you when your place opens, or when Finna opens where you live. Counted together, without names or emails, the countries tell us where to open next and the providers tell us who to partner with first. We never give your name or email to a bank, insurer or lender.</p>
             <p>Joining is your consent to that, and you can withdraw it at any time by leaving the list.</p>
           </div>
         </div>
@@ -242,16 +250,6 @@
           <li><a href="terms.html">Terms</a></li>
         </ul>
       </div>
-      <!-- THE WORLD CLOCKS (Rose, 1 Oct 2026, in the footer: "small world clocks ... San Francisco, Miami, New York,
-           Zurich, Copenhagen"). The time now in each city, drawn as a small face in the line icons'
-           stroke; the page's script sets the hands and shows the row, so without it there is none. -->
-      <div class="world-clocks" id="worldClocks" hidden>
-        <span class="world-clock" role="img" data-tz="America/Los_Angeles"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path class="h" d="M12 12V7.4"/><path class="m" d="M12 12V4.6"/><circle class="c" cx="12" cy="12" r=".9"/></svg><b>San Francisco</b></span>
-        <span class="world-clock" role="img" data-tz="America/New_York"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path class="h" d="M12 12V7.4"/><path class="m" d="M12 12V4.6"/><circle class="c" cx="12" cy="12" r=".9"/></svg><b>Miami</b></span>
-        <span class="world-clock" role="img" data-tz="America/New_York"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path class="h" d="M12 12V7.4"/><path class="m" d="M12 12V4.6"/><circle class="c" cx="12" cy="12" r=".9"/></svg><b>New York</b></span>
-        <span class="world-clock" role="img" data-tz="Europe/Zurich"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path class="h" d="M12 12V7.4"/><path class="m" d="M12 12V4.6"/><circle class="c" cx="12" cy="12" r=".9"/></svg><b>Zurich</b></span>
-        <span class="world-clock" role="img" data-tz="Europe/Copenhagen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path class="h" d="M12 12V7.4"/><path class="m" d="M12 12V4.6"/><circle class="c" cx="12" cy="12" r=".9"/></svg><b>Copenhagen</b></span>
-      </div>
     </div>
 
     <!-- THE FOOTER DISCLAIMER IS ONE SHORT PARAGRAPH (Christian, 27 Sep 2026). Finna is not
@@ -279,6 +277,6 @@
 
 <script src="vendor/lenis.min.js?v=daec1872"></script>
 <script src="vendor/smooth-scroll.js?v=cb7b0132" defer></script>
-<script src="nav-site.js?v=45eb0407"></script>
+<script src="nav-site.js?v=1646fdc0"></script>
 </body>
 </html>

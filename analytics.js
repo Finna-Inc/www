@@ -17,7 +17,11 @@
    WHAT IT SENDS. A page view for every page, and the events a page names through window.finnaTrack:
    investor_unlock, investor_code_wrong, investor_doc_open and investor_pdf_download (the doors and
    rooms), investor_access_request (the form on Investors). Since 5 Nov 2026 the films (watch.js): film_play,
-   film_chapter, film_youtube, film_subscribe and film_to_app, each with the film's id and the page. Every value comes from a fixed list: the
+   film_chapter, film_youtube, film_subscribe and film_to_app, each with the film's id and the page.
+   Since 11 Dec 2026 the country waitlist: waitlist_country_join, with the country's two-letter
+   code; since 14 Dec 2026 it is sent by the cross-border waitlist (cross-border-waitlist.html; join.html
+   forwards there), with the route as well (providers, skip or quick). waitlist_country_share, with
+   how it was passed on (share or copy), was the old join.html's and is not sent now. Every value comes from a fixed list: the
    room, a document's slug, what access was asked for. Never a name, an email, an access code or
    anything typed. Google signals and ad personalisation are off.
 

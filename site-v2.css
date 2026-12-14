@@ -126,10 +126,6 @@ body::before{background:var(--bg-dark)}
 .final .key-white:focus-visible::before{border-color:var(--white)}
 /* the idea band's last line was the hero's gold; it is white, weight 600 */
 .band-violet .idea-key{color:var(--white)}
-/* the footer's clocks were Champagne (Rose, 1 Oct 2026); gold is earned, so they are white */
-.world-clock svg{stroke:var(--white)}
-.world-clock .c{fill:var(--white)}
-.world-clock b{color:var(--white)}
 /* the waitlist's answer on the deep green: a light green when it worked (the desk's 48% step
    halfway to white, 7.5:1; the step alone is 5.0:1), white when it did not */
 .wl-msg{color:color-mix(in srgb,var(--desk-48) 50%,var(--white))}

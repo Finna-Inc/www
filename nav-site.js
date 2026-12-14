@@ -480,27 +480,3 @@
     say();
   });
 })();
-
-/* THE WORLD CLOCKS, in the footer (Rose, 1 Oct 2026): each face shows its city's time now (the browser's own time-zone data), checked
-   every 15 seconds; hour and minute hands only. The label read aloud is the city and its time. */
-(function () {
-  var row = document.getElementById('worldClocks');
-  if (!row || !window.Intl) return;
-  var faces = [].map.call(row.querySelectorAll('.world-clock'), function (c) {
-    return { el: c, name: c.querySelector('b').textContent,
-             h: c.querySelector('.h'), m: c.querySelector('.m'),
-             f: new Intl.DateTimeFormat('en-US', { timeZone: c.getAttribute('data-tz'), hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }),
-             say: new Intl.DateTimeFormat('en-US', { timeZone: c.getAttribute('data-tz'), hour: 'numeric', minute: '2-digit' }) };
-  });
-  function tick() {
-    var now = new Date();
-    faces.forEach(function (c) {
-      var p = {}; c.f.formatToParts(now).forEach(function (x) { p[x.type] = +x.value; });
-      var hr = p.hour % 24, mn = p.minute, t = c.name + ', ' + c.say.format(now);
-      c.m.setAttribute('transform', 'rotate(' + (mn * 6) + ' 12 12)');
-      c.h.setAttribute('transform', 'rotate(' + ((hr % 12) * 30 + mn * .5) + ' 12 12)');
-      c.el.setAttribute('aria-label', t); c.el.title = t;
-    });
-  }
-  tick(); row.hidden = false; setInterval(tick, 15000);
-})();

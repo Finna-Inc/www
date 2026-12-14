@@ -497,33 +497,6 @@ a.soon.is-here{cursor:default}
    the column looks exactly as it did. */
 .footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:var(--text-reading)}
 .footer li > a,.footer li > span{display:block;padding-block:6px;min-height:24px}
-/* THE WORLD CLOCKS (Rose, 1 Oct 2026: first the hero, then "Footer", then "distribute across the
-   page evenly ... a little larger ... city names capital letters"). The time now in five cities,
-   in a row under the columns that runs the footer's full width, the first face at its left edge
-   and the last at its right, each city's name under its face in the footer headings' capitals.
-   The faces take the line icons' stroke again ("make stroke as before"). nav-site.js sets the
-   hands and shows the row, so without the script there is none. */
-/* no divider above the row (Rose, 1 Oct 2026: "remove top divider and move clocks up"); it sits a
-   block's space under the columns, the grid's own gap plus --space-5 */
-.footer .world-clocks{grid-column:1 / -1;display:flex;justify-content:space-between;gap:var(--space-5);
-  margin-top:var(--space-5)}
-/* the legal block's divider sits close under the names (Rose, 1 Oct 2026: "pull dividers 30px close
-   to clocks", then "closer"): --space-3, 12px */
-.footer .cols:has(.world-clocks) + .legal{margin-top:var(--space-3)}
-.world-clocks[hidden]{display:none}
-.world-clock{display:flex;flex-direction:column;align-items:center;gap:var(--space-3)}
-/* the faces and their names are Champagne (Rose, 1 Oct 2026: "make the clocks champagne", then
-   "make the titles champagne too"), --gold-light, as the first week's Champagne leaves */
-.world-clock svg{display:block;inline-size:44px;block-size:44px;overflow:visible;fill:none;stroke:var(--gold-light);stroke-linecap:round}
-.world-clock svg *{vector-effect:non-scaling-stroke;stroke-width:var(--line-icon)}
-.world-clock .c{fill:var(--gold-light);stroke:none}
-/* the names read smaller than the footer's headings ("make the titles under the clocks smaller"):
-   the label rung is the floor (tokens.css: nothing goes below it), so they step down in weight and
-   tracking instead */
-.world-clock b{font:var(--weight-label) var(--text-label)/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;
-  color:var(--gold-light);white-space:nowrap}
-/* on a phone the five names do not fit one row: three and two, from the left */
-@media (max-width:600px){.footer .world-clocks{flex-wrap:wrap;justify-content:flex-start;gap:var(--space-6) var(--space-6)}}
 .legal{margin-top:var(--space-7);padding-top:var(--space-5);
        border-top:1px solid rgba(255,255,255,.14);
        color:rgba(255,255,255,.55);font-size:var(--text-label);line-height:1.65}
@@ -1340,6 +1313,33 @@ body:has(.nav-links.open) .to-top{opacity:0;pointer-events:none}
 }
 /* the key does not need a whole rung of air below one sentence on a phone */
 @media (max-width:700px){.wl-done .key{margin-top:var(--space-6)}}
+
+/* ── THE COUNTRY WAITLIST ── (join.html, 11 Dec 2026) ─────────────────────────────────
+   The waitlist's field with a country in front of it. The country is a native select, so a
+   phone opens its own picker; it is drawn as the field is drawn, with the brand's chevron in
+   place of the browser's arrow, and its list is dark (color-scheme), so an option is never
+   white words on a white menu. The label is set as the investors' request form's legend. */
+.jn-label{margin-bottom:calc(var(--space-1) * -1);
+  font:var(--weight-label) var(--text-label)/1 var(--font-sans);
+  color:color-mix(in srgb,var(--white) 72%,transparent)}
+.jn-select{position:relative;min-width:0}
+.jn-select select{width:100%;padding-right:var(--space-7);cursor:pointer;
+  appearance:none;-webkit-appearance:none;color-scheme:dark;text-overflow:ellipsis}
+.jn-select select:invalid{color:color-mix(in srgb,var(--white) 45%,transparent)}
+.jn-select option{background:var(--bg-dark);color:var(--white)}
+.jn-select .ic{position:absolute;top:50%;right:var(--space-4);transform:translateY(-50%);
+  pointer-events:none;color:color-mix(in srgb,var(--white) 72%,transparent)}
+.jn-select:hover .ic{color:var(--white)}
+/* the answer's two ways on: pass the link on (the key) or go back (a link), arriving together */
+.jn-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:var(--space-4) var(--space-6);margin-top:var(--space-7);
+  animation:wl-in 560ms var(--ease) 340ms both}
+.wl-done .jn-acts .key{margin-top:0;animation:none}
+.jn-copy{margin-top:var(--space-5);font-size:var(--text-label);user-select:all;
+  color:color-mix(in srgb,var(--white) 82%,transparent)}
+.wl-msg a{color:inherit;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.jn-acts{animation:none}}
+@media (max-width:700px){.jn-acts{margin-top:var(--space-6)}}
 
 /* ── SECTION CHIPS ── a review aid (review.js). Not part of the design: ?clean hides
    them, build/site.py strips them from the published copy, and the file and its one
