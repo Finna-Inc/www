@@ -1196,7 +1196,10 @@ function send(skip){
     else { msg.classList.add('is-bad'); msg.textContent = (text || 'Something went wrong. Try again in a moment.').replace(/^\d+\s*-\s*/, '').replace(/<[^>]*>/g, ''); }
   };
   s.onerror = function(){ clear(); msg.classList.add('is-bad'); msg.textContent = 'Could not reach the list. Try again in a moment.'; };
-  s.src = 'https://' + MC.dc + '.list-manage.com/subscribe/post-json?u=' + MC.u + '&id=' + MC.id + '&' + qs.join('&') + '&c=' + name;
+  /* /subscribe/post with c= answers in place (JSONP). Not /subscribe/post-json, the Pro waitlist's:
+     an audience made since Mailchimp's new forms (this one, 14 Dec 2026) answers 404 there, which
+     the page showed as "Could not reach the list" in the first live test. */
+  s.src = 'https://' + MC.dc + '.list-manage.com/subscribe/post?u=' + MC.u + '&id=' + MC.id + '&' + qs.join('&') + '&c=' + name;
   document.body.appendChild(s);
 }
 $('xbJoin').addEventListener('click', function(){ send(false); });
