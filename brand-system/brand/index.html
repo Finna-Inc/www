@@ -10,7 +10,7 @@
 
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../chrome/fonts.css">
-<link rel="stylesheet" href="../brand-v3/tokens.css?v=61bde3dec929">   <!-- the brand's own tokens, generated from source.py — the button is built from them -->
+<link rel="stylesheet" href="../brand-v3/tokens.css?v=d0399773a282">   <!-- the brand's own tokens, generated from source.py — the button is built from them -->
 <link rel="stylesheet" href="../brand-v3/components.css?v=686806c71684">   <!-- the shared component layer, hand-kept — REV 32 -->
 <script src="../brand-v3/components.js?v=fe2076ae31a8" defer></script>       <!-- its behaviour: formatting, search, collections — REV 36 -->
 <link rel="stylesheet" href="../chrome/nav.css?v=b29cd550dd16">
@@ -1837,6 +1837,44 @@ header.mast .std{max-width:none}
 .design-details > summary::-webkit-details-marker,.finance-data > summary::-webkit-details-marker{display:none}
 .design-details summary:focus-visible,.brand-footer a:focus-visible{outline:2px solid var(--fg);outline-offset:var(--space-1)}
 .spec-scroll{overflow-x:auto}
+
+/* For AI uses the guide's keys, disclosure controls and native checkboxes. */
+#for-ai .ai-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+#for-ai .ai-card{min-width:0;padding:var(--space-5);border:var(--line-object) solid var(--border-strong);border-radius:var(--r-card);background:var(--bg-raised)}
+#for-ai .ai-start{background:var(--bg-sunken);border-color:transparent}
+#for-ai .ai-line{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}
+#for-ai h3{margin:0;font:var(--weight-heading) var(--text-subhead)/1.3 var(--font-sans);color:var(--heading)}
+#for-ai .ai-caption{font-size:var(--text-label);line-height:1.5;color:var(--text-secondary)}
+#for-ai .ai-version{font-weight:var(--weight-heading);font-variant-numeric:tabular-nums}
+#for-ai .ai-start h3{margin-top:var(--space-4)}
+#for-ai .ai-intro{margin:var(--space-2) 0 var(--space-5);max-width:48ch;line-height:1.5}
+#for-ai .ai-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-3) var(--space-4)}
+#for-ai .ai-actions .link{min-height:var(--key-touch-target)}
+#for-ai .ai-actions .link::after{content:none}
+#for-ai .ai-card .design-details{margin:var(--space-5) 0 0;border-color:var(--border-strong)}
+#for-ai .ai-prompt{width:100%;display:block;min-height:16rem;padding:var(--space-4);border:1px solid var(--border-strong);border-radius:var(--r-card);background:var(--bg);color:var(--text);font:400 var(--text-reading)/1.5 var(--font-sans);resize:vertical}
+#for-ai .ai-prompt:focus-visible{outline:2px solid var(--heading);outline-offset:2px}
+#for-ai .ai-caption:empty{display:none}
+#for-ai .ai-message:not(:empty){margin-top:var(--space-3)}
+#for-ai .ai-checks{display:grid;margin:var(--space-3) 0 0}
+#for-ai .choice{display:flex;align-items:center;min-height:var(--key-touch-target);padding-block:var(--space-3);border-top:1px solid var(--border);line-height:1.4;cursor:pointer}
+#for-ai .ai-reset{border:0;background:none;color:var(--text-secondary);font:inherit;text-decoration:underline;text-underline-offset:.2em;min-height:var(--key-touch-target);cursor:pointer;padding:0}
+#for-ai .ai-reset:hover{color:var(--heading)}
+#for-ai .ai-reset:focus-visible{outline:2px solid var(--heading);outline-offset:2px}
+#for-ai .ai-files{display:grid;gap:var(--space-3);margin-top:var(--space-3)}
+#for-ai .ai-file{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4) var(--space-6);flex-wrap:wrap;padding:var(--space-4) var(--space-5)}
+#for-ai .ai-file h3{font-size:var(--text-reading);margin-bottom:var(--space-1)}
+#for-ai .ai-file .key{min-width:12rem}
+#for-ai .key{max-width:100%;white-space:normal;text-align:center;text-decoration:none}
+@media(max-width:900px){
+  #for-ai .ai-layout{grid-template-columns:minmax(0,1fr)}
+  #for-ai .ai-file>div{flex:1 1 18rem}
+}
+@media(max-width:600px){
+  #for-ai .ai-card{padding:var(--space-4)}
+  #for-ai .ai-file .key,#for-ai .ai-actions .key{width:100%}
+}
+
 .brand-footer{border-top:1px solid var(--line);margin-top:var(--space-8);padding-block:var(--space-7);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-5);color:var(--mut);font-size:var(--text-label)}
 .brand-footer strong{display:block;color:var(--fg);font-size:var(--text-reading);margin-bottom:var(--space-2)}
 .brand-footer nav{display:flex;flex-wrap:wrap;gap:var(--space-4)}
@@ -2156,7 +2194,7 @@ html[data-theme="dark"] #buttons,
 </head>
 <body data-theme-switch>
 
-<nav class="fn-bar" data-shape="flush" data-nav="brand2" data-root=".." data-brand-version="3.0" data-brand-revision="65"></nav>
+<nav class="fn-bar" data-shape="flush" data-nav="brand2" data-root=".." data-brand-version="3.0" data-brand-revision="66"></nav>
 <script src="../chrome/nav.js?v=373b10637353"></script>
 
 <nav class="fn-sections"></nav>
@@ -2165,7 +2203,7 @@ html[data-theme="dark"] #buttons,
   <header class="mast">
     <div>
       <h1>Finna Brand System 3.0</h1>
-      <p class="std"><a href="../brand-v3/FINNA-STYLE-GUIDE.md">Start here for AI</a> · <a href="../_archive/brand-system-2.0/brand/index.html">Previous version (2.0)</a></p>
+      <p class="std"><a href="#for-ai">Start here for AI</a> · <a href="../_archive/brand-system-2.0/brand/index.html">Previous version (2.0)</a></p>
     </div>
 
   </header>
@@ -3007,9 +3045,71 @@ html[data-theme="dark"] #buttons,
   </div>
 </form></div><div class="pat-card on-desk" style="max-width:980px;margin-top:var(--space-5)"><p class="pat-cap">Asset overview</p><div data-collection data-page-size="5" data-noun="assets" id="asset-demo"><div class="page-head" style="margin-bottom:var(--space-5)"><div class="intro"><span class="eyebrow">Household</span><h3 class="title" style="font-size:var(--text-heading,28px)">Assets</h3></div><div class="page-head-actions"><button class="key key-s key-secondary" type="button">Export</button><button class="key key-s" type="button">Add an asset</button></div></div><div class="toolbar" style="margin-bottom:var(--space-3)"><div class="search"><label class="label" for="ao-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search assets</label><input class="input" id="ao-q" type="search" placeholder="Search assets…" data-search-input><button class="search-clear" type="button" aria-label="Clear the search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><select class="input" data-filter="type" aria-label="Type"><option value="">Every type</option><option value="property">Property</option><option value="account">Account</option><option value="investment">Investment</option><option value="pension">Pension</option><option value="collectible">Collectible</option></select><select class="input" data-filter="owner" aria-label="Owner"><option value="">Every owner</option><option value="joint">Joint</option><option value="esben">Esben</option><option value="marie">Marie</option></select><span class="result-count" data-count aria-live="polite"></span></div><div class="filter-tags" data-tags style="margin-bottom:var(--space-3)"></div><div class="data-table" tabindex="0" role="region" aria-label="Assets — scrolls sideways on a small screen"><table><thead><tr><th scope="col">Asset</th><th scope="col">Owner</th><th scope="col" class="num">Value</th><th scope="col">Updated</th><th scope="col">Status</th></tr></thead><tbody><tr data-text="strandvejen 41 property joint" data-type="property" data-owner="joint"><td><a href="#example">Strandvejen 41</a><span class="cell-sub">Property</span></td><td>Joint</td><td class="num"><data data-amount="12400000" data-currency="DKK"></data></td><td><time data-date="2026-08-02"></time></td><td><span class="status-label ok">Up to date</span></td></tr><tr data-text="danske — household account account joint" data-type="account" data-owner="joint"><td><a href="#example">Danske — household account</a><span class="cell-sub">Account</span></td><td>Joint</td><td class="num"><data data-amount="418500" data-currency="DKK"></data></td><td><time data-date="2026-09-18"></time></td><td><span class="status-label ok">Up to date</span></td></tr><tr data-text="nordnet — pension pension esben" data-type="pension" data-owner="esben"><td><a href="#example">Nordnet — pension</a><span class="cell-sub">Pension</span></td><td>Esben</td><td class="num"><data data-amount="2180000" data-currency="DKK"></data></td><td><time data-date="2026-09-15"></time></td><td><span class="status-label ok">Up to date</span></td></tr><tr data-text="vintage watch collection collectible esben" data-type="collectible" data-owner="esben"><td><a href="#example">Vintage watch collection</a><span class="cell-sub">Collectible</span></td><td>Esben</td><td class="num"><data data-amount="" data-currency="DKK"></data></td><td><time data-date=""></time></td><td><span class="status-label attention">Needs a valuation</span></td></tr><tr data-text="marie — index portfolio investment marie" data-type="investment" data-owner="marie"><td><a href="#example">Marie — index portfolio</a><span class="cell-sub">Investment</span></td><td>Marie</td><td class="num"><data data-amount="1655000" data-currency="DKK"></data></td><td><time data-date="2026-09-12"></time></td><td><span class="status-label ok">Up to date</span></td></tr><tr data-text="summer house, rørvig property joint" data-type="property" data-owner="joint"><td><a href="#example">Summer house, Rørvig</a><span class="cell-sub">Property</span></td><td>Joint</td><td class="num"><data data-amount="3900000" data-currency="DKK"></data></td><td><time data-date="2026-06-30"></time></td><td><span class="status-label attention">Valuation is a year old</span></td></tr><tr data-text="art — kirkeby lithographs collectible marie" data-type="collectible" data-owner="marie"><td><a href="#example">Art — Kirkeby lithographs</a><span class="cell-sub">Collectible</span></td><td>Marie</td><td class="num"><data data-amount="240000" data-currency="DKK"></data></td><td><time data-date="2025-11-20"></time></td><td><span class="status-label neutral">Archived</span></td></tr><tr data-text="emergency reserve account joint" data-type="account" data-owner="joint"><td><a href="#example">Emergency reserve</a><span class="cell-sub">Account</span></td><td>Joint</td><td class="num"><data data-amount="300000" data-currency="DKK"></data></td><td><time data-date="2026-09-18"></time></td><td><span class="status-label ok">Up to date</span></td></tr><tr data-text="løkken plot (inherited) property esben" data-type="property" data-owner="esben"><td><a href="#example">Løkken plot (inherited)</a><span class="cell-sub">Property</span></td><td>Esben</td><td class="num"><data data-amount="" data-currency="DKK"></data></td><td><time data-date=""></time></td><td><span class="status-label attention">Needs a valuation</span></td></tr></tbody></table><div class="collection-state" data-state-host hidden><b>Nothing matches</b></div></div><div class="pager" data-pager hidden><span class="pager-range" data-range aria-live="polite"></span><button class="key key-s key-secondary" type="button" data-prev>Previous</button><button class="key key-s key-secondary" type="button" data-next>Next</button></div></div></div></section><section id="sources" data-rail="Sources"><div class="sec-h"><span class="sec-ico" data-plate="pi-timeline"><svg viewBox="0 0 57 57" fill="none" aria-hidden="true" class="sec-mark"><use href="#mk-full"/></svg></span><div class="sec-t"><button type="button" class="sec-n" data-copy="Edit Brand System / Section 14 Sources -" title="Copy this section’s address — Edit Brand System / Section 14 Sources -">Section 14 · #sources<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg></button><h2>Sources</h2></div></div><details class="design-details"><summary>Source files and licences</summary><div class="srcs"><a class="src" href="../chrome/fonts.css"><span class="src-k">The typeface</span><span class="src-t">fonts.css</span></a><a class="src" href="../brand-v3/source.py"><span class="src-k">Design source</span><span class="src-t">Brand definitions</span></a></div></details></section>
 
+  <section id="for-ai" data-rail="For AI"><div class="sec-h"><span class="sec-ico" data-plate="pi-timeline"><svg viewBox="0 0 57 57" fill="none" aria-hidden="true" class="sec-mark"><use href="#mk-full"/></svg></span><div class="sec-t"><button type="button" class="sec-n" data-copy="Edit Brand System / Section 15 For AI -" title="Copy this section’s address — Edit Brand System / Section 15 For AI -">Section 15 · #for-ai<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg></button><h2>For AI</h2></div></div>
+  <div class="ai-layout">
+    <div class="ai-card ai-start">
+      <div class="ai-line ai-caption">
+        <span class="ai-version" id="ai-version">Version 3.0 · REV 66</span>
+        <span id="ai-edition">14 DEC 2026</span>
+      </div>
+      <p class="ai-caption ai-message" role="status" id="ai-warning"></p>
+      <h3>Start a design task</h3>
+      <p class="ai-intro">Paste these instructions into your ChatGPT, Codex or Claude project. Then describe the screen you want to design.</p>
+      <div class="ai-actions">
+        <button type="button" class="key key-l" id="ai-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg> Copy AI instructions</button>
+        <a class="link" href="../brand-v3/FINNA-STYLE-GUIDE.md">Read the guide</a>
+      </div>
+      <p class="ai-caption ai-message" id="ai-feedback" role="status"></p>
+      <details class="design-details" id="ai-preview">
+        <summary>View instructions</summary>
+        <textarea readonly aria-label="Finna project instructions" class="ai-prompt" spellcheck="false">Use Finna Brand System 3.0 for every Finna design or UI task.
+
+Before designing, read the current revision and implementation guide.
+https://finnafamilyoffice.com/brand-system/brand-v3/version.json
+https://finnafamilyoffice.com/brand-system/brand-v3/FINNA-STYLE-GUIDE.md
+
+Inspect the relevant visual example and its states.
+https://finnafamilyoffice.com/brand-system/brand/index.html
+Use the machine-readable design rules and linked component files.
+https://finnafamilyoffice.com/brand-system/brand-v3/brand-system.json
+
+State the version and revision you actually read. Check that the files agree. If you cannot access them, ask for the matching offline package. If working offline, use the supplied files and identify the revision as an offline copy.
+
+Reuse approved components, interactions and exact design tokens for both themes. Preserve the existing user journey. Treat 2.0 as historical. Ask before using experimental patterns or resolving gaps or conflicts. Never invent a logo, token or component state.
+
+Check desktop and mobile layouts, light and dark themes, contrast, keyboard focus and touch behaviour. Report the components and tokens used, any deviations and what you could not verify.</textarea>
+      </details>
+    </div>
+    <div class="ai-card">
+      <div class="ai-line">
+        <h3>Design checklist</h3>
+        <span class="ai-caption ai-version" role="status" id="ai-progress">0 of 5 checked</span>
+      </div>
+      <div class="ai-checks" role="group" aria-label="Design checklist">
+        <label class="choice"><input type="checkbox"><span>Guide and design files use the same revision.</span></label>
+        <label class="choice"><input type="checkbox"><span>Components and states match approved examples.</span></label>
+        <label class="choice"><input type="checkbox"><span>Type, spacing, icons and colours use Finna tokens.</span></label>
+        <label class="choice"><input type="checkbox"><span>Light and dark modes have readable contrast.</span></label>
+        <label class="choice"><input type="checkbox"><span>Desktop, mobile, keyboard and touch all work.</span></label>
+      </div>
+      <div class="ai-line ai-caption"><span>For this review only</span><button type="button" class="ai-reset">Reset checklist</button></div>
+    </div>
+  </div>
+  <div class="ai-files">
+    <div class="ai-card ai-file" id="ai-offline">
+      <div><h3>Offline reference</h3><p class="ai-caption">Unzip the files and open START-HERE.txt. Use this copy when your AI cannot browse.</p></div>
+      <a class="key key-l key-secondary" href="../brand-v3/finna-ai.zip?rev=66" download="finna-ai.zip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="download"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Download ZIP</a>
+    </div>
+    <div class="ai-card ai-file">
+      <div><h3>Machine-readable rules</h3><p class="ai-caption">Design tokens, component rules and approval status. The ZIP also includes this file.</p></div>
+      <a class="key key-l key-secondary" href="../brand-v3/brand-system.json?rev=66" download="brand-system.json"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="download"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Download JSON</a>
+    </div>
+  </div>
+</section>
+
   <footer class="brand-footer">
-    <div><strong>Finna Brand System</strong><p>Version 3.0 · Revision 65 · 14 DEC 2026</p></div>
-    <nav aria-label="Footer"><a href="#top">Back to top</a><a href="../brand-v3/FINNA-STYLE-GUIDE.md">Style guide</a><a href="../brand-v3/tokens.css?v=61bde3dec929">Design tokens</a></nav>
+    <div><strong>Finna Brand System</strong><p>Version 3.0 · Revision 66 · 14 DEC 2026</p></div>
+    <nav aria-label="Footer"><a href="#top">Back to top</a><a href="#for-ai">For AI</a><a href="../brand-v3/FINNA-STYLE-GUIDE.md">Style guide</a><a href="../brand-v3/tokens.css?v=d0399773a282">Design tokens</a></nav>
   </footer>
 </div>
 
@@ -3407,7 +3507,61 @@ html[data-theme="dark"] #buttons,
   viewer.addEventListener('close', () => opener?.focus({preventScroll:true}));
 })();
 </script>
-<script src="../brand-v3/system-data.js?v=3d0e705380bc"></script>
+<script src="../brand-v3/system-data.js?v=88faf9c59692"></script>
+<script>
+(() => {
+  const section = document.getElementById('for-ai');
+  const prompt = section.querySelector('.ai-prompt');
+  const feedback = section.querySelector('#ai-feedback');
+  const preview = section.querySelector('#ai-preview');
+  const warning = section.querySelector('#ai-warning');
+  const meta = window.FINNA_SOURCE?.system?.meta;
+  const nav = document.querySelector('[data-brand-revision]');
+  const matches = data => data?.version === nav.dataset.brandVersion &&
+    data.revision === Number(nav.dataset.brandRevision);
+
+  // Local files and extracted packages must work without network access.
+  if (!meta || !matches({version: meta.version, revision: meta.rev})) {
+    warning.textContent = 'The guide and design files differ. Refresh or get a matching copy before starting.';
+  } else if (location.protocol === 'https:' || location.protocol === 'http:') {
+    fetch('../brand-v3/version.json', {cache: 'no-store'})
+      .then(response => {
+        if (!response.ok) throw new Error('Revision unavailable');
+        return response.json();
+      })
+      .then(data => {
+        if (!matches(data)) warning.textContent = 'The published revision differs. Refresh before using these files.';
+      })
+      .catch(() => { warning.textContent = 'Could not check the published revision. The number above identifies this copy.'; });
+  } else {
+    document.getElementById('ai-edition').textContent = 'Local copy · ' + meta.date;
+  }
+
+  section.querySelector('#ai-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(prompt.value);
+      feedback.textContent = 'Instructions copied. Paste them into your AI project.';
+    } catch {
+      preview.open = true;
+      prompt.focus();
+      prompt.select();
+      feedback.textContent = 'Copy the selected instructions with Ctrl+C or Command+C.';
+    }
+  });
+
+  const checks = [...section.querySelectorAll('.ai-checks input')];
+  function updateCount() {
+    const count = checks.filter(box => box.checked).length;
+    section.querySelector('#ai-progress').textContent = count + ' of ' + checks.length + ' checked';
+  }
+  section.querySelector('.ai-checks').addEventListener('change', updateCount);
+  section.querySelector('.ai-reset').addEventListener('click', () => {
+    checks.forEach(box => { box.checked = false; });
+    updateCount();
+  });
+  updateCount();
+})();
+</script>
 <script>
 (function(){'use strict';
   /* ── The ratio painter that used to live here is GONE (7 Sep 2026). Every swatch now

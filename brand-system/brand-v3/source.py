@@ -635,6 +635,7 @@ FIGURES = [
 ]
 
 REVISIONS = [
+ ("REV 66","14 Dec 2026","Added project instructions, a design checklist, structured rules and an offline reference in For AI."),
  ("REV 65","14 Dec 2026","Improved chart themes, label contrast, mobile controls and implementation guidance."),
  ("REV 64","10 Dec 2026","Brand System 3.0: a static header mark, simpler navigation and one shared implementation guide."),
  ("REV 63","23 Nov 2026","BACK TO GREEN (Rose, 23 Nov 2026: \u201cBlue was not suited for us\u201d). The desks take the brand green again: every --desk step is the Boreal Green ramp Learn already uses, light and dark, and the line rule\u2019s --you follows the desk. Your wealth\u2019s map, the desks\u2019 blue in six steps, is the brand green\u2019s six steps again, as it was before 3 Oct. Harbour, the blue 2.0 gave the desks, is retired. The token names stay, so pages and the app that read --desk-* turn green by themselves. Unchanged: the monochrome base, Freya\u2019s black, Bullion and Fiery, and the other chart colours for money (the asset classes, illiquid blue among them, and the gains), which are data, not a role."),

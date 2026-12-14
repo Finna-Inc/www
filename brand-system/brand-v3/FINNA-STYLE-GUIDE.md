@@ -1,12 +1,16 @@
 # The Finna Brand System 3.0 — implementation guide for ChatGPT, Codex and Claude
 
-<!-- Finna Brand System · Rev 65 · 14 DEC 2026. -->
+<!-- Finna Brand System · Rev 66 · 14 DEC 2026. -->
 
 Finna is a family-office platform for households: one view of everything owned, owed,
 insured and inherited, with a chief of staff called Freya and a Learn system that opens
 access as understanding is demonstrated.
 
 ## Start here
+
+Use [For AI](../brand/index.html#for-ai) to copy project instructions and review your design.
+Check [version.json](version.json) before starting online. Use the [machine-readable rules](brand-system.json) with this guide.
+When offline, use the revision in the extracted package and identify it as an offline copy. If revisions differ, request matching files before implementing.
 
 Finna Brand System 3.0 is the single source of truth for new Finna work. ChatGPT, Codex and Claude should use this guide and the matching tokens, components and examples.
 Version 2.0 is available in the [historical archive](../_archive/brand-system-2.0/brand/index.html). Use it for historical reference.
