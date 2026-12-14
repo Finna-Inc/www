@@ -1839,6 +1839,48 @@ header.mast .std{max-width:none}
 .spec-scroll{overflow-x:auto}
 
 /* For AI uses the guide's keys, disclosure controls and native checkboxes. */
+#for-ai{position:relative;isolation:isolate}
+#for-ai .sec-h{row-gap:var(--space-5)}
+#for-ai .sec-ico{position:relative}
+#for-ai .ai-launch{position:absolute;top:-18px;left:-4px;width:62px;height:44px;z-index:2;appearance:none;background:transparent;border:0;padding:0;border-radius:12px;cursor:pointer;touch-action:manipulation}
+#for-ai .ai-burst{position:absolute;pointer-events:none;left:-65px;top:-104px;width:240px;height:480px;max-width:none;image-rendering:pixelated}
+/* Staggered pixel stars drift from the pompom through the space above the title. */
+@media screen and (prefers-reduced-motion:no-preference){
+  #for-ai .ai-glint{
+    position:absolute;left:54px;top:17px;width:2px;height:2px;pointer-events:none;
+    background:#fffbd6;opacity:0;
+    box-shadow:-2px 0 #ffbf26,2px 0 #ffbf26,0 -2px #ffd952,0 2px #ffd952,
+      0 -4px #ffcf46,0 4px #ffcf46,-6px 5px #ffb525,0 0 6px 2px #ffc12566;
+    animation:ai-hat-drift 2.8s linear infinite;
+    animation-delay:var(--delay);
+  }
+  #for-ai .ai-glint:nth-of-type(even){
+    box-shadow:-2px 0 #ffb41c,2px 0 #ffb41c,0 -2px #ffd952,0 2px #ffd952,
+      5px -4px #ffca38,0 0 4px 1px #ffc12566;
+  }
+}
+@keyframes ai-hat-drift{
+  0%{opacity:0;transform:translate(0,0) scale(.4)}
+  15%{opacity:1}
+  35%{opacity:.7;transform:translate(15px,var(--lift)) scale(.85)}
+  55%{opacity:1}
+  70%{opacity:.8;transform:translate(38px,calc(var(--lift) - 3px)) scale(1)}
+  100%{opacity:0;transform:translate(var(--drift),-17px) scale(.35)}
+}
+#for-ai .ai-launch:focus-visible{outline:2px solid var(--heading);outline-offset:3px}
+#for-ai .sec-ico .ai-hat{width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgb(0 0 0 / .24))}
+@media (prefers-reduced-motion:no-preference){
+  #for-ai .ai-hat{transform-origin:50% 80%;transition:transform .18s ease-out}
+  #for-ai .ai-launch:is(:hover,:focus-visible) .ai-hat{transform:translateY(-2px) rotate(-6deg)}
+  #for-ai .ai-launch:active .ai-hat{transform:scale(.94)}
+}
+#for-ai .ai-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;color:color-mix(in srgb,var(--heading) 60%,var(--gain-2))}
+body .holiday-flight{position:fixed;inset:0;pointer-events:none;z-index:10001;overflow:hidden}
+body .holiday-flight canvas{position:absolute;top:0;left:0;max-width:none;pointer-events:none}
+body .holiday-flight canvas:last-child{will-change:transform}
+body .holiday-flight[hidden]{display:none}
+@media print{body .holiday-flight{display:none}}
+@media print,(prefers-reduced-motion:reduce){#for-ai .ai-snow{display:none}}
 #for-ai .ai-card{min-width:0;padding:var(--space-5);border:var(--line-object) solid var(--border-strong);border-radius:var(--r-card);background:var(--bg-raised)}
 #for-ai .ai-start{background:var(--bg-sunken);border-color:transparent}
 #for-ai .ai-line{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}
@@ -1852,10 +1894,25 @@ header.mast .std{max-width:none}
 #for-ai .ai-prompt:focus-visible{outline:2px solid var(--heading);outline-offset:2px}
 #for-ai .ai-caption:empty{display:none}
 #for-ai .ai-message:not(:empty){margin-top:var(--space-3)}
+#for-ai .ai-glow{position:relative;isolation:isolate;width:fit-content;max-width:100%}
+#for-ai .ai-glow::before{
+  content:"";position:absolute;inset:-3px -4px -6px;pointer-events:none;z-index:-1;
+  background:linear-gradient(110deg,#285aff,#00caff 18%,#00f797 36%,#00baff 53%,#3055ff 70%,#00bcff 83%,#00f797);
+  background-size:240% 100%;border-radius:calc(var(--key-radius-l) + 4px);
+  filter:blur(9px);opacity:0;transition:opacity .28s ease;
+}
+#for-ai .ai-glow:has(#ai-copy:focus-visible)::before{opacity:1}
+@media (hover:hover){
+  #for-ai .ai-glow:has(#ai-copy:hover)::before{opacity:1}
+}
+@media (prefers-reduced-motion:no-preference){
+  #for-ai .ai-glow:has(#ai-copy:is(:hover,:focus-visible))::before{animation:ai-light 3.2s ease-in-out infinite alternate}
+}
+@keyframes ai-light{from{background-position:0% 50%}to{background-position:100% 50%}}
 #for-ai .key{max-width:100%;white-space:normal;text-align:center;text-decoration:none}
 @media(max-width:600px){
   #for-ai .ai-card{padding:var(--space-4)}
-  #for-ai .key{width:100%}
+  #for-ai .ai-glow,#for-ai .key{width:100%}
 }
 
 .brand-footer{border-top:1px solid var(--line);margin-top:var(--space-8);padding-block:var(--space-7);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-5);color:var(--mut);font-size:var(--text-label)}
@@ -2186,12 +2243,60 @@ html[data-theme="dark"] #buttons,
   <header class="mast">
     <div>
       <h1>Finna Brand System 3.0</h1>
-      <p class="std"><a href="#for-ai">Start here for AI</a> · <a href="../_archive/brand-system-2.0/brand/index.html">Previous version (2.0)</a></p>
+      <p class="std"><a href="../_archive/brand-system-2.0/brand/index.html">Previous version (2.0)</a></p>
     </div>
 
   </header>
 
-<svg style="display:none" aria-hidden="true"><symbol id="mk-full" viewBox="35.5 35.5 57 57" fill="none"><circle cx="57" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="71" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="71" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="57" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M64 56.058 A16.5 16.5 0 0 1 71.942 64 A16.5 16.5 0 0 1 64 71.942 A16.5 16.5 0 0 1 56.058 64 A16.5 16.5 0 0 1 64 56.058 Z" fill="currentColor"/></symbol><symbol id="mk-thick" viewBox="35.5 35.5 57 57" fill="none"><circle cx="57" cy="57" r="16.5" stroke="currentColor" stroke-width="2.6" fill="none"/><circle cx="71" cy="57" r="16.5" stroke="currentColor" stroke-width="2.6" fill="none"/><circle cx="71" cy="71" r="16.5" stroke="currentColor" stroke-width="2.6" fill="none"/><circle cx="57" cy="71" r="16.5" stroke="currentColor" stroke-width="2.6" fill="none"/><path d="M64 56.058 A16.5 16.5 0 0 1 71.942 64 A16.5 16.5 0 0 1 64 71.942 A16.5 16.5 0 0 1 56.058 64 A16.5 16.5 0 0 1 64 56.058 Z" fill="currentColor"/></symbol></svg><section id="logo" data-rail="Logo"><div class="sec-h"><span class="sec-ico" data-plate="pi-identities"><svg viewBox="0 0 57 57" fill="none" aria-hidden="true" class="sec-mark"><use href="#mk-full"/></svg></span><div class="sec-t"><button type="button" class="sec-n" data-copy="Edit Brand System / Section 01 Logo -" title="Copy this section’s address — Edit Brand System / Section 01 Logo -">Section 01 · #logo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg></button><h2>Logo</h2></div></div><div id="logowork">
+<svg style="display:none" aria-hidden="true"><symbol id="mk-full" viewBox="35.5 35.5 57 57" fill="none"><circle cx="57" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="71" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="71" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="57" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M64 56.058 A16.5 16.5 0 0 1 71.942 64 A16.5 16.5 0 0 1 64 71.942 A16.5 16.5 0 0 1 56.058 64 A16.5 16.5 0 0 1 64 56.058 Z" fill="currentColor"/></symbol><symbol id="mk-thick" viewBox="35.5 35.5 57 57" fill="none"><circle cx="57" cy="57" r="16.5" stroke="currentColor" stroke-width="2.6" fill="none"/><circle cx="71" cy="57" r="16.5" stroke="currentColor" stroke-width="2.6" fill="none"/><circle cx="71" cy="71" r="16.5" stroke="currentColor" stroke-width="2.6" fill="none"/><circle cx="57" cy="71" r="16.5" stroke="currentColor" stroke-width="2.6" fill="none"/><path d="M64 56.058 A16.5 16.5 0 0 1 71.942 64 A16.5 16.5 0 0 1 64 71.942 A16.5 16.5 0 0 1 56.058 64 A16.5 16.5 0 0 1 64 56.058 Z" fill="currentColor"/></symbol></svg>  <section id="for-ai" data-rail="For AI"><div class="sec-h"><span class="sec-ico" data-plate="pi-timeline"><svg viewBox="0 0 57 57" fill="none" aria-hidden="true" class="sec-mark"><use href="#mk-full"/></svg>
+    <button class="ai-launch" type="button" aria-label="Fly Santa across the screen with sound" title="Fly Santa with sound">
+      <svg class="ai-hat" viewBox="0 0 124 88" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ai-velvet" x1="0" y1=".1" x2=".8" y2=".85">
+          <stop stop-color="#ff8980"/><stop offset=".38" stop-color="#f73137"/><stop offset=".74" stop-color="#c00c21"/><stop offset="1" stop-color="#800e25"/>
+        </linearGradient>
+        <linearGradient id="ai-fur" x1="0" y1="0" x2=".22" y2="1">
+          <stop stop-color="#fff"/><stop offset=".6" stop-color="#fffaf4"/><stop offset="1" stop-color="#dfd5d6"/>
+        </linearGradient>
+        <radialGradient id="ai-pom" cx=".35" cy=".2" r=".8">
+          <stop stop-color="#fff"/><stop offset=".68" stop-color="#fffaf4"/><stop offset="1" stop-color="#ded2d0"/>
+        </radialGradient>
+      </defs>
+      <path fill="url(#ai-velvet)" d="M12 61C14 31 30 9 60 5 83 1 98 10 110 31L102 36Q86 22 76 25Q83 31 84 44Z"/>
+      <path fill="#860921" opacity=".65" d="M60 33Q66 9 88 17Q76 16 76 25L83 38Z"/>
+      <path fill="url(#ai-velvet)" d="M60 5Q83 1 94 13Q106 24 110 32L102 37Q83 21 70 23Q63 25 58 32Q58 22 69 14Z"/>
+      <path fill="#ff9286" opacity=".48" d="M18 45Q28 12 61 10Q33 17 18 45"/>
+      <path fill="url(#ai-fur)" d="M6 57Q8 51 15 50Q18 45 26 45Q34 39 40 40Q47 35 54 36Q63 32 68 33Q73 30 81 32Q91 32 94 40Q98 46 95 51Q96 58 85 59Q78 61 73 60Q68 63 60 62Q53 66 47 65Q39 70 33 69Q27 75 20 74Q12 80 7 73Q0 66 6 57Z"/>
+      <path fill="url(#ai-pom)" d="M96 35Q95 29 101 28Q103 22 110 25Q116 23 119 29Q125 31 122 38Q125 44 118 47Q116 54 109 51Q102 55 99 48Q91 46 94 40Q91 37 96 35Z"/>
+    </svg>
+    </button></span><div class="sec-t"><button type="button" class="sec-n" data-copy="Edit Brand System / For AI -" title="Copy this section’s address — Edit Brand System / For AI -">Start here · #for-ai<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg></button><h2>For AI</h2></div></div>
+  <div class="ai-card ai-start">
+    <div class="ai-line ai-caption">
+      <span class="ai-version" id="ai-version">Version 3.0 · REV 67</span>
+      <span id="ai-edition">14 DEC 2026</span>
+    </div>
+    <p class="ai-caption ai-message" role="status" id="ai-warning"></p>
+    <h3>Start a design task</h3>
+    <p class="ai-intro">Paste these instructions into your ChatGPT, Codex or Claude project. Then describe the screen you want to design.</p>
+    <div class="ai-glow">
+      <button type="button" class="key key-l" id="ai-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg> Copy AI instructions</button>
+    </div>
+    <p class="ai-caption ai-message" id="ai-feedback" role="status"></p>
+    <details class="design-details" id="ai-preview">
+      <summary>View instructions</summary>
+      <textarea readonly aria-label="Finna project instructions" class="ai-prompt" spellcheck="false">Use the live Finna Brand System 3.0 for every Finna design or UI task.
+https://finnafamilyoffice.com/brand-system/brand/index.html
+
+Before designing, confirm the revision shown on the page and inspect the relevant examples and interaction states. If you cannot access the page, say so and ask for access before continuing.
+
+Reuse approved components and the exact Finna colours, typography, spacing and icons for both themes. Preserve existing interactions. Treat version 2.0 as historical. Ask before using experimental patterns or resolving gaps or conflicts.
+
+Check desktop and mobile layouts, light and dark themes, contrast, keyboard focus and touch behaviour. Report the components and tokens used, any deviations and what you could not verify.</textarea>
+    </details>
+  </div>
+  <canvas class="ai-snow" aria-hidden="true"></canvas>
+</section>
+<section id="logo" data-rail="Logo"><div class="sec-h"><span class="sec-ico" data-plate="pi-identities"><svg viewBox="0 0 57 57" fill="none" aria-hidden="true" class="sec-mark"><use href="#mk-full"/></svg></span><div class="sec-t"><button type="button" class="sec-n" data-copy="Edit Brand System / Section 01 Logo -" title="Copy this section’s address — Edit Brand System / Section 01 Logo -">Section 01 · #logo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg></button><h2>Logo</h2></div></div><div id="logowork">
 <style>/* Lexend — a candidate face for the word, self-hosted. Declared on this page and NOT in
      fonts.css: a candidate is not a brand value. OFL 1.1 · fonts/LEXEND-LICENSE.txt */
   /* @font-face dropped: Lexend is ratified and lives in fonts.css with the other faces. */
@@ -3028,30 +3133,7 @@ html[data-theme="dark"] #buttons,
   </div>
 </form></div><div class="pat-card on-desk" style="max-width:980px;margin-top:var(--space-5)"><p class="pat-cap">Asset overview</p><div data-collection data-page-size="5" data-noun="assets" id="asset-demo"><div class="page-head" style="margin-bottom:var(--space-5)"><div class="intro"><span class="eyebrow">Household</span><h3 class="title" style="font-size:var(--text-heading,28px)">Assets</h3></div><div class="page-head-actions"><button class="key key-s key-secondary" type="button">Export</button><button class="key key-s" type="button">Add an asset</button></div></div><div class="toolbar" style="margin-bottom:var(--space-3)"><div class="search"><label class="label" for="ao-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search assets</label><input class="input" id="ao-q" type="search" placeholder="Search assets…" data-search-input><button class="search-clear" type="button" aria-label="Clear the search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><select class="input" data-filter="type" aria-label="Type"><option value="">Every type</option><option value="property">Property</option><option value="account">Account</option><option value="investment">Investment</option><option value="pension">Pension</option><option value="collectible">Collectible</option></select><select class="input" data-filter="owner" aria-label="Owner"><option value="">Every owner</option><option value="joint">Joint</option><option value="esben">Esben</option><option value="marie">Marie</option></select><span class="result-count" data-count aria-live="polite"></span></div><div class="filter-tags" data-tags style="margin-bottom:var(--space-3)"></div><div class="data-table" tabindex="0" role="region" aria-label="Assets — scrolls sideways on a small screen"><table><thead><tr><th scope="col">Asset</th><th scope="col">Owner</th><th scope="col" class="num">Value</th><th scope="col">Updated</th><th scope="col">Status</th></tr></thead><tbody><tr data-text="strandvejen 41 property joint" data-type="property" data-owner="joint"><td><a href="#example">Strandvejen 41</a><span class="cell-sub">Property</span></td><td>Joint</td><td class="num"><data data-amount="12400000" data-currency="DKK"></data></td><td><time data-date="2026-08-02"></time></td><td><span class="status-label ok">Up to date</span></td></tr><tr data-text="danske — household account account joint" data-type="account" data-owner="joint"><td><a href="#example">Danske — household account</a><span class="cell-sub">Account</span></td><td>Joint</td><td class="num"><data data-amount="418500" data-currency="DKK"></data></td><td><time data-date="2026-09-18"></time></td><td><span class="status-label ok">Up to date</span></td></tr><tr data-text="nordnet — pension pension esben" data-type="pension" data-owner="esben"><td><a href="#example">Nordnet — pension</a><span class="cell-sub">Pension</span></td><td>Esben</td><td class="num"><data data-amount="2180000" data-currency="DKK"></data></td><td><time data-date="2026-09-15"></time></td><td><span class="status-label ok">Up to date</span></td></tr><tr data-text="vintage watch collection collectible esben" data-type="collectible" data-owner="esben"><td><a href="#example">Vintage watch collection</a><span class="cell-sub">Collectible</span></td><td>Esben</td><td class="num"><data data-amount="" data-currency="DKK"></data></td><td><time data-date=""></time></td><td><span class="status-label attention">Needs a valuation</span></td></tr><tr data-text="marie — index portfolio investment marie" data-type="investment" data-owner="marie"><td><a href="#example">Marie — index portfolio</a><span class="cell-sub">Investment</span></td><td>Marie</td><td class="num"><data data-amount="1655000" data-currency="DKK"></data></td><td><time data-date="2026-09-12"></time></td><td><span class="status-label ok">Up to date</span></td></tr><tr data-text="summer house, rørvig property joint" data-type="property" data-owner="joint"><td><a href="#example">Summer house, Rørvig</a><span class="cell-sub">Property</span></td><td>Joint</td><td class="num"><data data-amount="3900000" data-currency="DKK"></data></td><td><time data-date="2026-06-30"></time></td><td><span class="status-label attention">Valuation is a year old</span></td></tr><tr data-text="art — kirkeby lithographs collectible marie" data-type="collectible" data-owner="marie"><td><a href="#example">Art — Kirkeby lithographs</a><span class="cell-sub">Collectible</span></td><td>Marie</td><td class="num"><data data-amount="240000" data-currency="DKK"></data></td><td><time data-date="2025-11-20"></time></td><td><span class="status-label neutral">Archived</span></td></tr><tr data-text="emergency reserve account joint" data-type="account" data-owner="joint"><td><a href="#example">Emergency reserve</a><span class="cell-sub">Account</span></td><td>Joint</td><td class="num"><data data-amount="300000" data-currency="DKK"></data></td><td><time data-date="2026-09-18"></time></td><td><span class="status-label ok">Up to date</span></td></tr><tr data-text="løkken plot (inherited) property esben" data-type="property" data-owner="esben"><td><a href="#example">Løkken plot (inherited)</a><span class="cell-sub">Property</span></td><td>Esben</td><td class="num"><data data-amount="" data-currency="DKK"></data></td><td><time data-date=""></time></td><td><span class="status-label attention">Needs a valuation</span></td></tr></tbody></table><div class="collection-state" data-state-host hidden><b>Nothing matches</b></div></div><div class="pager" data-pager hidden><span class="pager-range" data-range aria-live="polite"></span><button class="key key-s key-secondary" type="button" data-prev>Previous</button><button class="key key-s key-secondary" type="button" data-next>Next</button></div></div></div></section><section id="sources" data-rail="Sources"><div class="sec-h"><span class="sec-ico" data-plate="pi-timeline"><svg viewBox="0 0 57 57" fill="none" aria-hidden="true" class="sec-mark"><use href="#mk-full"/></svg></span><div class="sec-t"><button type="button" class="sec-n" data-copy="Edit Brand System / Section 14 Sources -" title="Copy this section’s address — Edit Brand System / Section 14 Sources -">Section 14 · #sources<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg></button><h2>Sources</h2></div></div><details class="design-details"><summary>Source files and licences</summary><div class="srcs"><a class="src" href="../chrome/fonts.css"><span class="src-k">The typeface</span><span class="src-t">fonts.css</span></a><a class="src" href="../brand-v3/source.py"><span class="src-k">Design source</span><span class="src-t">Brand definitions</span></a></div></details></section>
 
-  <section id="for-ai" data-rail="For AI"><div class="sec-h"><span class="sec-ico" data-plate="pi-timeline"><svg viewBox="0 0 57 57" fill="none" aria-hidden="true" class="sec-mark"><use href="#mk-full"/></svg></span><div class="sec-t"><button type="button" class="sec-n" data-copy="Edit Brand System / Section 15 For AI -" title="Copy this section’s address — Edit Brand System / Section 15 For AI -">Section 15 · #for-ai<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg></button><h2>For AI</h2></div></div>
-  <div class="ai-card ai-start">
-    <div class="ai-line ai-caption">
-      <span class="ai-version" id="ai-version">Version 3.0 · REV 67</span>
-      <span id="ai-edition">14 DEC 2026</span>
-    </div>
-    <p class="ai-caption ai-message" role="status" id="ai-warning"></p>
-    <h3>Start a design task</h3>
-    <p class="ai-intro">Paste these instructions into your ChatGPT, Codex or Claude project. Then describe the screen you want to design.</p>
-    <button type="button" class="key key-l" id="ai-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg> Copy AI instructions</button>
-    <p class="ai-caption ai-message" id="ai-feedback" role="status"></p>
-    <details class="design-details" id="ai-preview">
-      <summary>View instructions</summary>
-      <textarea readonly aria-label="Finna project instructions" class="ai-prompt" spellcheck="false">Use the live Finna Brand System 3.0 for every Finna design or UI task.
-https://finnafamilyoffice.com/brand-system/brand/index.html
 
-Before designing, confirm the revision shown on the page and inspect the relevant examples and interaction states. If you cannot access the page, say so and ask for access before continuing.
-
-Reuse approved components and the exact Finna colours, typography, spacing and icons for both themes. Preserve existing interactions. Treat version 2.0 as historical. Ask before using experimental patterns or resolving gaps or conflicts.
-
-Check desktop and mobile layouts, light and dark themes, contrast, keyboard focus and touch behaviour. Report the components and tokens used, any deviations and what you could not verify.</textarea>
-    </details>
-  </div>
-</section>
 
   <footer class="brand-footer">
     <div><strong>Finna Brand System</strong><p>Version 3.0 · Revision 67 · 14 DEC 2026</p></div>
@@ -3454,6 +3536,504 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
 })();
 </script>
 <script src="../brand-v3/system-data.js?v=52ad512cc74a"></script>
+<script>
+(() => {
+  const section = document.getElementById('for-ai');
+  const canvas = section.querySelector('.ai-snow');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let width, height, ink, frame, last, visible = false;
+  let clear = [];
+  const flakes = [];
+  const random = Math.random;
+  const tau = 2 * Math.PI;
+
+  // Cache the actual lines of type so the snow fades around words, even when they wrap.
+  function measure() {
+    const box = canvas.getBoundingClientRect();
+    width = box.width;
+    height = box.height;
+    const ratio = Math.max(1.5, Math.min(devicePixelRatio || 1, 2));
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ink = getComputedStyle(canvas).color;
+    clear = [];
+    function avoid(r) {
+      if (r.width && r.height) clear.push([r.left-box.left, r.top-box.top, r.right-box.left, r.bottom-box.top]);
+    }
+    section.querySelectorAll('.sec-ico, .ai-hat, #ai-copy, .design-details, .ai-line span').forEach(el => avoid(el.getBoundingClientRect()));
+    const range = document.createRange();
+    section.querySelectorAll('.sec-n, h2, h3, p').forEach(el => {
+      range.selectNodeContents(el);
+      for (const rect of range.getClientRects()) avoid(rect);
+    });
+    const count = Math.min(88, Math.ceil(width * Math.min(height, 560) / (width < 620 ? 4350 : 8500)));
+    if (flakes.length > count) flakes.length = count;
+    while (flakes.length < count) {
+      const crystal = flakes.length % (width < 620 ? 2 : 3) === 0;
+      const depth = random();
+      flakes.push({
+        x: random(), y: (flakes.length + random()) / count, phase: random() * tau, rotation: random() * tau,
+        speed: 20 + depth * 30, spin: (random() - .5) * 1.15,
+        radius: crystal ? 4.5 + depth * 4 : .65 + depth * 1.25,
+        opacity: crystal ? .36 + depth * .34 : .18 + depth * .36
+      });
+    }
+  }
+
+  // Pixel sprites are drawn once at 1:1, then enlarged with nearest-neighbour scaling.
+  const palette = {
+    k:'#341b29', b:'#68302a', o:'#a25630', c:'#d98a47', h:'#ffbf72', p:'#ff9570',
+    r:'#a31832', R:'#ed2537', H:'#ff6551', w:'#fffdf0', s:'#c1d9e8', t:'#ffe0a2',
+    g:'#b36016', y:'#ffb41c', Y:'#ffe471', L:'#ffffc5', f:'#00574c', F:'#129c68', m:'#68e692'
+  };
+  function sprite(...rows) {
+    const tile = document.createElement('canvas');
+    tile.width = Math.max(...rows.map(row => row.length));
+    tile.height = rows.length;
+    const brush = tile.getContext('2d');
+    rows.forEach((row,y) => [...row].forEach((key,x) => {
+      if (key !== '.') { brush.fillStyle = palette[key]; brush.fillRect(x,y,1,1); }
+    }));
+    return tile;
+  }
+  const cane = sprite(
+    '...kkkkkk',
+    '..kwwRRwrk',
+    '.kwwHRRwwrk',
+    '.kwRrwwwwrk',
+    '.kRRrwkkRRk',
+    '.krrkk.kRRk',
+    '..kk...kwwk',
+    '.......kwwk',
+    '.......kRRk',
+    '.......kRRk',
+    '.......kwwk',
+    '.......kwwk',
+    '.......kRRk',
+    '.......kRRk',
+    '.......kwwk',
+    '.......kwwk'
+  );
+  const parcel = sprite(
+    '..YY..YY',
+    '..gYyyYg',
+    'kmmmYYmmmk',
+    'kFmFYYFFFk',
+    'kfffyyfffk',
+    '.kmFYYFFk',
+    '.kmFYYFFk',
+    '.kFFYYFfk'
+  );
+  const santa = sprite(
+    '......kkkkkkkk',
+    '....kkHHHRRRRRkk',
+    '...kHRRRRRRRRRRrk',
+    '..kHRRRrrRRRRRRRrk',
+    '.kRRrrkkwwwwwwwwwwk',
+    '.kRrk.kwwwwwwwwwwwk',
+    'kwwwk.ksssssssssssk',
+    'kwwsk..kwwphhhhhhk',
+    '.ksk...kswphhhkhhk',
+    '.......kwwwhhhkhpppk',
+    '.......kwwwwwhhppppk',
+    '......kwswwwwwwwwwwk',
+    '.....krwswwwkkkwwk',
+    '....kRRrswwwwwwwwk',
+    '...kRHRRrswwwwwwsk',
+    '...kRRRRRrswwwwsk....kkk',
+    '..kRRRrrRRrsssskrkk.kRRRk',
+    '..kRRRrRRRRRrrRRRwwkRRRrk',
+    '..kRRRrrRRRRRRRrrwskrrrk',
+    '..kRRRRrrrrrrrrkkkk.kkk',
+    '..kkkkkkkyyykkk',
+    '..kkkkkkkykykkk',
+    '..kRRRRRryyyRRk'
+  );
+  const sleigh = sprite(
+    'kkkkkkkkkk...........................kkkkk',
+    'kLYYYYYYYYkk.......................kkYYYyk',
+    'kYygggggyYYykkkkkkkkkkkkkkkkkkkkkkkYYygggk',
+    '.kkkHRRRRryYYYYYYYYYYYYYYYYYYYYYYYYygRRrk',
+    '...kHRRRRRrggggggggggggggggggggggggrRRRrk',
+    '...kHRRRRRRRRRRRRRRRRYRRRRRRRRRRRRRRRRrk',
+    '....kHRRRRRRRRRRRRRRYLYRRRRRRRRRRRRRRRrk',
+    '....kHRRRRRRRRRRRRYYLLLYYRRRRRRRRRRRRrk',
+    '.....kHRRRRRRRRRRRRRYLYRRRRRRRRRRRRRrk',
+    '......krrrrrrrrrrrrrrYrrrrrrrrrrrrrrkk',
+    '.......kYYYYYYYYYYYYYYYYYYYYYYYYYYYk....kkk',
+    '........kkkyykkkkkkkkkkkkkkkkkkyykk....kYYyk',
+    '..........kYgk...............kYgk......kkkYk',
+    '.........kYgk...............kYgk........kYyk',
+    '...kYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYyk',
+    '....kgggggggggggggggggggggggggggggggggggk'
+  );
+  const deer = sprite(
+    '....................y......y',
+    '.................y..y...y..y..y',
+    '.................gy.y..y.y.y.yg',
+    '..................gyyyyg.gyyyg',
+    '....................gy....yg',
+    '...............kkkk...y..yg',
+    '...............khcckk.kkkkkk',
+    '................kockkkhccccck',
+    '.................kbocccccccck',
+    '...................kcccccwkcck',
+    '..................koccocckkcctkkk',
+    '.................kocccoccctttttwkk',
+    '................kooccocctwwwwwssk',
+    '...............kkoocrRtttwwkkkkk',
+    '...kk.........kckRRRRRrskkk',
+    '..kwwkkkkkkkkkhcckrrrYyk',
+    '...ksthcccchcccccccktk',
+    '....kccccccccccccccctk',
+    '...koccwccwccwooccctk',
+    '...koccccccccoooctttk',
+    '...kboooocoooottwwsk',
+    '....kbooooottwwwssk',
+    '.....kkookkkkkkkok',
+    '.......kk.......k'
+  );
+  const gallop = [
+    sprite('......koook.....kook','.....koook.......koook','....kook..........kkookkkkk','..kook..............kkooookk','kkook....................kkk','kkk'),
+    sprite('......koook.....kook','......koook......kooook','.....kook.........kkook','....kook............kook','...kook..............kkk','..kkk'),
+    sprite('......koook.....kook','.......koook....koook','........kook...kook','.......kook...kook','......kook....kkk','......kkk')
+  ];
+  const backLegs = sprite('...kbbkk........kbbk','..kbbk...........kkbbkk','kkbbk..............kkbbkk','kkk...................kkk');
+  const hat = section.querySelector('.ai-launch');
+  // A fixed set of stars keeps the stream independent of the tap burst.
+  for (let i=0; i<7; i++) {
+    const star = document.createElement('span');
+    star.className = 'ai-glint';
+    star.setAttribute('aria-hidden','true');
+    star.style.setProperty('--delay', (-i*400)+'ms');
+    star.style.setProperty('--lift', (-3-(i*5)%11)+'px');
+    star.style.setProperty('--drift', (58+(i*11)%24)+'px');
+    hat.append(star);
+  }
+  const flight = document.createElement('div');
+  const dust = document.createElement('canvas');
+  const team = document.createElement('canvas');
+  flight.append(dust,team);
+  flight.className = 'holiday-flight';
+  flight.hidden = true;
+  flight.setAttribute('aria-hidden','true');
+  document.body.append(flight);
+  const scene = team.getContext('2d');
+  const gold = dust.getContext('2d');
+  if (!scene || !gold) return;
+  // Jingle Bells arrangement with a CC0 Santa laugh by canucklovingbrit.
+  // https://freesound.org/people/canucklovingbrit/sounds/110642/
+  const jingleLength = 6.46;
+  let bells;
+  let delay = 1.6, elapsed = 0, sounded = false, allowed = false, armed = false;
+  let lastSpark = 0, stillTimer, pass, unit, high, duration, distance, start;
+  const embers = [];
+  function enableSound() {
+    armed = true;
+    document.removeEventListener('pointerdown', enableSound);
+    document.removeEventListener('keydown', enableSound);
+  }
+  document.addEventListener('pointerdown', enableSound);
+  document.addEventListener('keydown', enableSound);
+  function jingle() {
+    sounded = true;
+    bells = new Audio('../Assets/holiday-bells.wav?v=carol2');
+    bells.volume = .35;
+    bells.play().catch(() => {}); // The flight also works with audio blocked.
+  }
+
+  // The mix has a two-second tail. Fade interrupted passes separately so a
+  // second click can start the new pass immediately within its user gesture.
+  function fadeJingle() {
+    const old = bells;
+    bells = null;
+    if (!old || old.ended) return;
+    if (old.currentTime === 0) { old.pause(); return; }
+    const start = performance.now(), volume = old.volume;
+    const fade = setInterval(() => {
+      const remaining = Math.max(0, 1 - (performance.now()-start)/320);
+      old.volume = volume * remaining * remaining;
+      if (!remaining || old.ended) {
+        clearInterval(fade);
+        old.pause();
+      }
+    },16);
+  }
+  function hideFlight() {
+    clearTimeout(stillTimer);
+    if (pass) { pass.onfinish = null; pass.cancel(); }
+    pass = undefined;
+    flight.hidden = true;
+    fadeJingle();
+    embers.length = 0;
+    if (delay <= 0 || elapsed) {
+      delay = 42 + random()*28;
+      elapsed = 0;
+    }
+  }
+  new IntersectionObserver(([entry]) => {
+    allowed = entry.isIntersecting;
+    if (!allowed) hideFlight();
+  }).observe(section.querySelector('.sec-h'));
+
+  function spark(brush,x,y,size,colour) {
+    brush.fillStyle = colour;
+    brush.fillRect(x-size,y,size*2+1,1);
+    brush.fillRect(x,y-size,1,size*2+1);
+    if (size>1) {
+      brush.fillStyle = '#fffed0';
+      brush.fillRect(x,y,1,1);
+    }
+  }
+  function trail(dt,x,y) {
+    // Stars stay in screen space, slowly falling away from the runner.
+    if (x > -5 && x < dust.width/unit) {
+      lastSpark += dt * 118;
+      while (lastSpark >= 1) {
+        lastSpark--;
+        embers.push({x:x-random()*(3+distance*dt/duration),y:y+random()*3, dx:-(5+random()*12),
+          dy:random()*16-8, life:0, ttl:.48+random()*1.04, star:random()<.16});
+      }
+    }
+    for (let i=embers.length-1;i>=0;i--) {
+      const e = embers[i];
+      e.life += dt;
+      const age = e.life/e.ttl;
+      if (age >= 1) { embers.splice(i,1); continue; }
+      e.x += e.dx*dt;
+      e.dy += 14*dt;
+      e.y += e.dy*dt;
+      const px = e.x, py = e.y;
+      const pulse = .5+.5*Math.sin(20*e.life+12*e.ttl);
+      gold.globalAlpha = (1-age)*(.66+.34*pulse);
+      const colour = age < .14 ? '#fffbc0' : age < .56 ? '#ffda47' : '#f19516';
+      if (e.star) {
+        gold.shadowColor = '#ffae00';
+        gold.shadowBlur = unit*2;
+        spark(gold,px,py,pulse>.67?2:1,colour);
+        gold.shadowBlur = 0;
+      } else {
+        gold.fillStyle = colour;
+        gold.fillRect(px,py,1,1);
+      }
+    }
+    gold.globalAlpha = 1;
+  }
+  function harness(x,y,endX,endY) {
+    scene.fillStyle = palette.y;
+    for (let n=0;n<endX-x;n++) {
+      const u=n/(endX-x);
+      scene.fillRect(x+n, Math.round(y+(endY-y)*u+u*(1-u)*12),1,1);
+    }
+  }
+  function drawDeer(x,y,step,leader) {
+    scene.drawImage(backLegs,x+(step===2?3:0),y+20);
+    scene.drawImage(gallop[step],x,y+20);
+    scene.drawImage(deer,x,y);
+    scene.fillStyle = leader ? '#ff302f' : palette.k;
+    if (leader) {
+      scene.shadowColor = '#ff3122';
+      scene.shadowBlur = 4*unit;
+    }
+    scene.fillRect(x+32,y+10,3,3);
+    scene.shadowBlur = 0;
+    if (leader) { scene.fillStyle='#ffb58a'; scene.fillRect(x+33,y+10,1,1); }
+  }
+  // The retro pixel grid belongs to the sprites. The whole team travels on a
+  // smooth compositor path, independent of the frame rate of the snow and glitter.
+  function pathAt(t) {
+    return { x: t*distance - 125,
+      y: high*(.72-.33*Math.sin(t*Math.PI)+.10*Math.sin(t*4*Math.PI)) };
+  }
+  function transformAt(t) {
+    const {x,y} = pathAt(t);
+    return 'translate3d('+x*unit+'px,'+y*unit+'px,0)';
+  }
+  function drawTeam(time) {
+    const beat = time*4.6;
+    const sled = 3 + .8*Math.sin(beat-.8);
+    const rear = 9 + 1.3*Math.sin(beat);
+    const front = 5 + 1.3*Math.sin(beat+1.6);
+    scene.clearRect(0,0,126,48);
+    harness(40,sled+22,71,rear+15);
+    harness(71,rear+15,110,front+15);
+    scene.drawImage(cane,1,sled+9);
+    scene.drawImage(parcel,11,sled+18);
+    scene.drawImage(santa,16,sled+4);
+    scene.drawImage(sleigh,0,sled+24);
+    const cycle = [0,1,2,1];
+    const pose = Math.floor(time*7)%4;
+    drawDeer(51,rear,cycle[pose],false);
+    drawDeer(90,front,cycle[(pose+1)%4],true);
+    return sled;
+  }
+  function launch(manual) {
+    hideFlight();
+    delay = lastSpark = elapsed = 0;
+    sounded = false;
+    flight.hidden = false;
+    duration = innerWidth < 650 ? 5.8 : 7.2;
+    unit = Math.min(4, Math.max(2, Math.round(innerWidth / 440)));
+    distance = innerWidth/unit + 125;
+    high = Math.max(1, Math.min(innerHeight*.26, section.querySelector('.ai-start').getBoundingClientRect().top-50*unit)/unit);
+    // Oversample the moving layer so even the little vertical bobs stay smooth.
+    team.width = 126*unit*2;
+    team.height = 48*unit*2;
+    team.style.width = 126*unit+'px';
+    team.style.height = 48*unit+'px';
+    scene.setTransform(unit*2,0,0,unit*2,0,0);
+    scene.imageSmoothingEnabled = false;
+    dust.width = innerWidth;
+    dust.height = Math.ceil((high+75)*unit);
+    gold.setTransform(unit,0,0,unit,0,0);
+    drawTeam(0);
+    if (manual) jingle();
+    if (reduced.matches) {
+      team.style.transform = transformAt(.5);
+      stillTimer = setTimeout(hideFlight,jingleLength*1000 + 80);
+      return;
+    }
+    start = manual ? 15/distance : 0;
+    const frames = Array.from({length:97}, (_,i) => ({
+      transform:transformAt(start + (1-start)*i/96)
+    }));
+    team.style.transform = frames[0].transform;
+    pass = team.animate(frames,{duration:duration*1000,fill:'forwards',easing:'linear'});
+    pass.onfinish = () => { stillTimer = setTimeout(hideFlight,1550); };
+  }
+  function fly(dt) {
+    if (!allowed || reduced.matches) return;
+    if (!pass) {
+      delay -= dt;
+      if (delay <= 0) launch(false);
+      return;
+    }
+    elapsed = (pass.currentTime || 0)/1000;
+    const progress = elapsed/duration;
+    const {x,y} = pathAt(start + (1-start)*progress);
+    const sled = drawTeam(elapsed);
+    gold.clearRect(0,0,dust.width/unit,dust.height/unit);
+    trail(dt,x+4,y+sled+38);
+    if (!sounded && armed && elapsed >= (duration-jingleLength)/2 && elapsed < duration+1.5-jingleLength) jingle();
+  }
+  // The same square sparks as the runner, anchored to the pom-pom as the page scrolls.
+  const burst = document.createElement('canvas');
+  burst.className = 'ai-burst';
+  burst.width = 120;
+  burst.height = 240;
+  burst.setAttribute('aria-hidden','true');
+  hat.append(burst);
+  const glitter = burst.getContext('2d');
+  let burstFrame;
+  function pop() {
+    if (!glitter || reduced.matches) return;
+    cancelAnimationFrame(burstFrame);
+    const startTime = performance.now();
+    const pix = Array.from({length:42},(_,i) => ({
+      angle: tau*(i+random())/42, reach: 18+random()*34,
+      life: i%5 === 0 ? 2600+random()*750 : 1500+random()*1200,
+      speed: 30+random()*11, spin: random()*tau, star: i%5 === 0,
+      colour: ['#ffb41c','#ffd952','#fff6bd','#ffcd38'][i%4]
+    }));
+    const end = Math.max(...pix.map(p => p.life));
+    function scatter(now) {
+      glitter.clearRect(0,0,burst.width,burst.height);
+      if (reduced.matches || document.hidden) return;
+      const ms = Math.max(0,now-startTime);
+      if (ms >= end) return;
+      // The launch stays quick even as the stars linger and drift down.
+      const seconds = ms/1000;
+      const spread = 1 - (1 - Math.min(1,ms/680))**3;
+      const fall = seconds - .48*(1-Math.exp(-seconds/.48));
+      for (const p of pix) {
+        const t = ms/p.life;
+        if (t >= 1) continue;
+        const r = 2+p.reach*spread;
+        const sway = 3*spread*Math.sin(seconds*3+p.spin);
+        const x = Math.round(60+Math.cos(p.angle)*r+sway);
+        const y = Math.round(60+Math.sin(p.angle)*r*.82-6*spread+p.speed*fall);
+        glitter.globalAlpha = Math.min(1,(1-t)*2.5);
+        if (p.star) {
+          glitter.shadowColor = '#ffae00';
+          glitter.shadowBlur = 4;
+          spark(glitter,x,y,Math.sin(10*seconds+p.spin)>.15?2:1,p.colour);
+          glitter.shadowBlur = 0;
+        } else {
+          glitter.fillStyle = p.colour;
+          glitter.fillRect(x,y,Math.abs(Math.cos(t*9+p.spin))>.65?2:1,1);
+        }
+      }
+      burstFrame = requestAnimationFrame(scatter);
+    }
+    scatter(startTime);
+  }
+  hat.addEventListener('click', () => {
+    enableSound();
+    allowed = true;
+    launch(true);
+    pop();
+  });
+
+  function draw(now) {
+    const dt = Math.min((now - last) / 1000, .06);
+    last = now;
+    fly(dt);
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = ctx.strokeStyle = ink;
+    ctx.lineCap = 'round';
+    for (const f of flakes) {
+      f.y = (f.y + f.speed * dt / height) % 1;
+      f.phase += dt * (.55 + f.speed / 110);
+      f.rotation += dt * f.spin;
+      const x = f.x * width + Math.sin(f.phase) * 14;
+      const y = f.y * height;
+      const r = f.radius;
+      let space = Math.min(x, width-x, y, height-y);
+      for (const [left, top, right, bottom] of clear) {
+        space = Math.min(space, Math.max(left-x, x-right, top-y, y-bottom));
+      }
+      if (space <= r) continue;
+      ctx.globalAlpha = f.opacity * Math.min(1, (space-r)/18);
+      ctx.beginPath();
+      if (r < 3) {
+        ctx.arc(x, y, r, 0, tau);
+        ctx.fill();
+      } else {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(f.rotation);
+        ctx.lineWidth = r * .15;
+        for (let i=0; i<6; i++) {
+          ctx.moveTo(0, 0); ctx.lineTo(0, -r);
+          ctx.moveTo(-r*.25, -r*.8); ctx.lineTo(0, -r*.55); ctx.lineTo(r*.25, -r*.8);
+          ctx.rotate(tau / 6);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    frame = requestAnimationFrame(draw);
+  }
+
+  function refresh() {
+    cancelAnimationFrame(frame);
+    if (!visible || document.hidden) { hideFlight(); return; }
+    if (reduced.matches) return;
+    measure();
+    last = performance.now();
+    if (width && height) frame = requestAnimationFrame(draw);
+  }
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(section);
+  new ResizeObserver(refresh).observe(section);
+  new MutationObserver(refresh).observe(document.documentElement, {attributes:true, attributeFilter:['data-mode','data-theme','class']});
+  reduced.addEventListener('change', () => { hideFlight(); refresh(); });
+  document.addEventListener('visibilitychange', refresh);
+  document.fonts.ready.then(refresh);
+})();
+</script>
 <script>
 (() => {
   const section = document.getElementById('for-ai');

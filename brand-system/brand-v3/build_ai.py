@@ -94,7 +94,7 @@ def build(root):
     offline = page.replace('../_archive/', BASE + '_archive/')
     files = {**out, 'brand/index.html': offline.encode('utf-8')}
     files['brand-v3/FINNA-STYLE-GUIDE.md'] = guide.replace('../_archive/', BASE + '_archive/').encode('utf-8')
-    for name in ('apple-touch-icon.png', 'brand-v3/favicon.svg', 'brand-v3/icons.json',
+    for name in ('Assets/holiday-bells.wav', 'apple-touch-icon.png', 'brand-v3/favicon.svg', 'brand-v3/icons.json',
                  'brand-v3/components.css', 'brand-v3/components.js', 'brand-v3/source.py',
                  'chrome/fonts.css', 'chrome/theme.js', 'chrome/nav.css', 'chrome/nav.js',
                  'vendor/lenis.css', 'vendor/lenis.min.js', 'vendor/smooth-scroll.js', 'vendor/cipher.js',
