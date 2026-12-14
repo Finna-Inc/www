@@ -1867,8 +1867,8 @@ body .holiday-flight[hidden]{display:none}
 #for-ai .ai-version{font-weight:var(--weight-heading);font-variant-numeric:tabular-nums}
 #for-ai .ai-start h3{margin-top:var(--space-4)}
 #for-ai .ai-intro{margin:var(--space-2) 0 var(--space-5);max-width:66ch;line-height:1.5}
-#for-ai .ai-card .design-details{margin:var(--space-5) 0 0;border-color:var(--border-strong)}
-#for-ai .ai-prompt{width:100%;display:block;min-height:16rem;padding:var(--space-4);border:1px solid var(--border-strong);border-radius:var(--r-card);background:var(--bg);color:var(--text);font:400 var(--text-reading)/1.5 var(--font-sans);resize:vertical}
+#for-ai .ai-prompt[hidden]{display:none}
+#for-ai .ai-prompt{margin-top:var(--space-3);width:100%;min-height:16rem;padding:var(--space-4);border:1px solid var(--border-strong);border-radius:var(--r-card);background:var(--bg);color:var(--text);font:400 var(--text-reading)/1.5 var(--font-sans);resize:vertical}
 #for-ai .ai-prompt:focus-visible{outline:2px solid var(--heading);outline-offset:2px}
 #for-ai .ai-caption:empty{display:none}
 #for-ai .ai-message:not(:empty){margin-top:var(--space-3)}
@@ -2254,15 +2254,13 @@ html[data-theme="dark"] #buttons,
       <span id="ai-edition">14 DEC 2026</span>
     </div>
     <p class="ai-caption ai-message" role="status" id="ai-warning"></p>
-    <h3>Start a design task</h3>
-    <p class="ai-intro">Paste these instructions into your ChatGPT, Codex or Claude project. Then describe the screen you want to design.</p>
+    <h3>Set up your AI project</h3>
+    <p class="ai-intro">Paste these instructions once into your Finna project settings in ChatGPT or Claude, or into AGENTS.md for Codex. Then describe each design task in chat.</p>
     <div class="ai-glow">
       <button type="button" class="key key-l" id="ai-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg> Copy AI instructions</button>
     </div>
     <p class="ai-caption ai-message" id="ai-feedback" role="status"></p>
-    <details class="design-details" id="ai-preview">
-      <summary>View instructions</summary>
-      <textarea readonly aria-label="Finna project instructions" class="ai-prompt" spellcheck="false">Use the live Finna Brand System 3.0 for every Finna design or UI task.
+    <textarea hidden readonly aria-label="Finna project instructions" class="ai-prompt" spellcheck="false">Use the live Finna Brand System 3.0 for every Finna design or UI task.
 https://finnafamilyoffice.com/brand-system/brand/index.html
 
 Before designing, confirm the revision shown on the page and inspect the relevant examples and interaction states. If you cannot access the page, say so and ask for access before continuing.
@@ -2270,7 +2268,6 @@ Before designing, confirm the revision shown on the page and inspect the relevan
 Reuse approved components and the exact Finna colours, typography, spacing and icons for both themes. Preserve existing interactions. Treat version 2.0 as historical. Ask before using experimental patterns or resolving gaps or conflicts.
 
 Check desktop and mobile layouts, light and dark themes, contrast, keyboard focus and touch behaviour. Report the components and tokens used, any deviations and what you could not verify.</textarea>
-    </details>
   </div>
   <canvas class="ai-snow" aria-hidden="true"></canvas>
 </section>
@@ -3541,7 +3538,7 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
     function avoid(r) {
       if (r.width && r.height) clear.push([r.left-box.left, r.top-box.top, r.right-box.left, r.bottom-box.top]);
     }
-    section.querySelectorAll('.sec-ico, .ai-hat, #ai-copy, .design-details, .ai-line span').forEach(el => avoid(el.getBoundingClientRect()));
+    section.querySelectorAll('.sec-ico, .ai-hat, #ai-copy, .ai-line span').forEach(el => avoid(el.getBoundingClientRect()));
     const range = document.createRange();
     section.querySelectorAll('.sec-n, h2, h3, p').forEach(el => {
       range.selectNodeContents(el);
@@ -4134,7 +4131,6 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
   const section = document.getElementById('for-ai');
   const prompt = section.querySelector('.ai-prompt');
   const feedback = section.querySelector('#ai-feedback');
-  const preview = section.querySelector('#ai-preview');
   const warning = section.querySelector('#ai-warning');
   const meta = window.FINNA_SOURCE?.system?.meta;
   const nav = document.querySelector('[data-brand-revision]');
@@ -4161,13 +4157,25 @@ Check desktop and mobile layouts, light and dark themes, contrast, keyboard focu
   section.querySelector('#ai-copy').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(prompt.value);
-      feedback.textContent = 'Instructions copied. Paste them into your AI project.';
     } catch {
-      preview.open = true;
-      prompt.focus();
+      // Only offer manual selection if the browser blocks both copy methods.
+      prompt.hidden = false;
+      prompt.focus({preventScroll:true});
       prompt.select();
-      feedback.textContent = 'Copy the selected instructions with Ctrl+C or Command+C.';
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch {}
+      if (!copied) {
+        feedback.textContent = 'Copy the selected instructions with Ctrl+C or Command+C.';
+        prompt.addEventListener('blur', () => {
+          prompt.hidden = true;
+          feedback.textContent = '';
+        }, {once:true});
+        return;
+      }
+      prompt.hidden = true;
+      document.getElementById('ai-copy').focus({preventScroll:true});
     }
+    feedback.textContent = 'Copied. Save these as project instructions.';
   });
 })();
 </script>
