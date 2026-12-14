@@ -157,9 +157,122 @@
     });
   }
 
+  /* One visible tip at a time, whether opened by mouse, keyboard or touch. */
+  var activeTip, tipLeaveTimer, listeningForTipDismissal = false;
+
+  function closeTip() {
+    clearTimeout(tipLeaveTimer);
+    if (!activeTip) return;
+    var trigger = activeTip.trigger, panel = activeTip.panel;
+    activeTip = null;
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.removeAttribute('data-info-pointer');
+    if (typeof panel.hidePopover === 'function') panel.hidePopover();
+    panel.hidden = true;
+    panel.removeAttribute('data-info-open');
+  }
+
+  function placeTip(trigger, panel, point) {
+    var gap = 10, edge = 12;
+    var viewportWidth = document.documentElement.clientWidth;
+    var viewportHeight = window.innerHeight;
+    var anchor = trigger.getBoundingClientRect();
+    var size = panel.getBoundingClientRect();
+    // Leave the entire trigger clear even when the pointer is near its edge.
+    var left = point ? point.clientX - anchor.width : anchor.left;
+    var right = point ? point.clientX + anchor.width : anchor.right;
+    var top = point ? point.clientY : anchor.top;
+    var bottom = point ? point.clientY : anchor.bottom;
+    var x, y = top;
+    if (right + gap + size.width <= viewportWidth - edge) x = right + gap;
+    else if (left - gap - size.width >= edge) x = left - gap - size.width;
+    else {
+      x = left;
+      y = bottom + gap + size.height <= viewportHeight - edge
+        ? bottom + gap : top - gap - size.height;
+    }
+    panel.style.left = Math.max(edge, Math.min(x, viewportWidth - size.width - edge)) + 'px';
+    panel.style.top = Math.max(edge, Math.min(y, viewportHeight - size.height - edge)) + 'px';
+  }
+
+  function showTip(trigger, panel, mode, point) {
+    clearTimeout(tipLeaveTimer);
+    if (!activeTip || activeTip.trigger !== trigger) {
+      closeTip();
+      panel.hidden = false;
+      if (typeof panel.showPopover === 'function') panel.showPopover();
+      panel.setAttribute('data-info-open', '');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+    activeTip = { trigger: trigger, panel: panel, mode: mode };
+    if (mode !== 'hover') trigger.removeAttribute('data-info-pointer');
+    placeTip(trigger, panel, point);
+  }
+
+  function wireInfoTips(root) {
+    root.querySelectorAll('.info-tip-trigger').forEach(function (trigger) {
+      if (trigger.dataset.tipWired) return;
+      var panel = document.getElementById(trigger.getAttribute('aria-describedby'));
+      if (!panel) return;
+      trigger.dataset.tipWired = 'true';
+
+      function activeHere() { return activeTip && activeTip.trigger === trigger; }
+      function follow(event) {
+        if (event.pointerType !== 'mouse' || !activeHere() || activeTip.mode !== 'hover') return;
+        trigger.style.setProperty('--info-pointer-x', event.clientX + 'px');
+        trigger.style.setProperty('--info-pointer-y', event.clientY + 'px');
+        trigger.setAttribute('data-info-pointer', '');
+        placeTip(trigger, panel, event);
+      }
+      function leave(event) {
+        if (event.currentTarget === trigger) trigger.removeAttribute('data-info-pointer');
+        if (!activeHere() || activeTip.mode !== 'hover') return;
+        if (event.relatedTarget instanceof Node &&
+            (trigger.contains(event.relatedTarget) || panel.contains(event.relatedTarget))) return;
+        clearTimeout(tipLeaveTimer);
+        tipLeaveTimer = setTimeout(closeTip, 220);
+      }
+      trigger.addEventListener('pointerenter', function (event) {
+        if (event.pointerType !== 'mouse') return;
+        clearTimeout(tipLeaveTimer);
+        if (activeHere() && activeTip.mode === 'pinned') return;
+        showTip(trigger, panel, 'hover', event);
+        follow(event);
+      });
+      trigger.addEventListener('pointermove', follow);
+      trigger.addEventListener('pointerleave', leave);
+      panel.addEventListener('pointerenter', function () { clearTimeout(tipLeaveTimer); });
+      panel.addEventListener('pointerleave', leave);
+      trigger.addEventListener('focus', function () {
+        if (trigger.matches(':focus-visible')) showTip(trigger, panel, 'focus');
+      });
+      trigger.addEventListener('blur', function () {
+        if (activeHere() && activeTip.mode !== 'hover') closeTip();
+      });
+      trigger.addEventListener('click', function () {
+        if (activeHere() && activeTip.mode === 'pinned') closeTip();
+        else showTip(trigger, panel, 'pinned');
+      });
+    });
+
+    if (listeningForTipDismissal || !document.querySelector('.info-tip-trigger[data-tip-wired]')) return;
+    listeningForTipDismissal = true;
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && activeTip) closeTip();
+    });
+    document.addEventListener('pointerdown', function (event) {
+      if (activeTip && !activeTip.trigger.contains(event.target) &&
+          !activeTip.panel.contains(event.target)) closeTip();
+    });
+    document.addEventListener('scroll', function (event) {
+      if (activeTip && event.target !== activeTip.panel) closeTip();
+    }, true);
+    window.addEventListener('resize', closeTip);
+  }
+
   function init(root) {
     root = root || document;
-    formatAmounts(root); formatDates(root); wireSearch(root); wireSliders(root);
+    formatAmounts(root); formatDates(root); wireSearch(root); wireSliders(root); wireInfoTips(root);
     root.querySelectorAll('[data-collection]').forEach(wireCollection);
   }
   window.Finna = { init: init };

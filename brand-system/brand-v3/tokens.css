@@ -1,4 +1,4 @@
-/* Finna design tokens · rev 64 · 10 DEC 2026
+/* Finna design tokens · rev 65 · 14 DEC 2026
    GENERATED — do not edit. Built from source.py by generate.py.
    Every value carries its job. Ratios are measured, not estimated. */
 :root{
@@ -8,11 +8,11 @@
   --border:#E0E0E0;           /* Border — 12% text tint · dividers between rows. */
   --border-strong:#CCCCCC;    /* Border, strong — 20% text tint · the edge of a card or object. */
   --bg-raised:#FFFFFF;        /* Background, raised — A card or panel's face. White on white; in dark mode it lifts lighter than the page. */
-  --bg-selected:#E6E6E6;      /* Background, selected — A selected item's ground: a chosen filter, a chip, a picked row. Primary 12% — the foreground's tint, so a grey (2.0; it was the green's). */
+  --bg-selected:#E6E6E6;      /* Background, selected — A selected item's ground: a chosen filter, a chip, a picked row. Primary 12% — the foreground's tint, so a grey. */
   --bg-current:#000000;       /* Background, current — The current place: a menu's chosen row, the chosen lens, the page you are on. Black with white words; white with black words in dark mode. */
   --text-current:#FFFFFF;     /* Text, current — The words on --bg-current. White on the black place; black in dark mode. */
-  --bg-dark:#161616;          /* Background, dark — Midwinter. The one dark surface: headers, footers, moments of ceremony. Near-black with nothing in it (2.0; it was a very dark green). */
-  --bg-closing:#2C2C2C;       /* Background, closing — The ground under the closing on every page — Polar Night, the foreground itself (2.0; it was the green-grey #485955). */
+  --bg-dark:#161616;          /* Background, dark — Midwinter. The one dark surface: headers, footers, moments of ceremony. Near-black with nothing in it. */
+  --bg-closing:#2C2C2C;       /* Background, closing — The ground under the closing on every page — Polar Night, the foreground itself. */
   /* ---- Text ---- */
   --black:#000000;            /* Black — Headings and section icons on white, the current place, the key's shelf, the mark's dark version. 21:1. */
   --white:#FFFFFF;            /* White — Text, icons and objects on a dark ground — the inverse of --black. */
@@ -24,8 +24,8 @@
   --text-link:#000000;        /* Text, link — Links and a secondary key's label. Black and underlined in the base; Boreal Green inside a desk and on Learn (the role scopes). White in dark mode. */
   --text-selected:#000000;    /* Text, selected — Text on --bg-selected: a chip's words, a picked row. Black on the grey; white in dark mode. */
   --text-error:#661C28;       /* Text, error — An error's words. Night Bordeaux on white. */
-  /* ---- Primary — ink, the monochrome base ---- */
-  --primary:#2C2C2C;          /* Primary — Ink — the monochrome base. Primary means action: the key, the chosen control, a slider's fill. Polar Night, so the key's black shelf still shows under it. White in dark mode. */
+  /* ---- Primary — monochrome foreground ---- */
+  --primary:#2C2C2C;          /* Primary — The monochrome foreground. Primary means action: the key, the chosen control, a slider's fill. Polar Night, so the key's black shelf still shows under it. White in dark mode. */
   --primary-hover:#3D3D3D;    /* Primary, hover — A key under the pointer: the foreground a step lighter, 92% toward white — the step every role colour takes. */
   --primary-pressed:#000000;  /* Primary, pressed — Pressed keys and every foreground key's shelf. Black. */
   --primary-72:#676767;       /* Primary 72% — Icon mid-tones; a bar that is not data. */
@@ -33,7 +33,7 @@
   --primary-24:#CCCCCC;       /* Primary 24% — The line a secondary key stands on. The strong border's grey. */
   --primary-12:#E6E6E6;       /* Primary 12% — Chips, a selected item's ground, the covered state. */
   --primary-6:#F2F2F2;        /* Primary 6% — The faintest tint. */
-  --primary-ink:#FFFFFF;      /* Primary, foreground — The words and marks on a primary face: white on the foreground, black on the white key of dark mode. New in 2.0, because the primary now turns with the mode. */
+  --primary-ink:#FFFFFF;      /* Primary, foreground — The words and marks on a primary face: white on the foreground, black on the white key of dark mode. */
   --primary-glow:#F1FFE0;     /* Primary, glow — On trial since 8 Sep 2026 and still without a job. Parked in Considering: the monochrome base has no glow. */
   /* ---- Desk green — the desks ---- */
   --desk:#246853;             /* Desk green — Boreal Green — the desks' colour, the same green as Learn. Inside a desk it is the primary: keys, links, eyebrows, the chosen state, the opener's ground, your line in a chart. 6.6:1 on white. Never in Freya's voice. */
@@ -131,7 +131,7 @@
   --loss-1:#812A37;           /* Loss, strong — Use Iron Red for the strongest loss. */
   --owe-1:#485955;            /* What you owe — Under what you own, to the same scale. The brand's grey, never red. */
   --owe-2:#687672;            /* What you owe, second — The second band of what you owe; the smaller debts. */
-  /* ---- Chart colours · the ink on every fill (measured) ---- */
+  /* ---- Chart colours · measured foreground for each fill ---- */
   --map-ink-1:var(--white);   /* Words on Your wealth 1 — Measured: black or white, whichever reads. */
   --map-ink-2:var(--white);   /* Words on Your wealth 2 — Measured: black or white, whichever reads. */
   --map-ink-3:var(--white);   /* Words on Your wealth 3 — Measured: black or white, whichever reads. */
@@ -180,7 +180,7 @@
   --h-pe-3-ink:var(--black);  /* Words on Private equity 3 — Measured: black or white, whichever reads. */
   --h-pe-4-ink:var(--black);  /* Words on Private equity 4 — Measured: black or white, whichever reads. */
   --h-pe-5-ink:var(--black);  /* Words on Private equity 5 — Measured: black or white, whichever reads. */
-  /* ---- Old names, new colours — the 1.x data names ---- */
+  /* ---- Compatibility aliases for 1.x data only ---- */
   --d-equities:var(--c-eq);   /* Equities (1.x name) — Now Listed equities, deep green. */
   --d-fixed:var(--c-bonds);   /* Fixed income (1.x name) — Now Bonds, slate blue. */
   --d-private:var(--c-pe);    /* Private markets (1.x name) — Now Private equity, indigo. */

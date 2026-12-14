@@ -211,8 +211,8 @@
         var on = b.dataset.theme === showing;
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
         b.setAttribute('aria-label', on
-          ? (b.dataset.theme === 'light' ? 'Paper, currently showing' : 'Dark, currently showing')
-          : (b.dataset.theme === 'light' ? 'Switch to paper' : 'Switch to dark'));
+          ? (b.dataset.theme === 'light' ? 'Light, currently showing' : 'Dark, currently showing')
+          : (b.dataset.theme === 'light' ? 'Switch to light' : 'Switch to dark'));
       });
     }
     var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}

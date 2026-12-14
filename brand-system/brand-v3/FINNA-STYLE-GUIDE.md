@@ -1,6 +1,6 @@
 # The Finna Brand System 3.0 — implementation guide for ChatGPT, Codex and Claude
 
-<!-- GENERATED — do not edit. Built from source.py by generate.py. Rev 64 · 10 DEC 2026. -->
+<!-- Finna Brand System · Rev 65 · 14 DEC 2026. -->
 
 Finna is a family-office platform for households: one view of everything owned, owed,
 insured and inherited, with a chief of staff called Freya and a Learn system that opens
@@ -17,7 +17,20 @@ Version 2.0 is available in the [historical archive](../_archive/brand-system-2.
 4. Treat approved examples as guidance. Ask before using an Alpha or Beta pattern, inventing a missing state, or resolving conflicting rules. Freya’s replacement logo is pending.
 5. Verify the result in light and dark modes, at desktop and mobile widths, and with keyboard focus. Name the components and tokens used and flag anything unverified.
 
-For maintainers: edit the definitions in [source.py](source.py) or the relevant templates and rebuild with `python brand-v3/build/build.py`. The guide and tokens are generated.
+Maintain this guide in `Finna-Inc/www` under `brand-system/`. The visual guide is `brand/index.html`. Its definitions, shared components and downloads are in `brand-v3/`. Keep the files on the same revision.
+
+## Implementation status
+
+Use the shared components for new work. Check these exceptions before copying an example. Historical revision notes describe earlier decisions.
+
+| Pattern | Status | What to use |
+|---|---|---|
+| Primary Gradient (--wash-hero) | Approved | Use the monochrome gradient at the top of a page. |
+| Boreal, Snowmelt and Fjord gradients | Beta | Examples for review only. Use the approved Primary Gradient for a hero. |
+| Freya states | Alpha | Confirm before implementation. Her replacement logo is pending. Do not invent a mark or reuse an archived one. |
+| Freya UI effects | Reference only | Keep these effects specific to her bar. They are outside the shared token set. |
+| Inline prose links (.prose a) | Proposed | Use the shared .link for standalone links. Ask before adopting the inline treatment. |
+| New Lucide placements | On hold | Existing placements may stay. The icon list is a reference for maintenance. |
 
 ## The one rule everything must pass
 
@@ -60,11 +73,11 @@ Use these names and values exactly.
 | `--border` | `#E0E0E0` | Border — 12% text tint · dividers between rows. |
 | `--border-strong` | `#CCCCCC` | Border, strong — 20% text tint · the edge of a card or object. |
 | `--bg-raised` | `#FFFFFF` | Background, raised — A card or panel's face. White on white; in dark mode it lifts lighter than the page. |
-| `--bg-selected` | `#E6E6E6` | Background, selected — A selected item's ground: a chosen filter, a chip, a picked row. Primary 12% — the foreground's tint, so a grey (2.0; it was the green's). |
+| `--bg-selected` | `#E6E6E6` | Background, selected — A selected item's ground: a chosen filter, a chip, a picked row. Primary 12% — the foreground's tint, so a grey. |
 | `--bg-current` | `#000000` | Background, current — The current place: a menu's chosen row, the chosen lens, the page you are on. Black with white words; white with black words in dark mode. |
 | `--text-current` | `#FFFFFF` | Text, current — The words on --bg-current. White on the black place; black in dark mode. |
-| `--bg-dark` | `#161616` | Background, dark — Midwinter. The one dark surface: headers, footers, moments of ceremony. Near-black with nothing in it (2.0; it was a very dark green). |
-| `--bg-closing` | `#2C2C2C` | Background, closing — The ground under the closing on every page — Polar Night, the foreground itself (2.0; it was the green-grey #485955). |
+| `--bg-dark` | `#161616` | Background, dark — Midwinter. The one dark surface: headers, footers, moments of ceremony. Near-black with nothing in it. |
+| `--bg-closing` | `#2C2C2C` | Background, closing — The ground under the closing on every page — Polar Night, the foreground itself. |
 
 ### Text
 
@@ -81,11 +94,11 @@ Use these names and values exactly.
 | `--text-selected` | `#000000` | Text, selected — Text on --bg-selected: a chip's words, a picked row. Black on the grey; white in dark mode. |
 | `--text-error` | `#661C28` | Text, error — An error's words. Night Bordeaux on white. |
 
-### Primary — ink, the monochrome base
+### Primary — monochrome foreground
 
 | token | value | what it is for |
 |---|---|---|
-| `--primary` | `#2C2C2C` | Primary — Ink — the monochrome base. Primary means action: the key, the chosen control, a slider's fill. Polar Night, so the key's black shelf still shows under it. White in dark mode. |
+| `--primary` | `#2C2C2C` | Primary — The monochrome foreground. Primary means action: the key, the chosen control, a slider's fill. Polar Night, so the key's black shelf still shows under it. White in dark mode. |
 | `--primary-hover` | `#3D3D3D` | Primary, hover — A key under the pointer: the foreground a step lighter, 92% toward white — the step every role colour takes. |
 | `--primary-pressed` | `#000000` | Primary, pressed — Pressed keys and every foreground key's shelf. Black. |
 | `--primary-72` | `#676767` | Primary 72% — Icon mid-tones; a bar that is not data. |
@@ -93,7 +106,7 @@ Use these names and values exactly.
 | `--primary-24` | `#CCCCCC` | Primary 24% — The line a secondary key stands on. The strong border's grey. |
 | `--primary-12` | `#E6E6E6` | Primary 12% — Chips, a selected item's ground, the covered state. |
 | `--primary-6` | `#F2F2F2` | Primary 6% — The faintest tint. |
-| `--primary-ink` | `#FFFFFF` | Primary, foreground — The words and marks on a primary face: white on the foreground, black on the white key of dark mode. New in 2.0, because the primary now turns with the mode. |
+| `--primary-ink` | `#FFFFFF` | Primary, foreground — The words and marks on a primary face: white on the foreground, black on the white key of dark mode. |
 | `--primary-glow` | `#F1FFE0` | Primary, glow — On trial since 8 Sep 2026 and still without a job. Parked in Considering: the monochrome base has no glow. |
 
 ### Desk green — the desks
@@ -220,7 +233,7 @@ Use these names and values exactly.
 | `--owe-1` | `#485955` | What you owe — Under what you own, to the same scale. The brand's grey, never red. |
 | `--owe-2` | `#687672` | What you owe, second — The second band of what you owe; the smaller debts. |
 
-### Chart colours · the ink on every fill (measured)
+### Chart colours · measured foreground for each fill
 
 | token | value | what it is for |
 |---|---|---|
@@ -273,7 +286,7 @@ Use these names and values exactly.
 | `--h-pe-4-ink` | `var(--black)` | Words on Private equity 4 — Measured: black or white, whichever reads. |
 | `--h-pe-5-ink` | `var(--black)` | Words on Private equity 5 — Measured: black or white, whichever reads. |
 
-### Old names, new colours — the 1.x data names
+### Compatibility aliases for 1.x data only
 
 | token | value | what it is for |
 |---|---|---|
@@ -295,14 +308,9 @@ Use these names and values exactly.
 
 Self-hosted as a variable woff2 in `fonts/`, linked through `fonts.css`.
 
-## Spacing
-
-| token | value | when |
-|---|---|---|
-
 ### The ladder
 
-Six sizes. Every rung has a job no other rung does; the smallest is 13px, so the 12px floor cannot be broken by using the ladder. The top three are fluid, the bottom two fixed — reading text does not shrink on a phone, a headline must.
+Six sizes. The minimum text size is 13px. Keep labels and reading text fixed. The four larger sizes adapt to the viewport.
 
 | token | value | when |
 |---|---|---|
@@ -321,6 +329,10 @@ Six sizes. Every rung has a job no other rung does; the smallest is 13px, so the
 | `--track-display` | `-.03em` | The display rung. The face has no optical size axis; this is the compensation. |
 | `--track-heading` | `-.02em` | Heading and title. Half as much, because they are half the size. |
 
+## Spacing
+
+| token | value | when |
+|---|---|---|
 | `--space-1` | `4px` | Inside a chip. |
 | `--space-2` | `8px` | Between a label and its value. |
 | `--space-3` | `12px` | Between cards in a grid. |
@@ -365,25 +377,11 @@ Two durations and no third. Honour `prefers-reduced-motion`.
 
 One button for the estate. A face with a slight sheen — a fixed overlay of light and shade, 
 identical in every state — on a solid offset thrown straight down at 90°. No blur, ever. 
-Hover deepens the offset and lightens the face one step; pressing sets the key down onto its 
+On hover the face moves down halfway and the offset halves. Pressing sets the key down onto its
 offset (offset 0, key moves the same distance), so the total height never changes.
 
 | token | value | when |
 |---|---|---|
-
-## The hero wash
-
-| token | what it is for |
-|---|---|
-| `--wash-hero` | The header wash: Midwinter, lit. The top of a page, and nothing else. |
-
-| layer | colour | geometry |
-|---|---|---|
-| Top-left glow | white 13% into bg-dark | 95% x 75% at 6% 4%, out to transparent at 60%. |
-| Bottom-right glow | white 21% into bg-dark | 105% x 95% at 97% 104%, out to transparent at 72%. |
-| Top-right trough | white 2% into bg-dark | 70% x 62% at 82% 6%, out to transparent at 70%. |
-| The field under it | white 6% into bg-dark | Flat. Everything above sits on it. |
-
 | `--key-touch-target` | `48px` | Minimum mobile hit area, not visible face height. |
 | `--input-height` | `48px` | Input desktop height, independent of compact buttons. |
 | `--button-white-text` | `#000000` | White button label; aliases the black role. |
@@ -429,11 +427,11 @@ Padding either side is half the height; a key is never narrower than 2.25x its h
 
 | variant | colours | when |
 |---|---|---|
-| Ink / White text | primary → primary-hover → primary-pressed; offset primary-pressed; primary-ink label — Polar Night on a black shelf with white words; in dark mode white with black words on a grey shelf | The one action on a surface. |
-| In a role's colour | the same key inside a role scope: .on-desk and .on-learn take Boreal Green; Freya speaks in the foreground | Colour says who is speaking (2.0): a desk's action and Learn's are green (REV 63). The key recolours and never reshapes, and a place has one role. |
+| Primary | primary → primary-hover → primary-pressed; offset primary-pressed; primary-ink label — Polar Night on a black shelf with white words; in dark mode white with black words on a grey shelf | The one action on a surface. |
+| In a role's colour | the same key inside a role scope: .on-desk and .on-learn take Boreal Green; Freya speaks in the foreground | Colour says who is speaking: a desk's action and Learn's are green (REV 63). The key recolours and never reshapes, and a place has one role. |
 | White / Black text | white → 92% white → 88% white; white offset at 30%; black label | On the dark ground and on an image. In dark mode the foreground key turns into this key. |
 | Cream | bullion at 10% on white, offset bullion at 42% into that; text label | The featured tier's action — earned, not loud. |
-| Outline / Ink text | outlined in the primary (white on dark); offset alone, no face | The second action beside a primary. On a coloured or tinted surface it is drawn in black (white on dark) — words, outline and shelf — so it holds on the tint and still reads as the second action; the link-coloured words and grey outline are for white backgrounds only. The surface carries .on-tint, or sets --key-secondary-text, -edge and -wash (Rose, 29 Sep 2026). |
+| Outline | outlined in the primary (white on dark); offset alone, no face | The second action beside a primary. On a coloured or tinted surface it is drawn in black (white on dark) — words, outline and shelf — so it holds on the tint and still reads as the second action; the link-coloured words and grey outline are for white backgrounds only. The surface carries .on-tint, or sets --key-secondary-text, -edge and -wash (Rose, 29 Sep 2026). |
 | Quiet | text only, primary-12 wash on hover; no offset | A third action, or one inside a card. |
 | Disabled | background-sunken face, text-secondary label; no offset, no motion | The label is still information — it is never faded into the disabled colour. |
 | Destructive | Fiery mixed with Night Bordeaux on the face and hover; Night Bordeaux when pressed and for the offset; white label | Deleting or removing something that cannot be got back. Never a surface's default, and always beside a quiet way out. |
@@ -454,11 +452,25 @@ label — the state is carried by the flat face and the cursor, not by fading th
 - **F4 · Labels are horizontal** — Names, annotations and measurements are all Lexend — weight and size do the separating, never a second face. Corrected 7 Sep 2026: this rule still named the serif, the grotesk and the monospace, all three withdrawn in REV 31.
 - **F5 · Leader lines, not legends** — Point at the thing rather than making the reader hold a key in their head.
 
+## The hero wash
+
+| token | what it is for |
+|---|---|
+| `--wash-hero` | The header wash: Midwinter, lit. The top of a page, and nothing else. |
+
+| layer | colour | geometry |
+|---|---|---|
+| Top-left glow | white 13% into bg-dark | 95% x 75% at 6% 4%, out to transparent at 60%. |
+| Bottom-right glow | white 21% into bg-dark | 105% x 95% at 97% 104%, out to transparent at 72%. |
+| Top-right trough | white 2% into bg-dark | 70% x 62% at 82% 6%, out to transparent at 70%. |
+| The field under it | white 6% into bg-dark | Flat. Everything above sits on it. |
+
+
 ## Icons
 
-Illustrated icons (Finna's own two-colour drawings, `brand-v3/build/plates.json`) stand at 20px and up. Every
-other icon is a line icon: **Lucide 1.39.0** (ISC),
-vendored file by file into `Assets/Icons/lucide/` and restyled to `--line-icon`
+Use the [illustrated icons](../brand/index.html#plates) at 20px and up.
+New Lucide placements are on hold. Existing placements may stay. The following entries document **Lucide 1.39.0** (ISC),
+restyled to `--line-icon`
 (1.75, round caps, `currentColor`) in `brand-v3/icons.json`. Floor 16px. Use the
 brand key, never the raw file. A name not in this table is not a brand icon.
 
@@ -501,24 +513,6 @@ brand key, never the raw file. A name not in this table is not a brand icon.
 | `sidebar` | `panel-left` | Folds and opens the product's main bar and sub menu (REV 44). |
 | `more` | `ellipsis` | A page's own options, at the end of the phone's header — Edit view on a Suggested view (REV 44). |
 
-## Vocabulary — old words you may meet in older notes
-
-| said before Sep 2026 | say now |
-|---|---|
-| paper | the (white) background |
-| ink, text ink | text colour |
-| the board | the dark background |
-| primary green, the brand green (1.x) | Learn green (`--learn`); the primary is ink (2.0) |
-| well | sunken / tinted background |
-| rule, hairline | border, divider |
-| Gran | primary (the brand green) |
-| rationed inks | accents (gold, warning) |
-| the corrector's ink | warning |
-| data inks / ledger inks | chart colours / wealth-map colours |
-| plates | illustrated icons |
-| the line cut | line icons |
-| voices, the apparatus | typefaces, the monospace |
-
 ## Hard bans
 
 - **Never set an icon as a text glyph.** A ↓ or → typed as a character inherits the label's font size and weight — at 11px mono it lands around 10px and reads as dirt on the button. It also cannot take a stroke weight, cannot align to the cap height, and changes shape with the face. Instead: Draw it. Inline SVG, 16px minimum, 1.75 stroke, currentColor so it inherits the control's state.
@@ -532,16 +526,25 @@ brand key, never the raw file. A name not in this table is not a brand icon.
 
 Contrast is measured, not assumed. Any text pairing must clear 4.5:1, or be set at large
 size for 3:1. A chart fill is never trusted to carry a value alone: label it directly, in
-its measured ink (`--*-ink`).
+its measured foreground (`--*-ink`).
 
 ## Themes
 
-Dark is the default; light is complete. Every role has both values. Three states: no
-choice at all follows the machine, and an explicit choice is remembered. Never sniff the
-OS and change under someone who already chose.
+The visual guide opens dark and remembers an explicit choice. In products, set `data-mode` on `<html>` to `light` or `dark`.
+Only `auto` follows the device. Without `data-mode`, the tokens default to light. Respect a saved choice.
+
+## Info icons
+
+Use the [working light and dark examples](../brand/index.html#info-tips). Pair each `.info-tip-trigger` with a unique `.info-tip-panel` ID via `aria-describedby`.
+
+- **Hover** — Show beside the mouse pointer and follow it without lag. Flip or clamp at the viewport edge. Keep open while the pointer is over the icon or tip.
+- **Keyboard focus** — Show beside the button on Tab focus. Keep focus on the button. Escape dismisses it; Tab away closes it. Enter or Space toggles a pinned tip.
+- **Tap or click** — Pin beside the button. Dismiss on the next tap or click on the button, outside press, Escape, scrolling, or if focus leaves the button.
+- **Appearance** — Use black with white text in light mode and Midnight Violet with white text in dark mode. Use a solid heading-colour circle with the i cut out: 16px in text and 20px in a heading. Use a minimum 48px touch target (var(--key-touch-target)) without enlarging the glyph.
+- **Implementation** — Use a named button with aria-describedby and a non-interactive role=tooltip. Keep the text short and use a disclosure for content with links or actions. Fade opacity only, and use the system cursor and no animation with reduced motion.
 
 ## The component layer
-Brand Guide v1.5 is the consolidation effort — the components written once. REV 32 is its first slice on the brand page; REV 33 is the clarity pass over it.
+
 ### Component catalogue
 The register of shared components. RECIPE: link tokens.css, then components.css, then components.js (defer); copy the canonical markup from the brand page's Markup drawers; check here before drawing anything new.
 #### How the parts fit — the composition model (REV 37)
@@ -549,8 +552,8 @@ Atomic Design, with Finna's own names kept: TOKENS are the sub-atomic values; AT
 | Component | Tier | Kind | Code | Behaviour | States | Status |
 |---|---|---|---|---|---|---|
 | Key | atom | element | `.key · .key-secondary · .key-white · .key-bullion · .key-quiet · .key-destructive · .key-full · .key-icon-only · .key-s/-l/-xl · .key[aria-pressed=true] / [aria-current=page] (selected)` | — | rest · hover · pressed · focus · selected (REV 44) · disabled (wins over every variant) | shared · in Figma |
-| Tip | atom | element | `.tip-float (the frame's names and shortcuts) · .gl-tip (the “i” tags that explain a term)` | — | hidden · on hover, beside the pointer and moving with it · on keyboard focus, beside the control · pinned by a tap or click | rule · in Figma |
-| Info mark | atom | element | `.gl-i (a key after a term) · .gl (the term and its mark, kept on one line)` | app.js | rest · hover (a faint wash round it) · open (its tip pinned) · focus | rule · in Figma |
+| Tip | atom | element | `.info-tip-trigger · .info-tip-panel[role=tooltip]` | brand-v3/components.js | hidden · follows the mouse on hover · anchored to the control on focus · pinned by tap, click, Enter or Space | shared · working guide example |
+| Info mark | atom | element | `.info-tip-trigger · .info-tip-inline` | brand-v3/components.js | rest · hover · keyboard focus · pinned | shared · working guide example |
 | Card icon | atom | element | `.hl-k .ic (a tile) · .br-k .ic (Freya’s summary box) · .hm-dh .ic-section (a desk card)` | — | one | shared (REV 54) · in Figma |
 | Count badge | atom | element | `.sm-count` | — | one digit (a 24px circle) · more (a 24px pill) | rule · in Figma |
 | Link | atom | element | `.link (standalone) · .prose a (proposed)` | — | rest · hover · focus | shared / prose form proposed · in Figma |
@@ -575,7 +578,7 @@ Atomic Design, with Finna's own names kept: TOKENS are the sub-atomic values; AT
 | Collection | organism | composition | `[data-collection] — no class of its own; it IS the toolbar + a data table or record list + the pager + the states` | brand-v3/components.js ([data-collection] with data-page-size, data-noun) | live · filtered · no-results · paged at either limit | shared (REV 36) — named as the organism in REV 37 · in Figma |
 | Screen | template | composition | `.screen` | — | — | shared (REV 37) — promoted from the lab page's container · drawn in Figma’s templates |
 | Record detail | organism | composition | `composition only — .panel > .intro + dl.pairs + .actions` | brand-v3/components.js (formatting) | value · unknown | shared (REV 37) — composed entirely from existing parts, no new drawing · in Figma |
-| Scene | organism | pattern | `.scene (.scene-records/-policy/-investment/-protection/-succession: one desk colour) · .sc-words .eyebrow/.sc-answer/.sc-sub · .scene.on-wash` | — | one desk colour for every desk — Boreal Green 7% into the raised background with a Desk green 24% edge (REV 63; Harbour blue in 2.0, the Succession tint before) · Learn's green ground on Learn · on the wash (the very top of a page) · light and dark | shared (REV 54) · in Figma |
+| Scene | organism | pattern | `.scene (.scene-records/-policy/-investment/-protection/-succession: one desk colour) · .sc-words .eyebrow/.sc-answer/.sc-sub · .scene.on-wash` | — | one desk colour for every desk — Boreal Green 7% into the raised background with a Desk green 24% edge · Learn's green ground on Learn · on the wash (the very top of a page) · light and dark | shared (REV 54) · in Figma |
 | Fact tiles | molecule | pattern | `.sc-facts.hl > li (.hl-k/.hl-kt/.hl-v/.hl-l) · li.att` | — | rest · needs you (Champagne, a Bullion hairline, its status label) | shared (REV 54) · in Figma |
 | Freya’s summary | organism | pattern | `.scene.brief.on-tint · .br-head/.br-who/.br-when/.br-ask · .br-boxes > .br-box (.br-k/.br-v/.br-l/.br-act) · .br-keys` | — | up to four boxes in order: For you (the bell and Freya’s dot, REV 58) · Noticed · Coming up · Opens next · on the wash · phone (one box a row, no Ask key) | shared (REV 54) · in Figma |
 | Desk card | molecule | pattern | `.hm-grid > a.hm-desk (.hm-dh/.hm-st/.hm-v/.hm-l/.hm-vis/.hm-cap) · .hm-bar/.hm-mix/.hm-band/.hm-year/.hm-will/.hm-path · .hm-learn` | — | rest · hover (a hairline) · focus · light and dark | shared (REV 54) · in Figma |
@@ -583,7 +586,8 @@ Atomic Design, with Finna's own names kept: TOKENS are the sub-atomic values; AT
 | Boundary | molecule | pattern | `.boundary (h3 + ul) · .draft-tag` | — | drafted (with the tag) · final | shared (REV 54) · in Figma |
 | Coming next | molecule | pattern | `.next-list > .next-item` | — | one | shared (REV 54) · in Figma |
 | Detail sheet | organism | pattern | `.scrim(.on) + .sheet(.on) (.sheet-head/.sheet-body)` | the host page (open, close, focus) | closed · open · phone (the full width) | shared (REV 54) · in Figma |
-Notes per family live in the system-data.js export (system.components[].note).
+
+Find each component’s notes in `window.FINNA_SOURCE.system.components[].note` in [system-data.js](system-data.js).
 
 `brand-v3/components.css` holds the shared components — the key family, link, input, selection controls, and the composed text and form patterns — written once, one level above the tokens. Link it after `tokens.css` on any page or product surface and reuse its classes; never re-draw a component that exists there. Two of its rules: a switch acts the moment it is flipped, so a setting deferred behind Save/Cancel is a checkbox; and the prose-link treatment is proposed, not yet ratified.
 

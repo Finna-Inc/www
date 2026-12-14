@@ -67,7 +67,7 @@
      so the boxes are #000 and #FFF in both themes and the mark takes the opposite. */
   .lock.dark{background:#000000;border-color:#000000;color:#FFFFFF}
   .lock:not(.dark){background:#FFFFFF;border-color:#E3E3E3;color:#000000}
-  .lock .lk-c{position:absolute;left:14px;bottom:22px;font:500 12.5px/1 var(--font-sans);
+  .lock .lk-c{position:absolute;left:14px;bottom:22px;font:500 var(--text-label,13px)/1 var(--font-sans);
               color:rgba(0,0,0,.58)}
   .lock.dark .lk-c{color:rgba(255,255,255,.72)}
   .lock:not(.dark)[data-el]::before{color:rgba(0,0,0,.45);opacity:1}
@@ -94,6 +94,9 @@
   /* the ladder */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--l2-gap)}
   .step{border:var(--line-object) solid var(--border-strong);border-radius:16px;overflow:hidden}
+  .ladder-samples{display:flex;align-items:end;justify-content:center;gap:14px}
+  .ladder-sample{display:grid;justify-items:center;gap:8px;min-width:32px}
+  .ladder-pixels{font:500 var(--text-label,13px)/1.2 var(--font-mono);white-space:nowrap}
   .step .art{background:var(--bg-dark);color:#FFFFFF;display:flex;align-items:center;
              justify-content:center;padding:34px 0}
   .step .meta{padding:16px 18px 20px}
@@ -114,7 +117,7 @@
   /* the rung NAME. #787878 was 3.69:1 on #202020 — under AA for 12px, and this line says
      which rung you are looking at, so it is not decoration. #8C8C8C clears it at 4.85:1
      and still sits a step behind the px figure above it (6.85:1). */
-  .cell .tag{font:600 12px/1 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;
+  .cell .tag{font:600 var(--text-label,13px)/1 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;
              color:#8C8C8C}
 
   /* in place */
@@ -224,7 +227,7 @@
      Still the smallest type on the page at 9px, so it reads as a label, not as content. */
   [data-el]{position:relative}
   [data-el]::before{content:attr(data-el);position:absolute;top:8px;left:10px;z-index:4;
-        font:400 9px/1.6 var(--font-mono);letter-spacing:.06em;
+        font:400 var(--text-label,13px)/1.6 var(--font-mono);letter-spacing:.06em;
         color:#6E6E6E;opacity:1;pointer-events:none}
   .panel.dark[data-el]::before,.lock.dark[data-el]::before,
   .live[data-el]::before,.step .art[data-el]::before,.bar[data-el]::before,.tile.d[data-el]::before,.tile.g[data-el]::before{
@@ -238,7 +241,7 @@
      controls that hand you the file, so they are not decoration. .82 clears AA on every
      ground the panels use, and full strength is still the hover. (AA sweep, 7 Sep 2026.) */
   .dlb button{height:28px;padding:0 11px;border-radius:999px;border:1px solid currentColor;
-              background:transparent;color:inherit;font:600 12px/1 var(--font-mono);
+              background:transparent;color:inherit;font:600 var(--text-label,13px)/1 var(--font-mono);
               cursor:pointer;opacity:.82}
   .dlb button:hover{opacity:1}
   /* ── THE RESPONSIVE MARK ──────────────────────────────────────────────────
@@ -385,7 +388,7 @@
   function ladder(core, mk, sk) {
     return {
       l:  ringSet(1.5) + core(1),
-      m:  ringSet(2.6) + core(mk),
+      m:  ringSet(2.0) + core(mk),
       s:  '<circle cx="64" cy="64" r="21.5" stroke="currentColor" stroke-width="3.2" fill="none"/>' +
           core(sk),
       xs: core(2.55)
@@ -534,24 +537,24 @@
 
   /* 03 · the detail ladder */
   var LADDER = [
-    ['Full',     '48px and up', 'l',  'Four rings, wall 1.5, the shared shape filled. Nine crossings.', 'finna-mark-full-white'],
-    ['Thicker',  '32 \u2013 47px', 'm',  'The same drawing with the wall at 2.6, so the lines survive.', 'finna-mark-thicker-white'],
-    ['One ring', '20 \u2013 31px', 's',  'The four rings become the one circle they sit inside.', 'finna-mark-onering-white'],
-    ['Core',     'under 20px',  'xs', 'The shape all four rings share, opened up to fill the box.', 'finna-mark-core-white']
+    {step:'l', range:'48px and up', sizes:[48,64], file:'finna-mark-full-white'},
+    {step:'m', range:'32–47px', sizes:[32,47], file:'finna-mark-thicker-white'},
+    {step:'s', range:'20–31px', sizes:[20,31], file:'finna-mark-onering-white'},
+    {step:'xs', range:'Under 20px', sizes:[16,19], file:'finna-mark-core-white'}
   ];
   var ladderEl = document.getElementById('ladder');
   if (ladderEl) {
-    ladderEl.innerHTML = LADDER.map(function (r) {
-      return '<div class="step"><div class="art">' + still('solid', r[2], 108) + '</div>' +
-             '<div class="meta"><p class="nm">' + r[0] + '</p><p class="rl">' + r[1] + '</p>' +
-             '</div></div>';   /* the caption line is gone (Rose, 10 Sep 2026): the drawing
-                                and its size range say it. r[3] stays in the table as the
-                                note for whoever edits this. */
+    ladderEl.innerHTML = LADDER.map(function (rung) {
+      var samples = rung.sizes.map(function (px) {
+        return '<span class="ladder-sample">' + still('solid', rung.step, px) +
+               '<span class="ladder-pixels">' + px + 'px</span></span>';
+      }).join('');
+      return '<div class="step"><div class="art"><div class="ladder-samples">' + samples + '</div></div>' +
+             '<div class="meta"><p class="nm">' + NAME[rung.step] + '</p><p class="rl">' + rung.range + '</p></div></div>';
     }).join('');
-    ladderEl.querySelectorAll('.step .art').forEach(function (art, i) {
-      buttons(art, LADDER[i][4], (function (step) {
-        return function (px) { return markDoc('solid', step, W, px); };
-      })(LADDER[i][2]));
+    ladderEl.querySelectorAll('.step .art').forEach(function (art, index) {
+      var rung = LADDER[index];
+      buttons(art, rung.file, function (px) { return markDoc('solid', rung.step, W, px); });
     });
   }
 

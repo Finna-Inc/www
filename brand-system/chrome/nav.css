@@ -234,7 +234,7 @@ html[data-theme="light"]{--nav-grey:var(--text-secondary);--nav-hover:var(--prim
   margin-left:9px;padding:4px 9px;border-radius:999px;
   position:relative;top:-4px;   /* riding 4px above the label (Rose, 10 Sep 2026) */
   background:var(--nav-chip-bg,var(--primary));color:var(--nav-chip-fg,var(--white));
-  font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  font-size:var(--text-label);font-weight:700;letter-spacing:.09em;text-transform:uppercase;
   line-height:1;
 }
 :is(.fn-links,.fn-misc-panel) a:hover .fn-beta{background:var(--nav-chip-bg-hover,var(--primary-hover))}
@@ -333,10 +333,9 @@ html[data-theme="light"] .fn-misc-panel{background:var(--white)}
   color:var(--nav-item);border:1px solid var(--nav-line);border-radius:var(--r-chip);
   padding:var(--space-1) var(--space-2);opacity:.7}
 
-/* Colour test for the current guide's version number. */
+/* Keep the version and revision in the same neutral foreground. */
 .fn-bar[data-brand-version] .fn-revision{opacity:1;color:var(--nav-grey)}
-.fn-bar[data-brand-version] .fn-version-number{color:var(--desk-48)}
-html[data-theme="light"] .fn-bar[data-brand-version] .fn-version-number{color:var(--desk)}
+.fn-bar[data-brand-version] .fn-version-number{color:var(--nav-item)}
 
 /* Branded section disclosure: ordinary links, no native select. */
 .fn-sections{border:0;box-shadow:none}
@@ -407,7 +406,13 @@ html[data-theme-changing] *,html[data-theme-changing] *::before,html[data-theme-
   .fn-bar[data-nav="brand2"]{gap:10px;padding-inline:12px}
   .fn-bar[data-nav="brand2"] .fn-brand svg{width:34px;height:34px}
   .fn-bar[data-nav="brand2"] .fn-links{gap:12px}
-  .fn-bar[data-nav="brand2"] .fn-links>a{font-size:11px;letter-spacing:.04em}
+  .fn-bar[data-nav="brand2"] .fn-links>a{font-size:var(--text-label);letter-spacing:normal}
   .fn-bar[data-nav="brand2"] .fn-revision{display:none}
   .fn-bar[data-nav="brand2"] .fn-theme button{width:31px}
+}
+
+@media (max-width:380px){
+  .fn-bar[data-nav="brand2"]{padding-inline:var(--space-2);gap:var(--space-2)}
+  .fn-bar[data-nav="brand2"] .fn-links{gap:var(--space-2)}
+  .fn-bar[data-nav="brand2"] .fn-links>a{text-transform:none}
 }

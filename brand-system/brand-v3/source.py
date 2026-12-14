@@ -1,7 +1,7 @@
 # ══ THE ONE SOURCE ═══════════════════════════════════════════════════════════════
 # Values and prose declared once. The page, tokens.css, the style guide and the
 # Claude skill are all emitted from here, so they cannot disagree.
-META = dict(name="Finna", system="Design System", version="3.0", rev=0,
+META = dict(name="Finna", system="Brand System", version="3.0", rev=0,
             date="",    # rev + date are DERIVED from REVISIONS — see the foot of this file
             edition="The Worked Example · Blocks 1–6")
 
@@ -20,7 +20,7 @@ MARK = dict(
                           "no green version, on purpose (Rose, 18 Sep 2026)."),
     ("One colour per rendering", "Rings and core never split."),
     ("The detail ladder", "One mark, four drawings, chosen by the size it is asked to be: 48px and up the four "
-                          "rings at wall 1.5; 32\u201347px the same drawing at wall 2.6; 20\u201331px the four rings "
+                          "rings at wall 1.5; 32\u201347px the same drawing at wall 2.0; 20\u201331px the four rings "
                           "become the one circle they sit inside; under 20px the core alone, opened up to fill "
                           "the box. Floor 16px screen / 5mm print."),
     ("The core \u2014 the fourth element", "The shape all four rings share, with a hole struck from the SAME four "
@@ -69,7 +69,7 @@ SURFACES = [
  ("--border","#E0E0E0","Border","12% text tint · dividers between rows."),
  ("--border-strong","#CCCCCC","Border, strong","20% text tint · the edge of a card or object."),
  ("--bg-raised","#FFFFFF","Background, raised","A card or panel's face. White on white; in dark mode it lifts lighter than the page."),
- ("--bg-selected","#E6E6E6","Background, selected","A selected item's ground: a chosen filter, a chip, a picked row. Primary 12% — the foreground's tint, so a grey (2.0; it was the green's)."),
+ ("--bg-selected","#E6E6E6","Background, selected","A selected item's ground: a chosen filter, a chip, a picked row. Primary 12% — the foreground's tint, so a grey."),
  # THE CURRENT PLACE IS BLACK (2.0, from the app: the main menu, the sub menu and the lenses
  # all mark where you are with a black pill and white words). It needed a name of its own,
  # because it is not the selection's grey and not a key: it is where you are.
@@ -78,8 +78,8 @@ SURFACES = [
  # MIDWINTER (2.0). The one dark surface was a very dark green, #0D231B. In a monochrome base
  # it is near-black with nothing in it — the same value as this page's dark ground and the
  # app's dark mode, so the estate has one dark, not three.
- ("--bg-dark","#161616","Background, dark","Midwinter. The one dark surface: headers, footers, moments of ceremony. Near-black with nothing in it (2.0; it was a very dark green)."),
- ("--bg-closing","#2C2C2C","Background, closing","The ground under the closing on every page — Polar Night, the foreground itself (2.0; it was the green-grey #485955)."),
+ ("--bg-dark","#161616","Background, dark","Midwinter. The one dark surface: headers, footers, moments of ceremony. Near-black with nothing in it."),
+ ("--bg-closing","#2C2C2C","Background, closing","The ground under the closing on every page — Polar Night, the foreground itself."),
 ]
 TEXT = [
  ("--black","#000000","Black","Headings and section icons on white, the current place, the key's shelf, the mark's dark version. 21:1."),
@@ -101,7 +101,7 @@ TEXT = [
 # and land on the greys the system already had — 48% is Sea Rime, 24% the strong border — so
 # the ramp adds no new hue. In dark mode it turns white, with black words (--primary-ink).
 PRIMARY = [
- ("--primary","#2C2C2C","Primary","Ink — the monochrome base. Primary means action: the key, the chosen control, a slider's fill. Polar Night, so the key's black shelf still shows under it. White in dark mode."),
+ ("--primary","#2C2C2C","Primary","The monochrome foreground. Primary means action: the key, the chosen control, a slider's fill. Polar Night, so the key's black shelf still shows under it. White in dark mode."),
  ("--primary-hover","#3D3D3D","Primary, hover","A key under the pointer: the foreground a step lighter, 92% toward white — the step every role colour takes."),
  ("--primary-pressed","#000000","Primary, pressed","Pressed keys and every foreground key's shelf. Black."),
  ("--primary-72","#676767","Primary 72%","Icon mid-tones; a bar that is not data."),
@@ -109,7 +109,7 @@ PRIMARY = [
  ("--primary-24","#CCCCCC","Primary 24%","The line a secondary key stands on. The strong border's grey."),
  ("--primary-12","#E6E6E6","Primary 12%","Chips, a selected item's ground, the covered state."),
  ("--primary-6","#F2F2F2","Primary 6%","The faintest tint."),
- ("--primary-ink","#FFFFFF","Primary, foreground","The words and marks on a primary face: white on the foreground, black on the white key of dark mode. New in 2.0, because the primary now turns with the mode."),
+ ("--primary-ink","#FFFFFF","Primary, foreground","The words and marks on a primary face: white on the foreground, black on the white key of dark mode."),
  ("--primary-glow","#F1FFE0","Primary, glow","On trial since 8 Sep 2026 and still without a job. Parked in Considering: the monochrome base has no glow."),
 ]
 # ── THE DESKS ARE GREEN (REV 63) ────────────────────────────────────────────────────────
@@ -258,7 +258,7 @@ CHART_INKS_DARK = [(i[0], _ink(_CHART_DARK[t]), "") for i, (t, *_ ) in zip(CHART
 
 # ── OLD NAMES, NEW COLOURS ──
 # The 1.x data names, pointed at their 2.0 colours, so a page moved onto 2.0 keeps drawing.
-# Write new work with the 2.0 names; these go when nothing reads them.
+# Use current tokens for new work. These aliases keep existing charts working.
 ALIASES = [
  ("--d-equities","var(--c-eq)","Equities (1.x name)","Now Listed equities, deep green."),
  ("--d-fixed","var(--c-bonds)","Fixed income (1.x name)","Now Bonds, slate blue."),
@@ -490,15 +490,15 @@ KEY += [(f"--key-label-{n.lower()}",  f"{l}px", f"Size {n}'s label.") for n, d, 
 KEY += [(f"--key-icon-{n.lower()}",   f"{i}px", f"Size {n}'s icon. Never below the 16px floor.") for n, d, m, l, r, o, i, w in KEY_SIZES]
 
 KEY_VARIANTS = [
- ("Ink / White text",   "primary → primary-hover → primary-pressed; offset primary-pressed; primary-ink label — Polar Night on a black shelf with white words; in dark mode white with black words on a grey shelf",
+ ("Primary",   "primary → primary-hover → primary-pressed; offset primary-pressed; primary-ink label — Polar Night on a black shelf with white words; in dark mode white with black words on a grey shelf",
                "The one action on a surface."),
  ("In a role's colour", "the same key inside a role scope: .on-desk and .on-learn take Boreal Green; Freya speaks in the foreground",
-               "Colour says who is speaking (2.0): a desk's action and Learn's are green (REV 63). The key recolours and never reshapes, and a place has one role."),
+               "Colour says who is speaking: a desk's action and Learn's are green (REV 63). The key recolours and never reshapes, and a place has one role."),
  ("White / Black text", "white → 92% white → 88% white; white offset at 30%; black label",
                "On the dark ground and on an image. In dark mode the foreground key turns into this key."),
  ("Cream",     "bullion at 10% on white, offset bullion at 42% into that; text label",
                "The featured tier's action — earned, not loud."),
- ("Outline / Ink text", "outlined in the primary (white on dark); offset alone, no face",
+ ("Outline", "outlined in the primary (white on dark); offset alone, no face",
                "The second action beside a primary. On a coloured or tinted surface it is drawn in black (white on dark) \u2014 words, outline and shelf \u2014 so it holds on the tint and still reads as the second action; the link-coloured words and grey outline are for white backgrounds only. The surface carries .on-tint, or sets --key-secondary-text, -edge and -wash (Rose, 29 Sep 2026)."),
  ("Quiet",     "text only, primary-12 wash on hover; no offset",
                "A third action, or one inside a card."),
@@ -635,6 +635,7 @@ FIGURES = [
 ]
 
 REVISIONS = [
+ ("REV 65","14 Dec 2026","Improved chart themes, label contrast, mobile controls and implementation guidance."),
  ("REV 64","10 Dec 2026","Brand System 3.0: a static header mark, simpler navigation and one shared implementation guide."),
  ("REV 63","23 Nov 2026","BACK TO GREEN (Rose, 23 Nov 2026: \u201cBlue was not suited for us\u201d). The desks take the brand green again: every --desk step is the Boreal Green ramp Learn already uses, light and dark, and the line rule\u2019s --you follows the desk. Your wealth\u2019s map, the desks\u2019 blue in six steps, is the brand green\u2019s six steps again, as it was before 3 Oct. Harbour, the blue 2.0 gave the desks, is retired. The token names stay, so pages and the app that read --desk-* turn green by themselves. Unchanged: the monochrome base, Freya\u2019s black, Bullion and Fiery, and the other chart colours for money (the asset classes, illiquid blue among them, and the gains), which are data, not a role."),
  ("REV 62","15 Oct 2026","BRAND SYSTEM 2.0 — THE MONOCHROME BASE (Christian, 15 Oct 2026: “the Black and white monochrome is the base of the app, implementing the blue and the green colors and the other colors”). A new version beside the old one: the 1.x document stays whole as the Old Brand System (brand/), and every other page of the estate reads it until it is moved. WHAT CHANGED: the primary is foreground — Polar Night on a black shelf, white with black words in dark mode, with --primary-ink for the words on it; the current place is black with white words (--bg-current, --text-current), as the app's menus and lenses already draw it; links are black and underlined in the base. COLOUR SAYS WHO IS SPEAKING: the desks are Harbour blue (--desk-*), Learn is Boreal Green and alone (--learn-*, the old primary ramp unchanged), Freya is black; components.css gains the role scopes .on-desk and .on-learn, which hand a role's colour to the primary family, the way the app's COLOUR ROLES block does. THE CHART COLOURS from the sandbox's second round are brand values, with the app's names: your wealth in six blues (--map-1…6), the asset classes in two families (liquid green, illiquid blue, --c-*), five shades inside each class (--h-*), the line rule (--you, --ref-1 copper, --ref-2 grey dashed), gains and losses around a grey, what you owe in the brand's grey, each with its dark twin and a measured foreground token. The 1.x data names point at their 2.0 colours. The one dark surface is Midwinter #161616, the closing ground Polar Night, the hero wash Midwinter lit. Bullion, Champagne, Fiery, Night Bordeaux and the purples keep their jobs."),
@@ -713,28 +714,46 @@ META["date"] = REVISIONS[0][1].upper()
 # not yet consolidated. The RECIPE: link tokens.css, then components.css, then components.js
 # (defer); copy the canonical markup from the brand page’s Markup drawers; never re-draw a
 # component that has an entry here.
+# Exceptions to the shared component catalogue, also exported for AI consumers.
+USAGE_STATUS = [
+    ("Primary Gradient (--wash-hero)", "Approved", "Use the monochrome gradient at the top of a page."),
+    ("Boreal, Snowmelt and Fjord gradients", "Beta", "Examples for review only. Use the approved Primary Gradient for a hero."),
+    ("Freya states", "Alpha", "Confirm before implementation. Her replacement logo is pending. Do not invent a mark or reuse an archived one."),
+    ("Freya UI effects", "Reference only", "Keep these effects specific to her bar. They are outside the shared token set."),
+    ("Inline prose links (.prose a)", "Proposed", "Use the shared .link for standalone links. Ask before adopting the inline treatment."),
+    ("New Lucide placements", "On hold", "Existing placements may stay. The icon list is a reference for maintenance."),
+]
+
+INFO_TIP_RULES = [
+    ("Hover", "Show beside the mouse pointer and follow it without lag. Flip or clamp at the viewport edge. Keep open while the pointer is over the icon or tip."),
+    ("Keyboard focus", "Show beside the button on Tab focus. Keep focus on the button. Escape dismisses it; Tab away closes it. Enter or Space toggles a pinned tip."),
+    ("Tap or click", "Pin beside the button. Dismiss on the next tap or click on the button, outside press, Escape, scrolling, or if focus leaves the button."),
+    ("Appearance", "Use black with white text in light mode and Midnight Violet with white text in dark mode. Use a solid heading-colour circle with the i cut out: 16px in text and 20px in a heading. Use a minimum 48px touch target (var(--key-touch-target)) without enlarging the glyph."),
+    ("Implementation", "Use a named button with aria-describedby and a non-interactive role=tooltip. Keep the text short and use a disclosure for content with links or actions. Fade opacity only, and use the system cursor and no animation with reduced motion."),
+]
+
 COMPONENTS = [
  dict(name="Key", tier="atom", kind="element", css=".key · .key-secondary · .key-white · .key-bullion · .key-quiet · .key-destructive · .key-full · .key-icon-only · .key-s/-l/-xl · .key[aria-pressed=true] / [aria-current=page] (selected)",
       src="brand-v3/components.css", js=None, status="shared \u00b7 in Figma",
       states="rest · hover · pressed · focus · selected (REV 44) · disabled (wins over every variant)",
       deps="tokens.css", note="The one button. Other shelf variants are specimens — consolidate before use. .key-bullion (27 Sep 2026) is the attention key: Champagne face, a darkened Bullion shelf (Bullion with a quarter black, 29 Sep 2026: a coloured key's shelf is its colour darkened), black words — for the one action on a thing that needs you. The secondary's outline is a real border, so its corners stay clean against the shelf. REV 56 builds the four variants that were words only — quiet, destructive, full width and icon only; pending is still unbuilt."),
- dict(name="Tip", tier="atom", kind="element", css=".tip-float (the frame's names and shortcuts) · .gl-tip (the \u201ci\u201d tags that explain a term)",
-      src="the platform: frame.css and app.css", js=None, status="rule \u00b7 in Figma",
-      states="hidden · on hover, beside the pointer and moving with it · on keyboard focus, beside the control · pinned by a tap or click",
+ dict(name="Tip", tier="atom", kind="element", css=".info-tip-trigger · .info-tip-panel[role=tooltip]",
+      src="brand-v3/components.css", js="brand-v3/components.js", status="shared · working guide example",
+      states="hidden · follows the mouse on hover · anchored to the control on focus · pinned by tap, click, Enter or Space",
       deps="tokens.css",
-      note="EVERY TIP FOLLOWS THE POINTER (Rose, 29 Sep 2026). A mouse over an icon, an \u201ci\u201d or a folded menu item brings the tip in just right of the pointer, and it moves with it; it opens to the left where the window's right edge is near. Only the opacity animates (--t-move) \u2014 the position follows with no lag. Keyboard focus places it beside the control; a tap pins it until the next tap, Escape or a scroll. Black with white words; Midnight Violet with white words on the dark ground. THE \u201ci\u201d IS A RAISED MARK (REV 50): after the punctuation that touches its term, its top just over the capitals, solid in the heading colour with the i cut out; 16px in text, 20px in a headline. Nothing around it may recolour it. Over it the arrow grows (REV 51). EVERY TIP FOLLOWS THE POINTER, the Learn tags and one-line hints too; never the browser\u2019s title tooltip (REV 51)."),
- dict(name="Info mark", tier="atom", kind="element", css=".gl-i (a key after a term) · .gl (the term and its mark, kept on one line)",
-      src="the platform: app.css (+ app.js: the punctuation, the tip, the growing arrow)", js="app.js", status="rule \u00b7 in Figma",
-      states="rest \u00b7 hover (a faint wash round it) \u00b7 open (its tip pinned) \u00b7 focus",
+      note=" ".join(f"{label}. {rule}" for label, rule in INFO_TIP_RULES)),
+ dict(name="Info mark", tier="atom", kind="element", css=".info-tip-trigger · .info-tip-inline",
+      src="brand-v3/components.css", js="brand-v3/components.js", status="shared · working guide example",
+      states="rest · hover · keyboard focus · pinned",
       deps="tokens.css, Tip",
-      note="THE \u201ci\u201d THAT EXPLAINS A TERM (REV 50\u201351). A solid circle in the heading colour with the i cut out in the page colour \u2014 black with a white i, white with a black i on the dark ground; nothing around it may recolour it. 16px in running text, 20px in a headline. Raised so its top sits just over the capitals, and set after any full stop or comma that touches its term, like a footnote mark. Hover, focus or a tap opens its Tip. Over it the arrow grows half as large again; never the hand or the help cursor. Touch reaches it through an invisible 40px hit area."),
+      note="Place the icon after punctuation that touches the term. The icon is a solid circle in the heading colour with the i cut out, sized at 16px in text and 20px in headings. On fine-pointer hover the arrow grows 1.5×; retain the system cursor when reduced motion is enabled."),
  dict(name="Card icon", tier="atom", kind="element", css=".hl-k .ic (a tile) \u00b7 .br-k .ic (Freya\u2019s summary box) \u00b7 .hm-dh .ic-section (a desk card)",
       src="brand-v3/components.css (REV 54) \u00b7 --card-icon and --list-mark in tokens.css", js=None, status="shared (REV 54) \u00b7 in Figma",
       states="one", deps="tokens.css, the icon sets",
       note="A CARD\u2019S OWN ICON (REV 51). In the card\u2019s top-right corner, in the heading colour \u2014 never green. A line icon at 24px, the size it is drawn at, so its lines land on whole pixels; a desk plate at 32px. Never smaller: below that they blur."),
  dict(name="Count badge", tier="atom", kind="element", css=".sm-count", src="the platform: frame.css", js=None, status="rule \u00b7 in Figma",
       states="one digit (a 24px circle) \u00b7 more (a 24px pill)", deps="tokens.css",
-      note="A COUNT ON A PAGE\u2019S NAME (29 Sep 2026): what the page will say \u2014 Drift \u00b7 1. A circle in the primary with a number in its foreground (2.0: black with white in the base, Boreal Green inside a desk), 24px, wider only when the number needs it; label size, label weight, tabular figures. An exception to the black-and-white menus, like Freya\u2019s Fiery dot: a count is news."),
+      note="A COUNT ON A PAGE\u2019S NAME (29 Sep 2026): what the page will say \u2014 Drift \u00b7 1. A circle in the primary with a number in its foreground (black with white in the base, Boreal Green inside a desk), 24px, wider only when the number needs it; label size, label weight, tabular figures. An exception to the black-and-white menus, like Freya\u2019s Fiery dot: a count is news."),
  dict(name="Link", tier="atom", kind="element", css=".link (standalone) · .prose a (proposed)",
       src="brand-v3/components.css", js=None, status="shared / prose form proposed \u00b7 in Figma",
       states="rest · hover · focus", deps="tokens.css", note="The site’s rule, verbatim."),
@@ -821,7 +840,7 @@ COMPONENTS = [
       note="One record opened up: its name, its label/value pairs with source notes, and the actions that close it."),
  dict(name="Scene", tier="organism", kind="pattern", css=".scene (.scene-records/-policy/-investment/-protection/-succession: one desk colour) \u00b7 .sc-words .eyebrow/.sc-answer/.sc-sub \u00b7 .scene.on-wash",
       src="brand-v3/components.css (REV 54) \u2014 promoted from the app at handover", js=None, status="shared (REV 54) \u00b7 in Figma",
-      states="one desk colour for every desk \u2014 Boreal Green 7% into the raised background with a Desk green 24% edge (REV 63; Harbour blue in 2.0, the Succession tint before) \u00b7 Learn's green ground on Learn \u00b7 on the wash (the very top of a page) \u00b7 light and dark", deps="tokens.css \u00b7 Fact tiles \u00b7 Status label",
+      states="one desk colour for every desk \u2014 Boreal Green 7% into the raised background with a Desk green 24% edge \u00b7 Learn's green ground on Learn \u00b7 on the wash (the very top of a page) \u00b7 light and dark", deps="tokens.css \u00b7 Fact tiles \u00b7 Status label",
       note="A page\u2019s opener: the one desk colour, an eyebrow in the desk's words, the page\u2019s answer in a few plain words, a line under it, up to three fact tiles and one picture, before the rows and tables. On the wash only at the very top of a page."),
  dict(name="Fact tiles", tier="molecule", kind="pattern", css=".sc-facts.hl > li (.hl-k/.hl-kt/.hl-v/.hl-l) \u00b7 li.att",
       src="brand-v3/components.css (REV 54)", js=None, status="shared (REV 54) \u00b7 in Figma",
