@@ -1,6 +1,6 @@
 # The Finna Brand System 4.0 — implementation guide for ChatGPT, Codex and Claude
 
-<!-- Finna Brand System · Rev 70 · 17 DEC 2026. -->
+<!-- Finna Brand System · Rev 71 · 17 DEC 2026. -->
 
 Finna is a family-office platform for households: one view of everything owned, owed,
 insured and inherited, with a chief of staff called Freya and a Learn system that opens
@@ -16,7 +16,7 @@ Use Finna Brand System 4.0 for the redesign. For At Home use [the website founda
 This edition starts from [version 3.0](../../brand-system/brand/index.html), revision 67.
 
 1. Match the guide and files to the same Finna revision. Use the 4.0 files together.
-2. Open the [visual guide](../brand/index.html). For At Home inspect the [website preview](../brand/at-home.html). The [worked app example](../brand/index.html#example) covers existing product screens.
+2. Open the [visual guide](../brand/index.html). For At Home inspect the [full Lexend prototype](../brand/prototype.html). The [worked app example](../brand/index.html#example) covers existing product screens.
 3. Use [tokens](tokens.css) with [website styles](website.css) and [navigation](website.js) for At Home. The [app styles](components.css) and [app behaviour](components.js) apply to the existing product. [Structured system data](system-data.js) lists the available values and patterns.
 4. Treat approved examples as guidance. Ask before using an Alpha or Beta pattern, inventing a missing state, or resolving conflicting rules. Freya’s replacement logo is pending.
 5. Check desktop and mobile widths, keyboard focus and touch. Keep At Home light and check both themes for the existing app. Name the components and tokens used and flag anything unverified.
@@ -32,9 +32,19 @@ For website work use [Website foundations](../brand/index.html#foundations) and 
 - [Spacing](../brand/index.html#spacing). Use .sg-wrap, .sg-pad and .sg-duo. The content limit is 1,500 px. At 760 px and below switch to one column and 5.13vw side margins. Keep the hero full bleed.
 - [Actions](../brand/index.html#buttons). Use .sg-choices with .sg-key and .sg-link, .sg-key.sg-inverse on dark and .sg-key.sg-compact in navigation. Use .sg-watch for film playback. Use links for navigation and buttons for actions. The guide demonstrates states without opening destinations.
 
+### Website layouts
+
+Use [Layouts](../brand/index.html#layouts) alongside the [16-page prototype](../brand/prototype.html). Match the relevant page at the same viewport width. The prototype is a visual reference. Use the current guide for the revision, tokens and class names. Keep the .sg parent full width. Use semantic headings with the example classes.
+
+- [Text and photo](../brand/prototype.html#/office) uses .sg-feature with two equal columns. The image covers its half at 55% 50%. At 760 px and below it sits under the copy with a 1.27:1 crop.
+- [Page title](../brand/prototype.html#/how-it-works) uses .sg-wrap.sg-pad.sg-duo.sg-title. Centre the two columns vertically. The gap is 7%, then 5% at 761–1,100 px and 24 px when stacked.
+- [Two columns](../brand/prototype.html#/security) uses .sg-wrap.sg-pad.sg-duo.sg-narrative with .sg-parts. Align the columns at the top. The stacked gap is 38 px.
+- [Films](../brand/prototype.html#/resources) uses .sg-triptych inside .sg-wrap.sg-pad. Use three columns, 32 px gaps and 16:9 thumbnails. Stacked films have a 36 px gap.
+- [Closing](../brand/prototype.html) uses .sg-closing with a full-width photo and .sg-wrap for the content. The shading changes from the left to the top at 760 px. Use .sg-key.sg-inverse.
+
 ### At Home header, navigation and footer
 
-See the [full preview](../brand/at-home.html), [header](../brand/index.html#site-header) and [footer](../brand/index.html#site-footer). The example shortens the page to the header, hero and footer. Load [website.js](website.js) with defer. Use [the supplied wordmark](../Assets/at-home-wordmark.svg). Reuse the markup inside .sg with the corresponding website styles.
+See the [header and footer preview](../brand/at-home.html), [header](../brand/index.html#site-header) and [footer](../brand/index.html#site-footer). The example shortens the page to the header, hero and footer. Load [website.js](website.js) with defer. Use [the supplied wordmark](../Assets/at-home-wordmark.svg). Reuse the markup inside .sg with the corresponding website styles.
 
 - Use a sticky white header with .sg-bar and .sg-word. The wordmark is 128 px wide and the desktop action uses .sg-key.sg-compact. At 920 px and below hide desktop navigation, put Log in in the mobile menu and keep Start for free visible. At 760 px and below the header is 66 px high and the wordmark 102 px wide. Below 320 px the header mark shrinks to 84 px.
 - Use native details and summary with the supplied chevrons. Hover changes styling. Click, tap, Enter or Space toggles a menu. Open one at a time. Tab follows document order. Escape restores focus to the trigger. Close on selection, outside click, focus leaving or switching layouts. Keep the mobile menu scrollable.
