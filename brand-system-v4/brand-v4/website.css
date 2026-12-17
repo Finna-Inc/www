@@ -581,3 +581,82 @@ body:has(.sg-film[open]) {overflow:hidden}
   .sg .sg-people figcaption {margin:0}
   .sg .sg-people img {aspect-ratio:1}
 }
+
+/* At Home · Sea Glass. Only the introduction has the stronger mist backdrop. */
+.sg.sg-freya-scene {background:var(--bg)}
+.sg .sg-freya {background:var(--primary-12)}
+.sg .sg-freya .sg-duo {padding-block:clamp(var(--space-7),6.1vw,104px);gap:5%;align-items:start}
+.sg .sg-freya-copy {position:relative}
+.sg .sg-freya-copy :is(.sg-h1,.sg-h2) {font-size:clamp(38px,3.65vw,64px)}
+.sg .sg-freya-copy .sg-copy {max-width:32ch}
+.sg .sg-decision {display:block}
+.sg .sg-freya-copy .sg-link {margin-top:var(--space-3)}
+.sg .sg-freya-portrait {
+  position:relative;isolation:isolate;width:clamp(128px,11.1vw,180px);aspect-ratio:1;
+  transform:translateX(-15%);margin:0 0 var(--space-5)
+}
+.sg .sg-freya-portrait::after {
+  content:"";position:absolute;inset:auto 0 0 26%;width:46%;height:6%;z-index:-1;
+  background:radial-gradient(ellipse closest-side,var(--primary-pressed),transparent);opacity:.14
+}
+.sg .sg-freya-portrait :is(.sg-character,canvas) {display:block;width:100%;height:auto;margin:0;object-fit:contain}
+.sg .sg-freya-portrait canvas {position:absolute;inset:0;pointer-events:none}
+.sg .sg-freya-portrait.responding .sg-character {opacity:0}
+.sg .sg-ask {
+  margin:0;border:1px solid var(--primary-24);background:var(--bg);border-radius:var(--r-card);
+  padding:clamp(var(--space-5),3.12vw,48px)
+}
+.sg .sg-ask .sg-sample {
+  padding-bottom:var(--space-4);font-size:var(--text-label);line-height:1.45;letter-spacing:-.01em;color:var(--forest)
+}
+.sg .sg-exchange {border-top:1px solid var(--primary-24)}
+.sg .sg-exchange summary {display:flex;align-items:center;gap:var(--space-3)}
+.sg .sg-exchange summary:hover {color:var(--forest)}
+.sg .sg-exchange>summary {
+  justify-content:space-between;font-size:clamp(17px,1.41vw,22px);font-weight:500;
+  letter-spacing:-.035em;line-height:1.35;padding-block:var(--space-5)
+}
+.sg .sg-exchange[open]>summary {padding-bottom:var(--space-4)}
+.sg .sg-exchange:last-child:not([open])>summary {padding-bottom:4px}
+.sg .sg-spoken {display:flex;align-items:center;gap:14px}
+.sg .sg-spoken .sg-copy {font-size:clamp(16px,1.25vw,20px)}
+.sg .sg-answer {position:relative;padding-left:var(--space-5);padding-bottom:var(--space-5)}
+.sg .sg-answer::before {content:"";position:absolute;left:0;top:0;bottom:var(--space-5);width:var(--key-offset);background:var(--primary-48)}
+.sg .sg-source {margin:var(--space-4) 0 0;background:var(--primary-6);font-size:14px;color:var(--forest);border-radius:var(--r-chip)}
+.sg .sg-source summary {justify-content:start;padding:14px 18px;font-weight:500}
+.sg .sg-source summary :last-child {margin-left:auto}
+.sg .sg-source .sg-icon {width:19px;height:19px}
+.sg .sg-entry {padding:0 18px 12px;color:var(--text)}
+.sg .sg-entry .sg-line {padding:12px 0 7px;border:0;border-top:1px solid var(--primary-24)}
+.sg .sg-entry small {color:var(--forest)}
+.sg .sg-entry .sg-link {display:block;width:fit-content;font-size:14px;padding-block:12px 6px}
+@media (prefers-reduced-motion:no-preference) {
+  .sg :is(.sg-answer,.sg-entry) {animation:sg-enter var(--t-move) var(--ease)}
+  .sg .sg-entry .sg-line {animation:sg-highlight var(--t-move) var(--ease)}
+}
+@media (max-width:1100px) {
+  .sg .sg-freya .sg-duo {gap:var(--space-6)}
+  .sg .sg-freya-copy :is(.sg-h1,.sg-h2) {font-size:clamp(32px,3.8vw,42px)}
+  .sg .sg-ask {padding:var(--space-5)}
+  .sg .sg-exchange>summary {padding-block:var(--space-4)}
+  .sg .sg-answer {padding-left:var(--space-4)}
+}
+@media (max-width:760px) {
+  .sg .sg-freya .sg-duo {padding-block:var(--space-7)}
+  .sg .sg-freya-copy {display:flex;flex-direction:column;align-items:center;text-align:center}
+  .sg .sg-freya-copy :is(.sg-h1,.sg-h2) {font-size:clamp(32px,8.35vw,46px)}
+  .sg .sg-freya-portrait {width:clamp(88px,26vw,128px);transform:none;margin:0 auto var(--space-4)}
+  .sg .sg-freya-copy .sg-link {margin-top:var(--space-2)}
+  .sg .sg-ask {width:100%}
+  .sg .sg-spoken {gap:12px}
+  .sg .sg-spoken .sg-copy {font-size:16px}
+  .sg .sg-source summary {padding:12px}
+  .sg .sg-entry {padding-inline:14px}
+}
+@media (max-width:390px) {
+  .sg .sg-ask {padding:var(--space-4)}
+  .sg .sg-answer {padding-left:var(--space-3)}
+  .sg .sg-source summary {padding:var(--space-3);gap:var(--space-2)}
+  .sg .sg-entry {padding-inline:var(--space-3)}
+  .sg .sg-entry .sg-line {flex-wrap:wrap;row-gap:var(--space-1)}
+}

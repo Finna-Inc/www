@@ -1,6 +1,6 @@
 # The Finna Brand System 4.0 — implementation guide for ChatGPT, Codex and Claude
 
-<!-- Finna Brand System · Rev 73 · 17 DEC 2026. -->
+<!-- Finna Brand System · Rev 74 · 17 DEC 2026. -->
 
 Finna is a family-office platform for households: one view of everything owned, owed,
 insured and inherited, with a chief of staff called Freya and a Learn system that opens
@@ -18,7 +18,7 @@ This edition starts from [version 3.0](../../brand-system/brand/index.html), rev
 1. Match the guide and files to the same Finna revision. Use the 4.0 files together.
 2. Open the [visual guide](../brand/index.html). For At Home inspect the [full Lexend prototype](../brand/prototype.html). The [worked app example](../brand/index.html#example) covers existing product screens.
 3. Use [tokens](tokens.css) with [website styles](website.css) and [navigation](website.js) for At Home. The [app styles](components.css) and [app behaviour](components.js) apply to the existing product. [Structured system data](system-data.js) lists the available values and patterns.
-4. Treat approved examples as guidance. Ask before using an Alpha or Beta pattern, inventing a missing state, or resolving conflicting rules. Freya’s replacement logo is pending.
+4. Treat approved examples as guidance. Ask before using an Alpha or Beta pattern, inventing a missing state, or resolving conflicting rules. Use [Sea Glass](../brand/index.html#freya) for Freya on the website. Only the existing app’s replacement mark is pending.
 5. Check desktop and mobile widths, keyboard focus and touch. Keep At Home light and check both themes for the existing app. Name the components and tokens used and flag anything unverified.
 
 Maintain this guide in `Finna-Inc/www` under `brand-system-v4/`. The visual guide is `brand/index.html`. Its definitions, shared components and downloads are in `brand-v4/`. Keep the files on the same revision.
@@ -41,6 +41,17 @@ Use [Layouts](../brand/index.html#layouts) alongside the [16-page prototype](../
 - [Two columns](../brand/prototype.html#/security) uses .sg-wrap.sg-pad.sg-duo.sg-narrative with .sg-parts. Align the columns at the top. The stacked gap is 38 px.
 - [Films](../brand/prototype.html#/resources) uses .sg-triptych inside .sg-wrap.sg-pad. Use three columns, 32 px gaps and 16:9 thumbnails. Stacked films have a 36 px gap.
 - [Closing](../brand/prototype.html) uses .sg-closing with a full-width photo and .sg-wrap for the content. The shading changes from the left to the top at 760 px. Use .sg-key.sg-inverse.
+
+### Freya on the At Home website
+
+Follow [Freya](../brand/index.html#freya) and the [dedicated prototype page](../brand/prototype.html#/freya). The [Sea Glass portrait](../Assets/freya-sea-glass.webp) is a 672 × 672 transparent WebP. Preserve its proportions and shadow. Use [the small image](../Assets/freya-small.webp) only in the film control. The separate app mark, bar and Alpha states do not apply here.
+
+- Use .sg.sg-ui around .sg-freya with website.css and website.js. Use --primary-12 for the introduction, white for .sg-ask, --primary-24 for the border and --primary-6 for .sg-source. Keep the sample light in both guide themes.
+- On the homepage use the section heading and the link “Your first weekly briefing”. On the Freya page use the page heading, omit the link and put the three briefing topics below. Keep “She prepares. You decide.” on its own line. The prototype supplies the text.
+- On desktop, align the columns at the top. Set portrait width to clamp(128px, 11.1vw, 180px) and shift it left 15%. At 760 px and below stack the introduction above the card, centre the portrait at clamp(88px, 26vw, 128px) and remove the shift. Tighten record padding at 390 px and below.
+- Keep “Sample household · Scripted preview” visible. Group the three .sg-exchange details by a unique name per instance, with just the first one open initially. Click, tap, Enter or Space opens or closes the focused question. A nested .sg-source opens independently and links to the relevant desk. Keep focus visible.
+- Opening a question triggers a single 1.44-second listening gesture when the portrait is visible. Opening a source or closing a question leaves it still. Use a same-origin or embedded image. With reduced motion or unavailable canvas, show the original static image.
+- These examples contain fixed answers. Never use them as household data, connect them to a live assistant or imply that Freya moves money.
 
 ### Website visual identity
 
@@ -84,8 +95,9 @@ For the existing product use the shared app components. Check these exceptions b
 |---|---|---|
 | Primary Gradient (--wash-hero) | Approved | Use on existing product screens only. |
 | Boreal, Snowmelt and Fjord gradients | Beta | Examples for review only. Use the approved Primary Gradient for a hero. |
-| Freya states | Alpha | Confirm before implementation. Her replacement logo is pending. Do not invent a mark or reuse an archived one. |
-| Freya UI effects | Reference only | Keep these effects specific to her bar. They are outside the shared token set. |
+| At Home Freya | Prototype | Use the [Sea Glass example](../brand/index.html#freya) and the original scripted interactions. |
+| App Freya states | Alpha | The existing app logo is pending. Confirm before implementation. Keep the website portrait separate. |
+| App Freya UI effects | Reference only | Keep these effects specific to her bar. They are outside the shared token set. |
 | Inline prose links (.prose a) | Proposed | Use the shared .link for standalone links. Ask before adopting the inline treatment. |
 | New Lucide placements | On hold | Existing placements may stay. The icon list is a reference for maintenance. |
 

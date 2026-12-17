@@ -3,6 +3,7 @@ The latest entry in source.py sets the revision. Rebuild before pushing www.
 """
 from pathlib import Path
 import argparse
+import base64
 import hashlib
 import html
 import io
@@ -54,13 +55,21 @@ def build(root):
     system['implementationStatus'] = [dict(pattern=p, status=s, guidance=g) for p,s,g in source['USAGE_STATUS']]
     system['infoTips'] = dict(source['INFO_TIP_RULES'])
     system['website'] = {
-        'scope': 'At Home website only. Overrides app defaults for colours, type, spacing, actions, navigation, header, footer, layouts, components and visual identity.',
+        'scope': 'At Home website only. Overrides app defaults for colours, type, spacing, actions, navigation, header, footer, layouts, components, visual identity and Freya.',
         'selector': '.sg', 'theme': 'light', 'example': '../brand/index.html#foundations',
         'css': text('brand-v4/website.css'),
         'navigation': '../brand-v4/website.js', 'preview': '../brand/at-home.html',
         'guidance': guide.split('## At Home website foundations', 1)[1].split('## Implementation status', 1)[0].strip(),
         'prototype': '../brand/prototype.html', 'layouts': '../brand/index.html#layouts',
         'components': '../brand/index.html#components',
+        'freya': {
+            'example': '../brand/index.html#freya', 'prototype': '../brand/prototype.html#/freya',
+            'portrait': '../Assets/freya-sea-glass.webp', 'filmThumbnail': '../Assets/freya-small.webp',
+            'variant': 'Sea Glass', 'scope': 'At Home website only', 'scripted': True,
+            'initialQuestion': 1, 'maxOpenQuestions': 1, 'independentSource': True,
+            'gesture': {'on': 'question open', 'durationMs': 1440, 'repeat': False, 'reducedMotion': 'static'},
+            'stackMaxWidthPx': 760, 'compactRecordMaxWidthPx': 390
+        },
         'identity': json.loads(text('brand-v4/website-identity.json')),
         'behaviour': '../brand-v4/website.js',
         'wordmark': '../Assets/at-home-wordmark.svg',
@@ -69,6 +78,12 @@ def build(root):
     emit('brand-v4/system-data.js', prefix + 'window.FINNA_SOURCE = ' + dump(payload, 1) + ';\n')
 
     page = text('brand/index.html')
+    # Inline the original portrait for canvas pixel access when opening the HTML via file://.
+    portrait = base64.b64encode((root / 'Assets/freya-sea-glass.webp').read_bytes()).decode('ascii')
+    page, portraits = re.subn(r'(<img class="sg-character"[^>]*?src=")[^"]*"',
+                               lambda m: m[1] + 'data:image/webp;base64,' + portrait + '"', page)
+    if portraits != 2:
+        raise ValueError('Expected Freya on the homepage and the dedicated page')
     page = replace(r'data-brand-version="[^"]+" data-brand-revision="\d+"',
                    f'data-brand-version="{version}" data-brand-revision="{rev}"', page)
     page = replace(r'Version [\d.]+ · Revision \d+ · \d+ [A-Z]+ \d{4}',
@@ -119,6 +134,7 @@ def build(root):
     resources = {
         'version': 'brand-v4/version.json', 'guide': 'brand-v4/FINNA-STYLE-GUIDE.md',
         'prototype': 'brand/prototype.html', 'layouts': 'brand/index.html#layouts',
+        'websiteFreya': 'brand/index.html#freya', 'freyaPortrait': 'Assets/freya-sea-glass.webp',
         'websiteIdentity': 'brand/index.html#identity',
         'websiteArtwork': 'brand-v4/website-identity.json',
         'websiteComponents': 'brand/index.html#components',
@@ -160,7 +176,7 @@ def build(root):
                  'Assets/at-home-film-3.jpg',
                  'brand-v4/website.js', 'Assets/at-home-wordmark.svg',
                  'brand-v4/website.css', 'Assets/at-home-wide.webp', 'Assets/at-home-mobile.webp',
-                 'Assets/freya-small.webp', 'Assets/holiday-bells.wav', 'apple-touch-icon.png', 'brand-v4/favicon.svg', 'brand-v4/icons.json',
+                 'Assets/freya-sea-glass.webp', 'Assets/freya-small.webp', 'Assets/holiday-bells.wav', 'apple-touch-icon.png', 'brand-v4/favicon.svg', 'brand-v4/icons.json',
                  'brand-v4/components.css', 'brand-v4/components.js', 'brand-v4/source.py',
                  'chrome/fonts.css', 'chrome/theme.js', 'chrome/nav.css', 'chrome/nav.js',
                  'vendor/lenis.css', 'vendor/lenis.min.js', 'vendor/smooth-scroll.js', 'vendor/cipher.js',
@@ -174,7 +190,7 @@ def build(root):
         f'Finna Brand System · {label} · {date}\n\n'
         'Open brand/index.html in your browser. The guide works offline.\n'
         'Give your AI brand-v4/brand-system.json and brand-v4/FINNA-STYLE-GUIDE.md.\n'
-        'For At Home open brand/prototype.html. See brand/index.html#layouts, brand/index.html#components, brand/index.html#identity and the header and footer preview in brand/at-home.html. Use chrome/fonts.css and brand-v4/tokens.css, website.css and website.js.\n'
+        'For At Home open brand/prototype.html. See brand/index.html#layouts, brand/index.html#components, brand/index.html#identity, brand/index.html#freya and the header and footer preview in brand/at-home.html. Use chrome/fonts.css and brand-v4/tokens.css, website.css and website.js.\n'
         'For existing product work use brand-v4/tokens.css, components.css and components.js.\n'
         'Use the local files together. The link to version 3.0 needs internet access.\n\n'
         'Project instructions\n\n' + prompt + '\n'

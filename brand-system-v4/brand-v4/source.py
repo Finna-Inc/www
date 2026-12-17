@@ -3,7 +3,7 @@
 # Claude skill are all emitted from here, so they cannot disagree.
 META = dict(name="Finna", system="Brand System", version="4.0", rev=0,
             date="",    # rev + date are DERIVED from REVISIONS — see the foot of this file
-            edition="At Home · Website foundations, layouts, components and visual identity")
+            edition="At Home · Website foundations, layouts, components, visual identity and Freya")
 
 ONE_RULE = ("Everything must read **an institution that explains itself** — a textbook, "
             "not a brochure. Serious, quiet, and willing to show its working. If it would "
@@ -38,7 +38,7 @@ MARK = dict(
                "the figure takes a quarter turn. 90\u00b0 lands where it began \u2014 the figure is four-fold "
                "symmetric \u2014 so the loop restarts with nothing snapping back. Never a continuous spin."),
     ("Posture", "Small and solid, like a publisher's mark \u2014 never inflated into a watermark behind a headline."),
-    ("Freya", "Her logo is pending."),
+    ("App Freya", "Her app logo is pending. Use the Sea Glass portrait on the At Home website."),
   ],
   files=[("finna-mark-white.svg","white, for the dark background"),
          ("finna-mark-dark.svg","true black, for white backgrounds"),
@@ -635,6 +635,7 @@ FIGURES = [
 ]
 
 REVISIONS = [
+ ("REV 74","17 Dec 2026","Added Freya’s Sea Glass portrait, listening gesture, scripted questions, source records and weekly briefing. Updated AI guidance for the website and existing app."),
  ("REV 73","17 Dec 2026","Added the At Home wordmark, ten website icons, responsive photo examples and team portraits. Separated website artwork from app references in the guide and AI instructions."),
  ("REV 72","17 Dec 2026","Added eight working website examples, including desk controls, disclosures, Learn feedback, plan comparison and the captioned film. Updated AI guidance."),
  ("REV 71","17 Dec 2026","Linked the full Lexend prototype and added five responsive At Home layouts with matching AI guidance."),
@@ -724,11 +725,12 @@ META["date"] = REVISIONS[0][1].upper()
 # component that has an entry here.
 # Exceptions to the shared component catalogue, also exported for AI consumers.
 USAGE_STATUS = [
-    ("At Home website", "Prototype", "Use website.css inside .sg for At Home foundations, navigation, footer, layouts, components and visual identity. See #identity for website artwork and #components for interactions. Use website.js for behaviour. Compare with brand/prototype.html. Other rules below apply to the existing app."),
+    ("At Home website", "Prototype", "Use website.css inside .sg for At Home foundations, navigation, footer, layouts, components, visual identity and Freya. See #identity for website artwork and #components for interactions. Use website.js for behaviour. Compare with brand/prototype.html. Other rules below apply to the existing app."),
     ("Primary Gradient (--wash-hero)", "Approved", "Use on existing product screens only."),
     ("Boreal, Snowmelt and Fjord gradients", "Beta", "Examples for review only. Use the approved Primary Gradient for a hero."),
-    ("Freya states", "Alpha", "Confirm before implementation. Her replacement logo is pending. Do not invent a mark or reuse an archived one."),
-    ("Freya UI effects", "Reference only", "Keep these effects specific to her bar. They are outside the shared token set."),
+    ("At Home Freya", "Prototype", "Use the Sea Glass portrait and scripted Q&A at #freya. The sample household is illustrative."),
+    ("App Freya states", "Alpha", "The existing app logo is pending. Confirm before implementation. Keep the website portrait separate."),
+    ("App Freya UI effects", "Reference only", "Keep these effects specific to her bar. They are outside the shared token set."),
     ("Inline prose links (.prose a)", "Proposed", "Use the shared .link for standalone links. Ask before adopting the inline treatment."),
     ("New Lucide placements", "On hold", "Existing placements may stay. The icon list is a reference for maintenance."),
 ]
