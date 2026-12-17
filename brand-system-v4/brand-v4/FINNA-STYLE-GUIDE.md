@@ -1,6 +1,6 @@
 # The Finna Brand System 4.0 — implementation guide for ChatGPT, Codex and Claude
 
-<!-- Finna Brand System · Rev 68 · 17 DEC 2026. -->
+<!-- Finna Brand System · Rev 69 · 17 DEC 2026. -->
 
 Finna is a family-office platform for households: one view of everything owned, owed,
 insured and inherited, with a chief of staff called Freya and a Learn system that opens
@@ -23,20 +23,29 @@ This edition starts from [version 3.0](../../brand-system/brand/index.html), rev
 
 Maintain this guide in `Finna-Inc/www` under `brand-system-v4/`. The visual guide is `brand/index.html`. Its definitions, shared components and downloads are in `brand-v4/`. Keep the files on the same revision.
 
+## At Home website foundations
+
+For website work use [Website foundations](../brand/index.html#foundations) and [website.css](website.css). These four rules take precedence over the existing product examples below. Load chrome/fonts.css, tokens.css and website.css in that order. Apply .sg to a parent of the website content. Its white palette stays light in either guide theme. The prototype supplies no dark website theme.
+
+- [Colour](../brand/index.html#gran). Inside .sg, --primary is #246853. The main action uses --forest (#184537) at rest and --bg-dark (#0D231B) on hover, focus and press. Black headings, #2C2C2C copy, #F2F6F5 features and #E5EDEA Freya panels.
+- [Type](../brand/index.html#type). Lexend Variable 500 for .sg-h1, .sg-h2, .sg-h3 and actions. Use 400 for .sg-copy and .sg-label. The hero uses dedicated .sg-hero rules including its line breaks.
+- [Spacing](../brand/index.html#spacing). Use .sg-wrap, .sg-pad and .sg-duo. The content limit is 1,500 px. At 760 px and below switch to one column and 5.13vw side margins. Keep the hero full bleed.
+- [Actions](../brand/index.html#buttons). Use .sg-choices with .sg-key and .sg-link, .sg-key.sg-inverse on dark and .sg-key.sg-compact in navigation. Use .sg-watch for film playback. Use links for navigation and buttons for actions. The guide demonstrates states without opening destinations.
+
 ## Implementation status
 
-Use the shared components for new work. Check these exceptions before copying an example. Historical revision notes describe earlier decisions.
+For the existing product use the shared app components. Check these exceptions before copying an example. Historical revision notes describe earlier decisions.
 
 | Pattern | Status | What to use |
 |---|---|---|
-| Primary Gradient (--wash-hero) | Approved | Use the monochrome gradient at the top of a page. |
+| Primary Gradient (--wash-hero) | Approved | Use on existing product screens only. |
 | Boreal, Snowmelt and Fjord gradients | Beta | Examples for review only. Use the approved Primary Gradient for a hero. |
 | Freya states | Alpha | Confirm before implementation. Her replacement logo is pending. Do not invent a mark or reuse an archived one. |
 | Freya UI effects | Reference only | Keep these effects specific to her bar. They are outside the shared token set. |
 | Inline prose links (.prose a) | Proposed | Use the shared .link for standalone links. Ask before adopting the inline treatment. |
 | New Lucide placements | On hold | Existing placements may stay. The icon list is a reference for maintenance. |
 
-## The one rule everything must pass
+## Existing product guidance from here onward
 
 Everything must read **an institution that explains itself** — a textbook, not a brochure. Serious, quiet, and willing to show its working. If it would look at home in a consumer investing app or a private-bank pastiche, it is wrong.
 

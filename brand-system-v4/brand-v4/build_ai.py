@@ -53,6 +53,11 @@ def build(root):
     system['revisions'] = [dict(rev=r, date=d, note=n) for r, d, n in source['REVISIONS']]
     system['implementationStatus'] = [dict(pattern=p, status=s, guidance=g) for p,s,g in source['USAGE_STATUS']]
     system['infoTips'] = dict(source['INFO_TIP_RULES'])
+    system['website'] = {
+        'scope': 'At Home website only. Overrides app defaults for colours, type, spacing and actions.',
+        'selector': '.sg', 'theme': 'light', 'example': '../brand/index.html#foundations',
+        'css': text('brand-v4/website.css'),
+    }
     payload.update(styleGuide=guide, tokensCss=tokens)
     emit('brand-v4/system-data.js', prefix + 'window.FINNA_SOURCE = ' + dump(payload, 1) + ';\n')
 
@@ -63,7 +68,7 @@ def build(root):
                    f'Version {version} · Revision {rev} · {date}', page)
     page = replace(r'(?<=id="ai-version">)[^<]+', label, page)
     page = replace(r'(?<=id="ai-edition">)[^<]+', date, page)
-    for name in ('tokens.css', 'system-data.js', 'components.css', 'components.js'):
+    for name in ('tokens.css', 'system-data.js', 'website.css', 'components.css', 'components.js'):
         path = 'brand-v4/' + name
         content = out[path] if path in out else text(path).encode('utf-8')
         digest = hashlib.sha256(content).hexdigest()[:12]
@@ -74,7 +79,7 @@ def build(root):
     prompt = html.unescape(page.split('class="ai-prompt" spellcheck="false">', 1)[1].split('</textarea>', 1)[0])
     resources = {
         'version': 'brand-v4/version.json', 'guide': 'brand-v4/FINNA-STYLE-GUIDE.md',
-        'visualGuide': 'brand/index.html', 'example': 'brand/index.html#example',
+        'website': 'brand-v4/website.css', 'visualGuide': 'brand/index.html', 'example': 'brand/index.html#example',
         'tokens': 'brand-v4/tokens.css', 'components': 'brand-v4/components.css',
         'behaviour': 'brand-v4/components.js', 'icons': 'brand-v4/icons.json',
         'fonts': 'chrome/fonts.css'
@@ -84,7 +89,7 @@ def build(root):
         **version_info, 'date': date, 'links': {k: '../' + p for k,p in resources.items()},
         'projectInstructions': prompt,
         'implementationStatus': system['implementationStatus'],
-        'usage': 'Implementation status takes priority over examples. Use tokens.css for exact values.',
+        'usage': 'Implementation status takes priority over examples. Use tokens.css with website.css for At Home. Other designSystem defaults are for the existing app.',
         'guideSections': {k: body.strip() for k,body in zip(parts[1::2], parts[2::2])},
         'designSystem': {k:v for k,v in system.items() if k not in ('revisions','implementationStatus','meta')},
         'tokensCss': tokens
@@ -95,7 +100,8 @@ def build(root):
     offline = page.replace(PREVIOUS, LIVE_V3)
     files = {**out, 'brand/index.html': offline.encode('utf-8')}
     files['brand-v4/FINNA-STYLE-GUIDE.md'] = guide.replace(PREVIOUS, LIVE_V3).encode('utf-8')
-    for name in ('Assets/holiday-bells.wav', 'apple-touch-icon.png', 'brand-v4/favicon.svg', 'brand-v4/icons.json',
+    for name in ('brand-v4/website.css', 'Assets/at-home-wide.webp', 'Assets/at-home-mobile.webp',
+                 'Assets/freya-small.webp', 'Assets/holiday-bells.wav', 'apple-touch-icon.png', 'brand-v4/favicon.svg', 'brand-v4/icons.json',
                  'brand-v4/components.css', 'brand-v4/components.js', 'brand-v4/source.py',
                  'chrome/fonts.css', 'chrome/theme.js', 'chrome/nav.css', 'chrome/nav.js',
                  'vendor/lenis.css', 'vendor/lenis.min.js', 'vendor/smooth-scroll.js', 'vendor/cipher.js',
