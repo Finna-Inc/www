@@ -10,7 +10,7 @@
 
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../chrome/fonts.css">
-<link rel="stylesheet" href="../brand-v4/tokens.css?v=f9aa54833a8e">   <!-- the brand's own tokens, generated from source.py — the button is built from them -->
+<link rel="stylesheet" href="../brand-v4/tokens.css?v=19fb1ebac3c5">   <!-- the brand's own tokens, generated from source.py — the button is built from them -->
 <link rel="stylesheet" href="../brand-v4/components.css?v=686806c71684">   <!-- the shared component layer, hand-kept — REV 32 -->
 <script src="../brand-v4/components.js?v=fe2076ae31a8" defer></script>       <!-- its behaviour: formatting, search, collections — REV 36 -->
 <link rel="stylesheet" href="../chrome/nav.css?v=b29cd550dd16">
@@ -2238,7 +2238,7 @@ html[data-theme="dark"] #buttons,
 <meta property="og:site_name" content="Finna">
 <meta name="twitter:title" content="Finna Brand System 4.0">
 <meta name="twitter:description" content="Finna's shared design guide.">
-<link rel="stylesheet" href="../brand-v4/website.css?v=f87791ded026">
+<link rel="stylesheet" href="../brand-v4/website.css?v=0d5172cc790c">
 <style>
 /* Website foundations · annotation layer, outside the implementation CSS. */
 html {scrollbar-gutter:auto} /* Use the prototype’s viewport basis for vw units. */
@@ -2254,7 +2254,7 @@ html {scrollbar-gutter:auto} /* Use the prototype’s viewport basis for vw unit
 .fd-links a,.fd-note a,.fd-more a {color:inherit;font-weight:500;display:inline-block;text-decoration:underline;text-underline-offset:.35em}
 .fd-links a {padding-block:10px}
 .fd-links a:is(:hover,:focus-visible),.fd-note a:hover,.fd-more a:hover {text-decoration-thickness:2px}
-.fd-edge {width:var(--fd-width,100%);margin-inline:calc((100% - var(--fd-width,100%))/2)}
+.fd-edge {--sg-top:var(--fn-chrome,0px);width:var(--fd-width,100%);margin-inline:calc((100% - var(--fd-width,100%))/2)}
 .fd-sheet {background:var(--bg);border:1px solid var(--border);border-radius:var(--r-card)}
 .fd-row {display:grid;grid-template-columns:clamp(150px,18%,210px) minmax(0,1fr);align-items:center;gap:24px;padding:32px}
 .fd-row+.fd-row,.fd-bars+.fd-bars {border-top:1px solid var(--border)}
@@ -2298,7 +2298,7 @@ details.fd-more>summary {cursor:pointer;font-weight:500;padding:8px 0}
 </head>
 <body data-theme-switch>
 
-<nav class="fn-bar" data-shape="flush" data-nav="brand2" data-root=".." data-brand-version="4.0" data-brand-revision="69"></nav>
+<nav class="fn-bar" data-shape="flush" data-nav="brand2" data-root=".." data-brand-version="4.0" data-brand-revision="70"></nav>
 <script src="../chrome/nav.js?v=1a8b1f91324f"></script>
 
 <nav class="fn-sections"></nav>
@@ -2336,7 +2336,7 @@ details.fd-more>summary {cursor:pointer;font-weight:500;padding:8px 0}
     </button></span><div class="sec-t"><button type="button" class="sec-n" data-copy="Edit Brand System / For AI -" title="Copy this section’s address — Edit Brand System / For AI -">Start here · #for-ai<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg></button><h2>For AI</h2></div></div>
   <div class="ai-card ai-start">
     <div class="ai-line ai-caption">
-      <span class="ai-version" id="ai-version">Version 4.0 · REV 69</span>
+      <span class="ai-version" id="ai-version">Version 4.0 · REV 70</span>
       <span id="ai-edition">17 DEC 2026</span>
     </div>
     <p class="ai-caption ai-message" role="status" id="ai-warning"></p>
@@ -2346,39 +2346,58 @@ details.fd-more>summary {cursor:pointer;font-weight:500;padding:8px 0}
       <button type="button" class="sg-key" id="ai-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg> Copy AI instructions</button>
     </div>
     <p class="ai-caption ai-message" id="ai-feedback" role="status"></p>
-    <textarea hidden readonly aria-label="Finna project instructions" class="ai-prompt" spellcheck="false">FINNA BRAND SYSTEM 4.0 — DESIGN INSTRUCTIONS
+    <textarea hidden readonly aria-label="Finna project instructions" class="ai-prompt" spellcheck="false">FINNA BRAND SYSTEM 4.0
 
-Use Finna Brand System 4.0 for the redesign. The published 3.0 guide remains the reference for existing work.
+Use Finna 4.0 for the redesign. Open the website foundations.
+https://finnafamilyoffice.com/brand-system-v4/brand/index.html#foundations
 
-Open brand-system-v4/brand/index.html in Finna-Inc/www or use brand/index.html in the supplied 4.0 package.
+Check the revision on the guide against brand-v4/version.json. For unpublished work use the matching local files in www/brand-system-v4. If you cannot access a matching set, say what is missing. Never mix revisions.
 
-BEFORE STARTING
-- Confirm the guide and matching brand-v4/version.json both show 4.0 and the same revision.
-- Inspect the relevant guidelines, components and examples.
-- If access fails, inform the user. Never assume or invent design rules.
+AT HOME WEBSITE
+- Follow the website examples for colours, type, spacing, buttons, header, navigation and footer. They take precedence over older app examples and 3.0.
+- Inspect brand/at-home.html. Load chrome/fonts.css, brand-v4/tokens.css and brand-v4/website.css in order. Use the .sg wrapper and brand-v4/website.js for menus.
+- Keep the website light in either guide theme. Use the supplied wordmark and forest pill buttons. Switch to the mobile menu at 920 px and stack the footer at 760 px.
+- Preserve real routes and interactions. The demo simulates destinations. Leave preview-only handlers out of production and confirm footer copy before release.
 
-WHEN DESIGNING
-- Reuse approved components and design tokens.
-- Follow the exact typography, colours, spacing, sizing, icons, borders, shadows and layout rules.
-- Follow documented interaction states, animations and responsive behaviour.
-- For the At Home website use #foundations, #gran, #type, #spacing and #buttons with brand-v4/website.css inside .sg. Use the light website palette in both guide themes. The app examples use different rules.
-- Preserve existing functionality unless explicitly asked to change it.
-- Treat archived versions as historical references only.
-- Never introduce undocumented design patterns without approval.
-
-BEFORE FINISHING
-- Compare the result against the relevant brand system examples.
-- Verify desktop, mobile and accessibility. Test both themes for the app.
-- Correct inconsistencies before presenting the result.
-- Report any deviations, missing guidelines or unverified behaviour.
-
-Always prioritise consistency with the Finna Brand System over personal design preferences and generic AI-generated styling.</textarea>
+Check desktop and mobile, keyboard focus, touch, menu dismissal and contrast. Test both themes for app work. Flag missing rules, deviations and anything you could not verify.</textarea>
   </div>
   <canvas class="ai-snow" aria-hidden="true"></canvas>
 </section>
 <section id="foundations" data-rail="Website foundations"><div class="sec-h"><span class="sec-ico"><svg viewBox="0 0 57 57" fill="none" aria-hidden="true" class="sec-mark"><use href="#mk-full"/></svg></span><div class="sec-t"><button type="button" class="sec-n" data-copy="Edit Brand System / Website foundations -" title="Copy section name">At Home · #foundations<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg></button><h2>Website foundations</h2></div></div>
-<nav class="fd-links" aria-label="Website foundations"><a href="#gran">Colours</a><a href="#type">Typography</a><a href="#spacing">Spacing</a><a href="#buttons">Buttons</a></nav>
-<div class="sg fd-edge">
+<nav class="fd-links" aria-label="Website foundations">
+  <a href="at-home.html" target="_blank" rel="noopener">Open full preview ↗</a>
+  <a href="#site-header">Header &amp; navigation</a><a href="#site-footer">Footer</a>
+  <a href="#gran">Colours</a><a href="#type">Typography</a><a href="#spacing">Spacing</a><a href="#buttons">Buttons</a></nav>
+<!-- At Home preview starts -->
+<div id="site-header" class="sg fd-edge" data-sg-preview>
+  <header class="sg-header"><div class="sg-wrap sg-bar">
+ <a class="sg-word" href="#/index" aria-label="Finna home"><img alt="Finna" src="../Assets/at-home-wordmark.svg" width="128" height="40"></a>
+ <nav class="sg-desktop" aria-label="Main"><a href="#/about">About Us</a>
+    <details class="sg-menu"><summary>Product<svg class="sg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-sg-icon="chevron"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sg-drop"><a href="#/office">Your family office</a>
+        <a href="#/freya">Meet Freya</a>
+        <a href="#/how-it-works">How it works</a>
+        <a href="#/plans">Explore plans</a></div></details>
+    <details class="sg-menu"><summary>Resources<svg class="sg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-sg-icon="chevron"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sg-drop"><a href="#/resources">All resources</a>
+        <a href="https://finnafamilyoffice.com/watch.html">Videos</a>
+        <a href="#/learn">Learn and guides</a>
+        <a href="#/help">Help and FAQs</a>
+        <a href="#/security">Security</a></div></details>
+  </nav>
+ <div class="sg-account"><a class="sg-login" href="https://app.finnafamilyoffice.com/">Log in</a>
+        <a class="sg-key sg-compact" href="https://app.finnafamilyoffice.com/workspace/">Start for free</a></div>
+    <details class="sg-mobile"><summary aria-label="Menu"><svg class="sg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-sg-icon="menu"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg class="sg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-sg-icon="close"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></summary>
+ <nav data-lenis-prevent aria-label="Mobile"><a class="sg-login" href="https://app.finnafamilyoffice.com/">Log in</a>
+        <a href="#/about">About Us</a><strong>Product</strong><a href="#/office">Your family office</a>
+        <a href="#/freya">Meet Freya</a>
+        <a href="#/how-it-works">How it works</a>
+        <a href="#/plans">Explore plans</a><strong>Resources</strong><a href="#/resources">All resources</a>
+        <a href="https://finnafamilyoffice.com/watch.html">Videos</a>
+        <a href="#/learn">Learn and guides</a>
+        <a href="#/help">Help and FAQs</a>
+        <a href="#/security">Security</a></nav></details>
+</div></header>
   <div class="sg-hero">
     <picture>
       <source media="(max-width:760px)" srcset="../Assets/at-home-mobile.webp">
@@ -2393,8 +2412,32 @@ Always prioritise consistency with the Finna Brand System over personal design p
       <button type="button" class="sg-watch"><img class="sg-host" alt="" src="../Assets/freya-small.webp" width="128" height="128" decoding="async">Watch the Finna film<span class="sg-time">1:01</span><span class="sg-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span></button>
     </div>
   </div>
+  <footer class="sg-footer" id="site-footer"><div class="sg-wrap"><div class="sg-columns"><div><a class="sg-word" href="#/index" aria-label="Finna home"><img alt="Finna" src="../Assets/at-home-wordmark.svg" width="128" height="40"></a></div>
+ <div><h3>Product</h3><a href="#/office">Family office</a>
+        <a href="#/freya">Freya</a>
+        <a href="#/plans">Plans</a>
+        <a href="#/how-it-works">How it works</a></div>
+ <div><h3>Resources</h3><a href="#/resources">All resources</a>
+        <a href="https://finnafamilyoffice.com/watch.html">Videos</a>
+        <a href="#/learn">Learn</a>
+        <a href="#/security">Security</a>
+        <a href="#/help">FAQs</a></div>
+ <div><h3>Finna</h3><a href="#/about">About</a>
+        <a href="#/contact">Contact</a>
+        <a href="https://finnafamilyoffice.com/join">Country waitlist</a>
+        <a href="https://finnafamilyoffice.com/privacy.html">Privacy</a>
+        <a href="https://finnafamilyoffice.com/terms.html">Terms</a></div></div>
+ <div class="sg-notice"><p>Finna Inc. is not currently registered with or regulated by any financial authority. Finna does not provide investment, tax or legal advice. Nothing on this site is an offer or solicitation to buy or sell any security or investment.</p>
+ <div class="sg-footnote"><span>© 2026 Finna Inc. · United States · USD</span><span>Client-facing · Draft · needs CCO pre-clearance</span></div></div></div></footer>
+  <div class="sg-feedback" role="status"></div>
 </div>
-<p class="fd-note fd-foot">At Home · Resize to see the type and photo adapt. The website preview stays light in either guide theme. Buttons show their states without opening another page.</p>
+<!-- At Home preview ends -->
+<p class="fd-note fd-foot">At Home · Open Product or Resources, or try the menu on a phone. Links show their destination here. The full preview shows the same header and footer without the guide.</p>
+<details class="fd-more"><summary>Header, navigation and footer rules</summary>
+  <p>The white header stays at the top. On screens up to 920 px wide, Log in moves inside the menu and Start for free stays visible. At 760 px and below, the header is 66 px high and the wordmark is 102 px wide.</p>
+  <p>Click, tap or press Enter or Space to open one menu at a time. Tab moves between links. Moving focus away or clicking outside closes the menu. Escape closes it and returns focus to the trigger.</p>
+  <p>On phones, Product and Resources sit side by side. Finna spans the row below, with the notice and copyright last. The draft notice comes from the prototype and still needs approval.</p>
+</details>
 </section>
 <section id="gran" data-rail="Colour palettes"><div class="sec-h"><span class="sec-ico" data-plate="pi-balance"><svg viewBox="0 0 57 57" fill="none" aria-hidden="true" class="sec-mark"><use href="#mk-full"/></svg></span><div class="sec-t"><button type="button" class="sec-n" data-copy="Edit Brand System / Section 01 Website colours -" title="Copy this section’s address — Edit Brand System / Section 01 Website colours -">Section 01 · #gran<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg></button><h2>Website colours</h2></div></div><p class="fd-note">Finna green anchors the palette. Use forest on the main action and deepen it on hover or focus. Select a swatch to copy its hex value.</p>
 <div class="grid grid-3">
@@ -3286,8 +3329,8 @@ Always prioritise consistency with the Finna Brand System over personal design p
 
 
   <footer class="brand-footer">
-    <div><strong>Finna Brand System</strong><p>Version 4.0 · Revision 69 · 17 DEC 2026</p></div>
-    <nav aria-label="Footer"><a href="#top">Back to top</a><a href="#for-ai">For AI</a><a href="../brand-v4/FINNA-STYLE-GUIDE.md">Style guide</a><a href="../brand-v4/tokens.css?v=f9aa54833a8e">Design tokens</a></nav>
+    <div><strong>Finna Brand System</strong><p>Version 4.0 · Revision 70 · 17 DEC 2026</p></div>
+    <nav aria-label="Footer"><a href="#top">Back to top</a><a href="#for-ai">For AI</a><a href="../brand-v4/FINNA-STYLE-GUIDE.md">Style guide</a><a href="../brand-v4/tokens.css?v=19fb1ebac3c5">Design tokens</a></nav>
   </footer>
 </div>
 
@@ -3685,7 +3728,7 @@ Always prioritise consistency with the Finna Brand System over personal design p
   viewer.addEventListener('close', () => opener?.focus({preventScroll:true}));
 })();
 </script>
-<script src="../brand-v4/system-data.js?v=576ec195eb0d"></script>
+<script src="../brand-v4/system-data.js?v=884f3589ddeb"></script>
 <script>
 (() => {
   const section = document.getElementById('for-ai');
@@ -4673,6 +4716,7 @@ Always prioritise consistency with the Finna Brand System over personal design p
 <script src="../vendor/cipher.js" defer></script>
 <script src="../vendor/lenis.min.js"></script>
 <script src="../vendor/smooth-scroll.js" defer></script>
+<script src="../brand-v4/website.js?v=76d1736904a0" defer></script>
 <script>
 /* Show the actual computed sizes, including responsive values and font loading. */
 (() => {

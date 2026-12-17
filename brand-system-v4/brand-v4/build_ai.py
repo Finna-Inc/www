@@ -54,9 +54,12 @@ def build(root):
     system['implementationStatus'] = [dict(pattern=p, status=s, guidance=g) for p,s,g in source['USAGE_STATUS']]
     system['infoTips'] = dict(source['INFO_TIP_RULES'])
     system['website'] = {
-        'scope': 'At Home website only. Overrides app defaults for colours, type, spacing and actions.',
+        'scope': 'At Home website only. Overrides app defaults for colours, type, spacing, actions, navigation, header and footer.',
         'selector': '.sg', 'theme': 'light', 'example': '../brand/index.html#foundations',
         'css': text('brand-v4/website.css'),
+        'navigation': '../brand-v4/website.js', 'preview': '../brand/at-home.html',
+        'guidance': guide.split('## At Home website foundations', 1)[1].split('## Implementation status', 1)[0].strip(),
+        'wordmark': '../Assets/at-home-wordmark.svg',
     }
     payload.update(styleGuide=guide, tokensCss=tokens)
     emit('brand-v4/system-data.js', prefix + 'window.FINNA_SOURCE = ' + dump(payload, 1) + ';\n')
@@ -68,17 +71,50 @@ def build(root):
                    f'Version {version} · Revision {rev} · {date}', page)
     page = replace(r'(?<=id="ai-version">)[^<]+', label, page)
     page = replace(r'(?<=id="ai-edition">)[^<]+', date, page)
-    for name in ('tokens.css', 'system-data.js', 'website.css', 'components.css', 'components.js'):
+    hashes = {}
+    for name in ('tokens.css', 'system-data.js', 'website.css', 'website.js', 'components.css', 'components.js'):
         path = 'brand-v4/' + name
         content = out[path] if path in out else text(path).encode('utf-8')
         digest = hashlib.sha256(content).hexdigest()[:12]
+        hashes[name] = digest
         page = re.sub(re.escape('../' + path) + r'\?v=[0-9a-f]+', '../' + path + '?v=' + digest, page)
     emit('brand/index.html', page)
+
+    # Reuse the guide specimen exactly. The standalone preview has no guide chrome.
+    sample = page.split('<!-- At Home preview starts -->', 1)[1].split('<!-- At Home preview ends -->', 1)[0].strip()
+    if sample.count('class="sg-header"') != 1 or sample.count('class="sg-footer"') != 1:
+        raise ValueError('Missing At Home header or footer')
+    # Give the standalone page its own main landmark, skip target and level-one title.
+    sample = sample.replace('<header class="sg-header">',
+                            '<a class="sg-skip" href="#site-content">Skip to content</a>\n  <header class="sg-header">')
+    sample = sample.replace('</header>', '</header>\n  <main id="site-content" tabindex="-1">')
+    sample = sample.replace('<footer class="sg-footer"', '</main>\n  <footer class="sg-footer"')
+    sample = re.sub(r'<h3 class="sg-h1">(.+?)</h3>', r'<h1 class="sg-h1">\1</h1>', sample, count=1)
+    emit('brand/at-home.html', f"""<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>At Home · Finna {version} preview · REV {rev}</title>
+<link rel="icon" href="../brand-v4/favicon.svg">
+<link rel="stylesheet" href="../chrome/fonts.css">
+<link rel="stylesheet" href="../brand-v4/tokens.css?v={hashes['tokens.css']}">
+<link rel="stylesheet" href="../brand-v4/website.css?v={hashes['website.css']}">
+<style>body{{margin:0}}</style>
+<script src="../brand-v4/website.js?v={hashes['website.js']}" defer></script>
+</head>
+<body>
+{sample}
+</body>
+</html>
+""")
 
     # Export active rules only. Historical notes can contradict the current guide.
     prompt = html.unescape(page.split('class="ai-prompt" spellcheck="false">', 1)[1].split('</textarea>', 1)[0])
     resources = {
         'version': 'brand-v4/version.json', 'guide': 'brand-v4/FINNA-STYLE-GUIDE.md',
+        'websitePreview': 'brand/at-home.html', 'navigation': 'brand-v4/website.js',
         'website': 'brand-v4/website.css', 'visualGuide': 'brand/index.html', 'example': 'brand/index.html#example',
         'tokens': 'brand-v4/tokens.css', 'components': 'brand-v4/components.css',
         'behaviour': 'brand-v4/components.js', 'icons': 'brand-v4/icons.json',
@@ -100,7 +136,8 @@ def build(root):
     offline = page.replace(PREVIOUS, LIVE_V3)
     files = {**out, 'brand/index.html': offline.encode('utf-8')}
     files['brand-v4/FINNA-STYLE-GUIDE.md'] = guide.replace(PREVIOUS, LIVE_V3).encode('utf-8')
-    for name in ('brand-v4/website.css', 'Assets/at-home-wide.webp', 'Assets/at-home-mobile.webp',
+    for name in ('brand-v4/website.js', 'Assets/at-home-wordmark.svg',
+                 'brand-v4/website.css', 'Assets/at-home-wide.webp', 'Assets/at-home-mobile.webp',
                  'Assets/freya-small.webp', 'Assets/holiday-bells.wav', 'apple-touch-icon.png', 'brand-v4/favicon.svg', 'brand-v4/icons.json',
                  'brand-v4/components.css', 'brand-v4/components.js', 'brand-v4/source.py',
                  'chrome/fonts.css', 'chrome/theme.js', 'chrome/nav.css', 'chrome/nav.js',
@@ -115,7 +152,8 @@ def build(root):
         f'Finna Brand System · {label} · {date}\n\n'
         'Open brand/index.html in your browser. The guide works offline.\n'
         'Give your AI brand-v4/brand-system.json and brand-v4/FINNA-STYLE-GUIDE.md.\n'
-        'For implementation, include tokens.css, components.css and components.js from brand-v4.\n'
+        'For At Home open brand/at-home.html. Use chrome/fonts.css and brand-v4/tokens.css, website.css and website.js.\n'
+        'For existing product work use brand-v4/tokens.css, components.css and components.js.\n'
         'Use the local files together. The link to version 3.0 needs internet access.\n\n'
         'Project instructions\n\n' + prompt + '\n'
     ).encode('utf-8')

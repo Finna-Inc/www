@@ -1,6 +1,6 @@
 # The Finna Brand System 4.0 — implementation guide for ChatGPT, Codex and Claude
 
-<!-- Finna Brand System · Rev 69 · 17 DEC 2026. -->
+<!-- Finna Brand System · Rev 70 · 17 DEC 2026. -->
 
 Finna is a family-office platform for households: one view of everything owned, owed,
 insured and inherited, with a chief of staff called Freya and a Learn system that opens
@@ -12,25 +12,34 @@ Use [For AI](../brand/index.html#for-ai) to copy project instructions and review
 Check [version.json](version.json) before starting online. Use the [machine-readable rules](brand-system.json) with this guide.
 When offline, use the revision in the extracted package and identify it as an offline copy. If revisions differ, request matching files before implementing.
 
-Use Finna Brand System 4.0 for the redesign. Version 3.0 remains the published guide. ChatGPT, Codex and Claude should use this guide and the matching tokens, components and examples.
+Use Finna Brand System 4.0 for the redesign. For At Home use [the website foundations](../brand/index.html#foundations) and the matching website files. Use version 3.0 only to maintain existing work.
 This edition starts from [version 3.0](../../brand-system/brand/index.html), revision 67.
 
 1. Match the guide and files to the same Finna revision. Use the 4.0 files together.
-2. Open the [visual guide](../brand/index.html). Find the relevant component and its states or use the [worked example](../brand/index.html#example).
-3. Use [design tokens](tokens.css) for values and reuse [component styles](components.css) and [behaviour](components.js). [Structured system data](system-data.js) lists the available values and patterns.
+2. Open the [visual guide](../brand/index.html). For At Home inspect the [website preview](../brand/at-home.html). The [worked app example](../brand/index.html#example) covers existing product screens.
+3. Use [tokens](tokens.css) with [website styles](website.css) and [navigation](website.js) for At Home. The [app styles](components.css) and [app behaviour](components.js) apply to the existing product. [Structured system data](system-data.js) lists the available values and patterns.
 4. Treat approved examples as guidance. Ask before using an Alpha or Beta pattern, inventing a missing state, or resolving conflicting rules. Freya’s replacement logo is pending.
-5. Verify the result in light and dark modes, at desktop and mobile widths, and with keyboard focus. Name the components and tokens used and flag anything unverified.
+5. Check desktop and mobile widths, keyboard focus and touch. Keep At Home light and check both themes for the existing app. Name the components and tokens used and flag anything unverified.
 
 Maintain this guide in `Finna-Inc/www` under `brand-system-v4/`. The visual guide is `brand/index.html`. Its definitions, shared components and downloads are in `brand-v4/`. Keep the files on the same revision.
 
 ## At Home website foundations
 
-For website work use [Website foundations](../brand/index.html#foundations) and [website.css](website.css). These four rules take precedence over the existing product examples below. Load chrome/fonts.css, tokens.css and website.css in that order. Apply .sg to a parent of the website content. Its white palette stays light in either guide theme. The prototype supplies no dark website theme.
+For website work use [Website foundations](../brand/index.html#foundations) and [website.css](website.css). These website rules take precedence over the existing product examples below. Load chrome/fonts.css, tokens.css and website.css in that order. Apply .sg to a parent of the website content. Its white palette stays light in either guide theme. The prototype supplies no dark website theme.
 
 - [Colour](../brand/index.html#gran). Inside .sg, --primary is #246853. The main action uses --forest (#184537) at rest and --bg-dark (#0D231B) on hover, focus and press. Black headings, #2C2C2C copy, #F2F6F5 features and #E5EDEA Freya panels.
 - [Type](../brand/index.html#type). Lexend Variable 500 for .sg-h1, .sg-h2, .sg-h3 and actions. Use 400 for .sg-copy and .sg-label. The hero uses dedicated .sg-hero rules including its line breaks.
 - [Spacing](../brand/index.html#spacing). Use .sg-wrap, .sg-pad and .sg-duo. The content limit is 1,500 px. At 760 px and below switch to one column and 5.13vw side margins. Keep the hero full bleed.
 - [Actions](../brand/index.html#buttons). Use .sg-choices with .sg-key and .sg-link, .sg-key.sg-inverse on dark and .sg-key.sg-compact in navigation. Use .sg-watch for film playback. Use links for navigation and buttons for actions. The guide demonstrates states without opening destinations.
+
+### At Home header, navigation and footer
+
+See the [full preview](../brand/at-home.html), [header](../brand/index.html#site-header) and [footer](../brand/index.html#site-footer). The example shortens the page to the header, hero and footer. Load [website.js](website.js) with defer. Use [the supplied wordmark](../Assets/at-home-wordmark.svg). Reuse the markup inside .sg with the corresponding website styles.
+
+- Use a sticky white header with .sg-bar and .sg-word. The wordmark is 128 px wide and the desktop action uses .sg-key.sg-compact. At 920 px and below hide desktop navigation, put Log in in the mobile menu and keep Start for free visible. At 760 px and below the header is 66 px high and the wordmark 102 px wide. Below 320 px the header mark shrinks to 84 px.
+- Use native details and summary with the supplied chevrons. Hover changes styling. Click, tap, Enter or Space toggles a menu. Open one at a time. Tab follows document order. Escape restores focus to the trigger. Close on selection, outside click, focus leaving or switching layouts. Keep the mobile menu scrollable.
+- Use .sg-columns with the wordmark, Product, Resources and Finna in that order. At 760 px and below place the wordmark above two columns and split Finna links into two columns on the next row. Keep the notice and copyright last.
+- Only previews use data-sg-preview and .sg-feedback. For a real site remove those and confirm routing and legal copy. The prototype explicitly marks its footer as awaiting clearance.
 
 ## Implementation status
 

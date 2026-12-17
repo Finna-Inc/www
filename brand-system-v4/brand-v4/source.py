@@ -3,7 +3,7 @@
 # Claude skill are all emitted from here, so they cannot disagree.
 META = dict(name="Finna", system="Brand System", version="4.0", rev=0,
             date="",    # rev + date are DERIVED from REVISIONS — see the foot of this file
-            edition="The Worked Example · Blocks 1–6")
+            edition="At Home · Website foundations and navigation")
 
 ONE_RULE = ("Everything must read **an institution that explains itself** — a textbook, "
             "not a brochure. Serious, quiet, and willing to show its working. If it would "
@@ -635,6 +635,7 @@ FIGURES = [
 ]
 
 REVISIONS = [
+ ("REV 70","17 Dec 2026","Added the At Home header, desktop and mobile menus, footer and local full-width preview."),
  ("REV 69","17 Dec 2026","Added At Home website colours, fluid type, responsive spacing and pill actions. Existing app controls are separate."),
  ("REV 68","17 Dec 2026","Started Brand System 4.0 from 3.0 revision 67 for the redesign. The visual rules are unchanged."),
  ("REV 67","14 Dec 2026","Simplified For AI by keeping review checks in the project instructions."),
@@ -720,7 +721,7 @@ META["date"] = REVISIONS[0][1].upper()
 # component that has an entry here.
 # Exceptions to the shared component catalogue, also exported for AI consumers.
 USAGE_STATUS = [
-    ("At Home website", "Prototype", "Use website.css inside .sg for website colour, type, spacing and actions. Other rules below apply to the existing app."),
+    ("At Home website", "Prototype", "Use website.css inside .sg for At Home foundations, header and footer, and website.js for menus. Other rules below apply to the existing app."),
     ("Primary Gradient (--wash-hero)", "Approved", "Use on existing product screens only."),
     ("Boreal, Snowmelt and Fjord gradients", "Beta", "Examples for review only. Use the approved Primary Gradient for a hero."),
     ("Freya states", "Alpha", "Confirm before implementation. Her replacement logo is pending. Do not invent a mark or reuse an archived one."),
