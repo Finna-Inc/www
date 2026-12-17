@@ -96,6 +96,10 @@ document.addEventListener('click', event => {
     css = 'brand-v4/template-page.css'
     generated = '/* Standalone templates only. Generated from brand/prototype.html by build_ai.py. */\n'
     script, styles = generated + script, generated + styles + '\n'
+    # Keep centring immediate when the viewport crosses the mobile breakpoint.
+    # Only the press scale should animate. Leave the input prototype intact.
+    styles = styles.replace('.hero .watch{left:50%;right:auto;transform:translateX(-50%);',
+                            '.hero .watch{left:50%;right:auto;translate:-50% 0;')
     emit(css, styles)
     emit(js, script)
     website = (root / 'brand-v4/website.css').read_bytes()

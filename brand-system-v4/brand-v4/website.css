@@ -138,7 +138,7 @@
   .sg .sg-hero .sg-choices {margin-top:5vw;gap:0 6.7vw;justify-content:center}
   .sg .sg-hero :is(.sg-key,.sg-link) {font-size:clamp(14px,3.59vw,16px)}
   .sg .sg-hero .sg-key {min-height:48px;padding-inline:clamp(12px,5.5vw,25px)}
-  .sg .sg-hero .sg-watch {left:50%;right:auto;transform:translateX(-50%);bottom:5vw}
+  .sg .sg-hero .sg-watch {left:50%;right:auto;translate:-50% 0;bottom:5vw}
   .sg .sg-hero picture img {object-position:center center}
 }
 @media (min-width:481px) and (max-width:760px) {
@@ -779,7 +779,8 @@ body:has(.sg-film[open]) {overflow:hidden}
   .sg .sg-fields {grid-template-columns:minmax(0,1fr);gap:20px}
 }
 @media (prefers-reduced-motion:reduce) {
-  .sg .sg-form *,.sg .sg-form *::before,.sg .sg-form *::after {animation:none!important;transition:none!important}
+  .sg,.sg *,.sg *::before,.sg *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .sg :is(.sg-key,.sg-watch):active {transform:none}
 }
 @media (forced-colors:active) {
   .sg .sg-check input {appearance:auto;accent-color:auto;padding:0}

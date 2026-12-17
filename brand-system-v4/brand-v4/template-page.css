@@ -316,7 +316,7 @@ th:first-child{padding-left:0;background:var(--bg)}
  .hero .choices{margin-top:5vw;gap:6.7vw;justify-content:center;flex-wrap:nowrap}
  .hero .key,.hero .textlink{font-size:clamp(13px,3.59vw,16px)}
  .hero .key{min-height:48px;padding-inline:5.9vw}
- .hero .watch{left:50%;right:auto;transform:translateX(-50%);bottom:5vw}
+ .hero .watch{left:50%;right:auto;translate:-50% 0;bottom:5vw}
  .watch{min-height:50px;padding:7px 15px 7px 7px;gap:9px;font-size:13px}
  .play{width:36px;height:36px}
  .duo,.how,.feature,.founder,.title{grid-template-columns:minmax(0,1fr);gap:38px}

@@ -37,9 +37,7 @@
        withdrawn on 8 Sep. That page is still on disk and the Lab's bench 11 is where the
        candidate mark is worked on; only the door out of the bar is gone. */
 
-    /* "Live app" now opens the platform being built (Rose, 25 Sep 2026: leave the item alone,
-       shift its link to the platform work). It was app.finnafamilyoffice.com. */
-    { key: 'app',     label: 'Live app',     href: 'https://finna-inc.github.io/finna-family-office-app/', external: true }
+    { key: 'app',     label: 'Live app',     href: 'https://app.finnafamilyoffice.com/', external: true }
   ];
 
   var bar = document.querySelector('.fn-bar');
