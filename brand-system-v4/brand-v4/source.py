@@ -3,7 +3,7 @@
 # Claude skill are all emitted from here, so they cannot disagree.
 META = dict(name="Finna", system="Brand System", version="4.0", rev=0,
             date="",    # rev + date are DERIVED from REVISIONS — see the foot of this file
-            edition="At Home · Website foundations, layouts, components, visual identity and Freya")
+            edition="At Home · Website foundations, forms, layouts, components, visual identity, Freya and page templates")
 
 ONE_RULE = ("Everything must read **an institution that explains itself** — a textbook, "
             "not a brochure. Serious, quiet, and willing to show its working. If it would "
@@ -635,6 +635,8 @@ FIGURES = [
 ]
 
 REVISIONS = [
+ ("REV 76","17 Dec 2026","Added the 16 At Home page templates, responsive previews, page outlines and route-specific AI guidance."),
+ ("REV 75","17 Dec 2026","Added website inputs and forms, interactive validation and retry, selection controls and button states. Separated app references and corrected foundation sample layouts."),
  ("REV 74","17 Dec 2026","Added Freya’s Sea Glass portrait, listening gesture, scripted questions, source records and weekly briefing. Updated AI guidance for the website and existing app."),
  ("REV 73","17 Dec 2026","Added the At Home wordmark, ten website icons, responsive photo examples and team portraits. Separated website artwork from app references in the guide and AI instructions."),
  ("REV 72","17 Dec 2026","Added eight working website examples, including desk controls, disclosures, Learn feedback, plan comparison and the captioned film. Updated AI guidance."),
@@ -726,6 +728,8 @@ META["date"] = REVISIONS[0][1].upper()
 # Exceptions to the shared component catalogue, also exported for AI consumers.
 USAGE_STATUS = [
     ("At Home website", "Prototype", "Use website.css inside .sg for At Home foundations, navigation, footer, layouts, components, visual identity and Freya. See #identity for website artwork and #components for interactions. Use website.js for behaviour. Compare with brand/prototype.html. Other rules below apply to the existing app."),
+    ("At Home page templates", "Prototype", "Start at #templates. Match the complete page to the original at the same width. Use the guide components for implementation. Preview actions and sample records stay in the guide."),
+    ("At Home forms", "4.0 extension", "Use #forms with #buttons for fields, choices, validation and action states. The prototype contains no forms. Keep the demo script out of production."),
     ("Primary Gradient (--wash-hero)", "Approved", "Use on existing product screens only."),
     ("Boreal, Snowmelt and Fjord gradients", "Beta", "Examples for review only. Use the approved Primary Gradient for a hero."),
     ("At Home Freya", "Prototype", "Use the Sea Glass portrait and scripted Q&A at #freya. The sample household is illustrative."),

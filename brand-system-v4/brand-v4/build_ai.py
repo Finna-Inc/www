@@ -54,14 +54,34 @@ def build(root):
     system['revisions'] = [dict(rev=r, date=d, note=n) for r, d, n in source['REVISIONS']]
     system['implementationStatus'] = [dict(pattern=p, status=s, guidance=g) for p,s,g in source['USAGE_STATUS']]
     system['infoTips'] = dict(source['INFO_TIP_RULES'])
+    templates = runpy.run_path(str(folder / 'build_templates.py'))
+    pages, options = templates['build_templates'](root, tokens, rev, emit)
     system['website'] = {
-        'scope': 'At Home website only. Overrides app defaults for colours, type, spacing, actions, navigation, header, footer, layouts, components, visual identity and Freya.',
+        'templates': {
+            'example': '../brand/index.html#templates',
+            'scope': 'At Home website only. Full pages, scripted examples and simulated external links.',
+            'menuMaxWidthPx': 920, 'stackMaxWidthPx': 760,
+            'previewOnly': ['template-page.css', 'template-page.js', 'template-viewer.js'],
+            'pages': pages,
+        },
+        'scope': 'At Home website only. Overrides app defaults for colours, type, spacing, actions, navigation, header, footer, layouts, components, visual identity, Freya and page templates.',
         'selector': '.sg', 'theme': 'light', 'example': '../brand/index.html#foundations',
         'css': text('brand-v4/website.css'),
         'navigation': '../brand-v4/website.js', 'preview': '../brand/at-home.html',
         'guidance': guide.split('## At Home website foundations', 1)[1].split('## Implementation status', 1)[0].strip(),
         'prototype': '../brand/prototype.html', 'layouts': '../brand/index.html#layouts',
         'components': '../brand/index.html#components',
+        'forms': {
+            'example': '../brand/index.html#forms', 'actions': '../brand/index.html#buttons',
+            'status': '4.0 extension', 'scope': 'At Home website only',
+            'demoOnly': ['forms-demo.js', 'data-demo-state', 'sample waitlist'],
+            'selector': '.sg .sg-form', 'field': '.sg-field .sg-control',
+            'minHeightPx': {'desktop': 52, 'mobile': 48}, 'stackMaxWidthPx': 760,
+            'fieldStates': ['empty', 'hover', 'pressed', 'focus', 'filled', 'autofill', 'valid', 'invalid', 'read-only', 'disabled'],
+            'selectionStates': ['checked', 'unchecked', 'indeterminate', 'selected', 'unavailable'],
+            'actionStates': ['rest', 'hover', 'pressed', 'focus-visible', 'disabled', 'loading'],
+            'submission': ['validate', 'first invalid focus', 'single pending request', 'retain entries on failure', 'retry', 'confirmed success', 'reset']
+        },
         'freya': {
             'example': '../brand/index.html#freya', 'prototype': '../brand/prototype.html#/freya',
             'portrait': '../Assets/freya-sea-glass.webp', 'filmThumbnail': '../Assets/freya-small.webp',
@@ -78,6 +98,8 @@ def build(root):
     emit('brand-v4/system-data.js', prefix + 'window.FINNA_SOURCE = ' + dump(payload, 1) + ';\n')
 
     page = text('brand/index.html')
+    picker = '<select id="pt-page" aria-label="Page template">'
+    page = replace(re.escape(picker) + r'[\s\S]*?</select>', picker + options + '</select>', page)
     # Inline the original portrait for canvas pixel access when opening the HTML via file://.
     portrait = base64.b64encode((root / 'Assets/freya-sea-glass.webp').read_bytes()).decode('ascii')
     page, portraits = re.subn(r'(<img class="sg-character"[^>]*?src=")[^"]*"',
@@ -91,7 +113,7 @@ def build(root):
     page = replace(r'(?<=id="ai-version">)[^<]+', label, page)
     page = replace(r'(?<=id="ai-edition">)[^<]+', date, page)
     hashes = {}
-    for name in ('tokens.css', 'system-data.js', 'website.css', 'website.js', 'components.css', 'components.js'):
+    for name in ('tokens.css', 'system-data.js', 'website.css', 'website.js', 'forms-demo.js', 'template-viewer.js', 'components.css', 'components.js'):
         path = 'brand-v4/' + name
         content = out[path] if path in out else text(path).encode('utf-8')
         digest = hashlib.sha256(content).hexdigest()[:12]
@@ -134,6 +156,8 @@ def build(root):
     resources = {
         'version': 'brand-v4/version.json', 'guide': 'brand-v4/FINNA-STYLE-GUIDE.md',
         'prototype': 'brand/prototype.html', 'layouts': 'brand/index.html#layouts',
+        'websiteTemplates': 'brand/index.html#templates',
+        'websiteForms': 'brand/index.html#forms', 'websiteActions': 'brand/index.html#buttons',
         'websiteFreya': 'brand/index.html#freya', 'freyaPortrait': 'Assets/freya-sea-glass.webp',
         'websiteIdentity': 'brand/index.html#identity',
         'websiteArtwork': 'brand-v4/website-identity.json',
@@ -174,7 +198,7 @@ def build(root):
                  'Assets/at-home-film-1.jpg',
                  'Assets/at-home-film-2.jpg',
                  'Assets/at-home-film-3.jpg',
-                 'brand-v4/website.js', 'Assets/at-home-wordmark.svg',
+                 'brand-v4/website.js', 'brand-v4/forms-demo.js', 'brand-v4/template-viewer.js', 'Assets/at-home-wordmark.svg',
                  'brand-v4/website.css', 'Assets/at-home-wide.webp', 'Assets/at-home-mobile.webp',
                  'Assets/freya-sea-glass.webp', 'Assets/freya-small.webp', 'Assets/holiday-bells.wav', 'apple-touch-icon.png', 'brand-v4/favicon.svg', 'brand-v4/icons.json',
                  'brand-v4/components.css', 'brand-v4/components.js', 'brand-v4/source.py',
@@ -190,7 +214,7 @@ def build(root):
         f'Finna Brand System · {label} · {date}\n\n'
         'Open brand/index.html in your browser. The guide works offline.\n'
         'Give your AI brand-v4/brand-system.json and brand-v4/FINNA-STYLE-GUIDE.md.\n'
-        'For At Home open brand/prototype.html. See brand/index.html#layouts, brand/index.html#components, brand/index.html#identity, brand/index.html#freya and the header and footer preview in brand/at-home.html. Use chrome/fonts.css and brand-v4/tokens.css, website.css and website.js.\n'
+        'For complete At Home pages start at brand/index.html#templates or brand/templates/index.html. Compare with brand/prototype.html. See brand/index.html#forms, brand/index.html#layouts, brand/index.html#components, brand/index.html#identity, brand/index.html#freya and the header and footer preview in brand/at-home.html. Use chrome/fonts.css and brand-v4/tokens.css, website.css and website.js.\n'
         'For existing product work use brand-v4/tokens.css, components.css and components.js.\n'
         'Use the local files together. The link to version 3.0 needs internet access.\n\n'
         'Project instructions\n\n' + prompt + '\n'
@@ -213,5 +237,6 @@ if __name__ == '__main__':
         if not path.exists() or path.read_bytes() != content:
             if args.check:
                 raise SystemExit('Rebuild needed for ' + name)
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(content)
             print('Updated', name)

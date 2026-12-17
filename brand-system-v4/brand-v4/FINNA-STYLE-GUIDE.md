@@ -1,6 +1,6 @@
 # The Finna Brand System 4.0 — implementation guide for ChatGPT, Codex and Claude
 
-<!-- Finna Brand System · Rev 74 · 17 DEC 2026. -->
+<!-- Finna Brand System · Rev 76 · 17 DEC 2026. -->
 
 Finna is a family-office platform for households: one view of everything owned, owed,
 insured and inherited, with a chief of staff called Freya and a Learn system that opens
@@ -31,6 +31,28 @@ For website work use [Website foundations](../brand/index.html#foundations) and 
 - [Type](../brand/index.html#type). Lexend Variable 500 for .sg-h1, .sg-h2, .sg-h3 and actions. Use 400 for .sg-copy and .sg-label. The hero uses dedicated .sg-hero rules including its line breaks.
 - [Spacing](../brand/index.html#spacing). Use .sg-wrap, .sg-pad and .sg-duo. The content limit is 1,500 px. At 760 px and below switch to one column and 5.13vw side margins. Keep the hero full bleed.
 - [Actions](../brand/index.html#buttons). Use .sg-choices with .sg-key and .sg-link, .sg-key.sg-inverse on dark and .sg-key.sg-compact in navigation. Use .sg-watch for film playback. Use links for navigation and buttons for actions. The guide demonstrates states without opening destinations.
+
+### Website inputs, actions and forms
+
+Use [Buttons](../brand/index.html#buttons) for prototype actions and [Inputs and forms](../brand/index.html#forms) for their 4.0 extension. The At Home prototype contains no input forms. The waitlist uses existing Finna field types to demonstrate this extension. The app controls, app patterns and app example below apply to the existing product only.
+
+- Load website.css after tokens.css. Put .sg-form inside .sg. Use .sg-fields for the grid, .sg-field for a labelled group, .sg-control for a native input, textarea or select and .sg-check for checkboxes, switches and radio buttons. Use .sg-range for a labelled slider with a visible output. Use native types and correct autocomplete values on real forms.
+- Use Lexend 16 px for input text, 15 px medium labels and 14 px help. Use a white background, 1 px edge, 14 px corners, 16 px side padding and minimum height 52 px. At 760 px and below stack fields in one column and use 48 px controls. Maintain the light website palette in either guide theme.
+- Keep labels visible. Use placeholders only as examples. Associate instructions and errors with aria-describedby. Keep read-only entries selectable. Disable unavailable controls with native disabled. Use fieldset and legend for groups. Expose mixed selection through indeterminate. Label icon buttons, make clear-search restore focus and support arrow keys for radio groups and sliders.
+- Follow the 56 px forest pill, 46 px compact pill and mobile sizes in website.css. Use .sg-inverse on dark and .sg-link for the secondary action. Reserve .sg-remove for destructive actions. Use .sg-icon-key for icon-only actions with a 44 px target. Use aria-pressed only for toggle buttons. Preserve 3 px keyboard focus rings with 4 px clearance. Respect reduced motion.
+- Check empty, hover, press, keyboard focus, populated, autofill, valid, invalid, selected, mixed, read-only and disabled states as applicable. Show specific text alongside an invalid field, use aria-invalid, --warning for the edge and --warning-dark for text. On submit focus the first invalid entry and clear resolved errors. Use the actual field constraints and validate again on the server.
+- Handle submission once. Expose progress with aria-busy and a live status message. Keep the button width stable with .sg-busy-label and block repeat submissions. Preserve values after failure. Focus the retry notice or success confirmation and announce the result. Show success only after confirmation.
+- The waitlist example is local and simulated. Exclude forms-demo.js, data-demo-state, example details and failure switches from real sites. Replace the demo with actual service behaviour. Never send the sample details.
+
+### Website page templates
+
+Start with [Page templates](../brand/index.html#templates) for a whole At Home page. Choose a page, then open it at the same width as the [Lexend prototype](../brand/prototype.html). Full width fills the available space. Tablet uses 820 px and Phone uses 390 px where they fit. To check a narrower width, resize the standalone page. All three views render at natural size.
+
+- Find the exact file and source route in `designSystem.website.templates.pages` in [brand-system.json](brand-system.json). Resolve its links relative to brand-v4/. Each entry lists the visible page heading and section order. Use the template for composition, copy, image crops, interactions and responsive order. The short header and footer example omits the middle of the homepage.
+- [Home](../brand/templates/index.html) combines the opening photo, statement, Freya, desks, steps, security and closing. [Office](../brand/templates/office.html) uses the desk chooser. Each [desk page](../brand/templates/records.html) starts with the same five links, with one current desk. Preserve the distinctive page content and the matching record for each desk.
+- [Freya](../brand/templates/freya.html) opens directly on the conversation. [Learn](../brand/templates/learn.html), [Plans](../brand/templates/plans.html) and [Resources](../brand/templates/resources.html) share a photo opening and use different interactive content below. Follow the individual outline for every route, including the text-led introductions on Help, Contact and How it works.
+- All pages keep the light website palette, shared sticky header and closing photo before the footer. The header switches at 920 px. Check the content either side of 760 px and preserve the original source order. Also test at 1440, 820, 390 and 320 px.
+- The standalone HTML, template-page.css and template-page.js are generated references. The page viewer belongs to the guide. For implementation use the .sg examples with website.css and website.js. Never combine both sets of handlers or import template-page.css into the app. Preserve reviewed destinations, replace simulated actions with approved routing and confirm legal copy before release. Leave the sample records and scripted answers in the examples.
 
 ### Website layouts
 
