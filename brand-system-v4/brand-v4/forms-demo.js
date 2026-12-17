@@ -159,11 +159,19 @@
   all.addEventListener('change',()=>{for(const topic of topics) topic.checked=all.checked;sync()});
   topics.forEach(topic=>topic.addEventListener('change',sync));
   sync();
-  const range = find('#sg-share');
-  range.addEventListener('input',()=>{
-    find('output[for=sg-share]').value=range.value+'%';
-    range.setAttribute('aria-valuetext',range.value+' percent');
-  });
+  for (const range of section.querySelectorAll('.sg-range')) {
+    const output = find('output[for="'+range.id+'"]');
+    function updateRange() {
+      const min = Number(range.min || 0);
+      const span = Number(range.max || 100) - min;
+      const progress = span > 0 ? (range.valueAsNumber - min) / span * 100 : 0;
+      range.style.setProperty('--sg-progress',progress+'%');
+      if (output) output.value = range.value+'%';
+      range.setAttribute('aria-valuetext',range.value+' percent');
+    }
+    range.addEventListener('input',updateRange);
+    updateRange();
+  }
   const views = section.querySelectorAll('.fd-toggle-set button');
   views.forEach(view=>view.addEventListener('click',()=>{
     for(const button of views) button.setAttribute('aria-pressed',String(view===button));

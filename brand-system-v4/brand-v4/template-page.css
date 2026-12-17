@@ -10,7 +10,6 @@ a,button,summary{color:inherit;font:inherit;letter-spacing:inherit;cursor:pointe
 a{text-decoration:none}
 button,summary{background:none;border:0;padding:0;text-align:left}
 summary{list-style:none}summary::-webkit-details-marker{display:none}
-button:focus-visible,summary:focus-visible,a:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid var(--primary-pressed);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}
 main:focus{outline:none}
 ::selection{background:var(--primary-24);color:var(--ink)}
 h1,h2,h3,.total strong{font-weight:500;line-height:1.05;letter-spacing:-.052em;text-wrap:balance}
@@ -177,7 +176,7 @@ header{position:sticky;top:0;z-index:50;background:var(--bg);box-shadow:0 1px 0 
 .closing .wrap{padding-block:80px}
 .closing h2{max-width:11em;font-size:clamp(48px,4.65vw,80px)}
 .closing p{color:inherit;max-width:min(36vw,37ch)}
-.closing .key:focus-visible{outline-color:var(--bg)}
+.closing .key,.closing .textlink{color-scheme:dark}
 footer{padding:80px 0 38px}
 .columns{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:24px}
 .columns h3{font-size:17px;margin-bottom:16px;letter-spacing:-.02em}

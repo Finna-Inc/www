@@ -98,6 +98,7 @@ def build(root):
         },
         'scope': 'At Home website only. Reference for colours, type, spacing, actions, navigation, header, footer, layouts, components, visual identity, Freya and page templates.',
         'selector': '.sg', 'theme': 'light', 'example': '../brand/index.html#foundations',
+        'focus': 'Use native browser focus indicators. Keep keyboard focus visible and retain validation borders. Do not layer custom rings or shadows.',
         'css': css,
         'stylesheets': ['../chrome/fonts.css', 'tokens.css', 'website.css'],
         'colours': palette,
@@ -119,6 +120,11 @@ def build(root):
             'selector': '.sg .sg-form', 'field': '.sg-field .sg-control',
             'minHeightPx': {'desktop': 52, 'mobile': 48}, 'stackMaxWidthPx': 760,
             'fieldStates': ['empty', 'hover', 'pressed', 'focus', 'filled', 'autofill', 'valid', 'invalid', 'read-only', 'disabled'],
+            'select': {'selector': 'select.sg-control', 'native': True, 'picker': 'base-select where supported',
+                       'minOptionHeightPx': 44, 'hover': '--primary-6', 'selected': '--primary-12 and checkmark'},
+            'range': {'selector': '.sg-range', 'inputHeightPx': 44, 'thumbPx': 20, 'trackPx': 6,
+                      'progress': 'Set --sg-progress as a percentage on initial render and on input. Keep the output in sync.'},
+            'date': {'native': True, 'calendarTargetPx': 44},
             'selectionStates': ['checked', 'unchecked', 'indeterminate', 'selected', 'unavailable'],
             'actionStates': ['rest', 'hover', 'pressed', 'focus-visible', 'disabled', 'loading'],
             'submission': ['validate', 'first invalid focus', 'single pending request', 'retain entries on failure', 'retry', 'confirmed success', 'reset']
@@ -139,7 +145,7 @@ def build(root):
     emit('brand-v4/system-data.js', prefix + 'window.FINNA_SOURCE = ' + dump(payload, 1) + ';\n')
 
     page = text('brand/index.html')
-    picker = '<select id="pt-page" aria-label="Page template">'
+    picker = '<select id="pt-page" class="sg-picker" aria-label="Page template" data-lenis-prevent>'
     page = replace(re.escape(picker) + r'[\s\S]*?</select>', picker + options + '</select>', page)
     # Inline the original portrait for canvas pixel access when opening the HTML via file://.
     portrait = base64.b64encode((root / 'Assets/freya-sea-glass.webp').read_bytes()).decode('ascii')

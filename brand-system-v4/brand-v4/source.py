@@ -6,6 +6,9 @@ META = dict(name="Finna", system="Brand System", version="4.0", rev=0,
             edition="At Home · Website foundations, forms, layouts, components, visual identity, Freya, page templates and motion")
 
 REVISIONS = [
+ ("REV 80","17 Dec 2026","Restored browser focus indicators across At Home forms, actions and page templates."),
+ ("REV 79","17 Dec 2026","Aligned template menus, disclosures, date and amount fields, sliders and small-screen spacing samples."),
+ ("REV 78","17 Dec 2026","Refined website form dropdowns with a Finna chevron, roomy options, a checked selection, keyboard focus and a native fallback."),
  ("REV 77","17 Dec 2026","Separated artwork grids from text samples, fixed swatch contrast and spacing measurements, added motion examples and retired the app guidance from the At Home guide and AI exports."),
  ("REV 76","17 Dec 2026","Added the 16 At Home page templates, responsive previews, page outlines and route-specific AI guidance."),
  ("REV 75","17 Dec 2026","Added website inputs and forms, interactive validation and retry, selection controls and button states. Separated app references and corrected foundation sample layouts."),

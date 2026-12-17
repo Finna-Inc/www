@@ -66,12 +66,10 @@
 .sg .sg-key.sg-compact {min-height:46px;font-size:15px;padding:12px 22px}
 .sg .sg-link {display:inline-block;color:var(--forest);padding:12px 0;line-height:1.4;text-align:left;
   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em;transition:color var(--t-state);overflow-wrap:anywhere}
-.sg :is(.sg-key,.sg-link,.sg-watch):focus-visible {outline:3px solid var(--forest);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}
 .sg .sg-key:is(:hover,:focus-visible,:active), .sg .sg-watch:is(:hover,:focus-visible) .sg-play {background:var(--bg-dark)}
 .sg :is(.sg-key,.sg-watch):active {transform:scale(.98)}
-.sg .sg-key.sg-inverse {background:var(--bg);color:var(--ink)}
+.sg .sg-key.sg-inverse {background:var(--bg);color:var(--ink);color-scheme:dark}
 .sg .sg-key.sg-inverse:is(:hover,:focus-visible) {background:var(--primary-12);color:var(--forest)}
-.sg .sg-inverse:focus-visible {outline-color:var(--white)}
 .sg .sg-link:is(:hover,:focus-visible) {color:var(--forest);text-decoration-thickness:2px}
 .sg .sg-watch {gap:var(--space-3);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);
   color:var(--ink);background:var(--bg);white-space:nowrap;font-size:14px;box-shadow:0 var(--space-1) var(--space-4) rgb(13 35 27/.08)}
@@ -178,9 +176,6 @@
 .sg :is(.sg-header,.sg-footer) :is(a,summary) {
   cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
-.sg :is(.sg-header,.sg-footer) :is(a,summary):focus-visible {
-  outline:3px solid var(--forest);outline-offset:4px;box-shadow:0 0 0 4px var(--bg);
-}
 .sg .sg-bar, .sg .sg-desktop, .sg .sg-account, .sg .sg-header summary {
   display:flex;align-items:center;
 }
@@ -271,9 +266,7 @@
   position:fixed;top:-200px;left:var(--space-4);z-index:101;padding:var(--space-4);
   background:var(--bg);color:inherit;text-decoration:none;
 }
-.sg .sg-skip:focus {
-  top:10px;outline:3px solid var(--forest);outline-offset:4px;box-shadow:0 0 0 4px var(--bg);
-}
+.sg .sg-skip:focus {top:10px}
 .sg #site-content:focus {outline:none}
 .sg[data-sg-preview] {background:var(--bg)}
 
@@ -306,7 +299,6 @@
 .sg .sg-video img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .sg .sg-video .sg-label {display:block;margin:16px 0 6px}
 .sg .sg-video:hover .sg-h3 {text-decoration:underline;text-underline-offset:5px}
-.sg .sg-video:focus-visible {outline:3px solid var(--forest);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}
 .sg .sg-triptych + .sg-link {margin-top:22px}
 
 .sg .sg-closing {
@@ -356,9 +348,6 @@
 }
 .sg-ui summary {list-style:none}
 .sg-ui summary::-webkit-details-marker {display:none}
-.sg-ui :is(button,summary,a,[tabindex="0"]):focus-visible,.sg .sg-film :focus-visible {
-  outline:3px solid var(--forest);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)
-}
 .sg-ui :is(b,strong) {font-weight:500}
 .sg-ui small,.sg .sg-dateline {font-size:var(--text-label);letter-spacing:-.01em;line-height:1.45;color:var(--text)}
 .sg .sg-icon {width:24px;height:24px;flex-shrink:0;vertical-align:middle;transition:transform var(--t-move) var(--ease)}
@@ -684,12 +673,100 @@ body:has(.sg-film[open]) {overflow:hidden}
 }
 .sg .sg-control::placeholder {color:var(--text-secondary);opacity:1}
 .sg textarea.sg-control {resize:vertical;min-height:128px}
-.sg select.sg-control {appearance:auto;cursor:pointer;padding-right:10px}
+/* Keep date editing, locale, keyboard stepping and the system calendar. */
+.sg input.sg-control[type=number] {appearance:textfield;font-variant-numeric:tabular-nums}
+.sg input.sg-control[type=number]::-webkit-inner-spin-button,
+.sg input.sg-control[type=number]::-webkit-outer-spin-button {appearance:none;margin:0}
+.sg input.sg-control[type=date] {
+  height:var(--control-height);padding-block:0;padding-inline-end:4px;
+  font-variant-numeric:tabular-nums
+}
+.sg input.sg-control[type=date]::-webkit-datetime-edit {padding:0}
+.sg input.sg-control[type=date]::-webkit-calendar-picker-indicator {
+  box-sizing:border-box;width:44px;height:44px;margin:0;padding:0;cursor:pointer;
+  border-radius:50%;opacity:1;background-position:center;background-repeat:no-repeat;background-size:20px
+}
+@media (forced-colors:none) {
+  .sg input.sg-control[type=date]::-webkit-calendar-picker-indicator {
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23184537' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.1M8 17h1m3 0h1'/%3E%3C/svg%3E")
+  }
+  .sg input.sg-control[type=date]:enabled::-webkit-calendar-picker-indicator:hover {background-color:var(--primary-12)}
+}
+.sg input.sg-control[type=date]:disabled::-webkit-calendar-picker-indicator {cursor:not-allowed;opacity:.5}
+/* Keep the select as the form control. Browsers without a stylable picker
+   use their native menu, including assistive input and platform shortcuts. */
+.sg select.sg-control {
+  appearance:auto;cursor:pointer;padding-inline:var(--space-4);
+  text-overflow:ellipsis;white-space:nowrap
+}
+.sg select.sg-control:required:invalid {color:var(--text-secondary)}
+@supports (appearance:base-select) and selector(select::picker(select)) {
+  :is(.sg select.sg-control,select.sg-picker),:is(.sg select.sg-control,select.sg-picker)::picker(select) {appearance:base-select}
+  :is(.sg select.sg-control,select.sg-picker) {
+    display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)
+  }
+  :is(.sg select.sg-control,select.sg-picker)::picker-icon {
+    content:"";width:20px;height:20px;flex:none;background:var(--forest);
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;
+    transition:transform var(--t-move) var(--ease)
+  }
+  :is(.sg select.sg-control,select.sg-picker):open::picker-icon {transform:rotate(-180deg)}
+  :is(.sg select.sg-control,select.sg-picker):disabled::picker-icon {background:currentColor}
+  :is(.sg select.sg-control,select.sg-picker):open:not([aria-invalid=true]) {
+    background:var(--bg);border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)
+  }
+  :is(.sg select.sg-control,select.sg-picker)::picker(select) {
+    box-sizing:border-box;inline-size:anchor-size(width);margin-block:10px;
+    position-try-order:normal;
+    /* Six complete rows plus padding and border. */
+    max-block-size:min(278px,45dvh);overflow-y:auto;overscroll-behavior:contain;
+    padding:6px;border:1px solid var(--primary-24);border-radius:var(--r-card);
+    background:var(--bg);color:var(--text);color-scheme:inherit;
+    box-shadow:0 12px 32px rgb(13 35 27 / .12),0 2px 6px rgb(13 35 27 / .05);
+    scrollbar-width:thin;scrollbar-color:var(--primary-48) transparent;
+    font:400 16px/1.5 var(--font);letter-spacing:-.02em
+  }
+  select.sg-picker optgroup {
+    padding:6px 0 0;color:var(--mut);font:500 13px/1.5 var(--font);letter-spacing:0
+  }
+  select.sg-picker optgroup+optgroup {margin-top:6px;border-top:1px solid var(--line);padding-top:10px}
+  select.sg-picker optgroup option:first-child {margin-top:6px}
+  :is(.sg select.sg-control,select.sg-picker) option {
+    display:flex;align-items:center;gap:var(--space-3);min-block-size:44px;
+    padding:10px;border-radius:var(--space-2);background:var(--bg);color:var(--text);
+    font:400 16px/1.5 var(--font);letter-spacing:-.02em;cursor:pointer;white-space:normal;
+    transition:background-color var(--t-state),color var(--t-state)
+  }
+  :is(.sg select.sg-control,select.sg-picker) option[hidden] {display:none}
+  :is(.sg select.sg-control,select.sg-picker) option::checkmark {display:none}
+  :is(.sg select.sg-control,select.sg-picker) option:enabled:hover {background:var(--primary-6);color:var(--forest)}
+  :is(.sg select.sg-control,select.sg-picker) option:checked {
+    background:var(--primary-12);color:var(--forest);font-weight:500
+  }
+  :is(.sg select.sg-control,select.sg-picker) option:checked::after {
+    content:"";margin-inline-start:auto;width:20px;height:20px;flex:none;background:currentColor;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4 10-10'/%3E%3C/svg%3E") center/contain no-repeat
+  }
+  :is(.sg select.sg-control,select.sg-picker) option:focus-visible {outline:2px solid var(--forest);outline-offset:-2px}
+  :is(.sg select.sg-control,select.sg-picker) option:enabled:active {background:var(--primary-24)}
+  :is(.sg select.sg-control,select.sg-picker) option:disabled {color:var(--text-tertiary);cursor:not-allowed}
+  @media (prefers-reduced-motion:reduce) {
+    :is(.sg select.sg-control,select.sg-picker)::picker-icon {transition:none}
+  }
+  @media (forced-colors:active) {
+    :is(.sg select.sg-control,select.sg-picker)::picker-icon,:is(.sg select.sg-control,select.sg-picker) option:checked::after {
+      forced-color-adjust:none;background:ButtonText
+    }
+    :is(.sg select.sg-control,select.sg-picker)::picker(select) {border-color:ButtonText}
+  }
+}
 .sg .sg-control:is(:hover,[data-demo-state=hover]):not(:disabled) {border-color:var(--forest);background-color:var(--primary-6)}
 .sg .sg-control:is(:active,[data-demo-state=pressed]):not(:disabled) {border-color:var(--bg-dark);background-color:var(--primary-12)}
-.sg .sg-control:is(:focus,[data-demo-state=focus]) {border-color:var(--forest);background:var(--bg)}
-.sg .sg-form :is(.sg-control:focus,[data-demo-state=focus],input:focus-visible,button:focus-visible,.sg-form-result:focus-visible) {
-  outline:3px solid var(--forest);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)
+/* Live controls use the browser's own focus indicator. Only the static
+   examples need to depict focus without moving it away from the visitor. */
+.sg .sg-form [data-demo-state=focus] {
+  outline:auto 1px;
+  outline-color:-webkit-focus-ring-color
 }
 .sg .sg-form :is(input,textarea,select,button,.sg-form-result) {scroll-margin-block:40px 48px}
 .sg .sg-control:is([readonly],[data-demo-state=readonly]) {background:var(--primary-6);color:var(--text);border-color:var(--primary-24)}
@@ -737,6 +814,33 @@ body:has(.sg-film[open]) {overflow:hidden}
 .sg .sg-check input[aria-invalid=true] {border-color:var(--warning);box-shadow:inset 0 0 0 1px var(--warning)}
 .sg .sg-range {display:block;width:100%;height:44px;accent-color:var(--forest);cursor:pointer;margin:0}
 .sg .sg-range:disabled {cursor:not-allowed}
+/* Native range semantics, with a value-driven track and a 44px input area.
+   Unsupported engines and high contrast mode keep the platform control. */
+@media (forced-colors:none) {
+  @supports selector(input::-webkit-slider-thumb) or selector(input::-moz-range-thumb) {
+    .sg .sg-range {
+      --rail:var(--primary-24);--fill:var(--forest);--halo:transparent;
+      --track:linear-gradient(to right,var(--fill) var(--sg-progress,0%),var(--rail) var(--sg-progress,0%));
+      appearance:none;border:0;border-radius:var(--r-card);padding:0;background:transparent
+    }
+    .sg .sg-range:enabled:is(:hover,:focus-visible) {--halo:var(--primary-12)}
+    .sg .sg-range:enabled:active {--halo:var(--primary-24);--fill:var(--bg-dark)}
+    .sg .sg-range:disabled {--rail:var(--border);--fill:var(--text-tertiary)}
+    .sg .sg-range::-webkit-slider-runnable-track {height:6px;border-radius:var(--r-pill);background:var(--track);border:0}
+    .sg .sg-range::-moz-range-track {height:6px;border-radius:var(--r-pill);background:var(--track);border:0}
+    .sg .sg-range::-moz-range-progress {background:none}
+    .sg .sg-range::-webkit-slider-thumb {
+      appearance:none;box-sizing:border-box;width:20px;height:20px;margin-top:-7px;
+      border-radius:50%;border:2px solid var(--bg);background:var(--fill);
+      box-shadow:0 0 0 1px var(--fill),0 0 0 5px var(--halo)
+    }
+    .sg .sg-range::-moz-range-thumb {
+      box-sizing:border-box;width:20px;height:20px;
+      border-radius:50%;border:2px solid var(--bg);background:var(--fill);
+      box-shadow:0 0 0 1px var(--fill),0 0 0 5px var(--halo)
+    }
+  }
+}
 .sg .sg-search {display:flex;align-items:center;position:relative}
 .sg .sg-search .sg-control {padding-right:56px;appearance:none}
 .sg .sg-search input::-webkit-search-cancel-button {appearance:none}
@@ -744,6 +848,8 @@ body:has(.sg-film[open]) {overflow:hidden}
   padding:0;margin:0;border:0;border-radius:50%;color:var(--forest);background:var(--primary-6);cursor:pointer;
   transition:background var(--t-state),transform var(--t-state)}
 .sg .sg-search .sg-icon-key {position:absolute;right:4px}
+.sg .sg-search .sg-icon-key:where(:not(:hover,:focus-visible,:active)) {background:transparent}
+.sg .sg-search .sg-icon-key svg {width:20px;height:20px}
 .sg .sg-icon-key svg {display:block;width:24px;height:24px}
 .sg .sg-icon-key:is(:hover,:focus-visible,[data-demo-state=hover],[data-demo-state=focus]) {background:var(--primary-12)}
 .sg .sg-icon-key:is(:active,[data-demo-state=pressed]) {background:var(--primary-24);transform:scale(.98)}
@@ -755,7 +861,6 @@ body:has(.sg-film[open]) {overflow:hidden}
 .sg .sg-link:is([data-demo-state=hover],[data-demo-state=focus],[data-demo-state=pressed]) {text-decoration-thickness:2px}
 .sg .sg-link:is(:active,[data-demo-state=pressed]) {color:var(--bg-dark)}
 .sg .sg-key[data-demo-state=pressed] {transform:scale(.98)}
-.sg .sg-form .sg-key.sg-inverse:is(:focus-visible,[data-demo-state=focus]) {outline-color:var(--white);box-shadow:0 0 0 4px var(--bg-dark)}
 .sg :is(.sg-key,.sg-link,.sg-icon-key,.sg-watch,.sg-option):is(:disabled,[aria-disabled=true],[data-demo-state=disabled]) {
   background:var(--bg-sunken);color:var(--text-secondary);box-shadow:none;transform:none;cursor:not-allowed;opacity:1
 }

@@ -1,6 +1,6 @@
 # The Finna Brand System 4.0 — implementation guide for ChatGPT, Codex and Claude
 
-<!-- Finna Brand System · Rev 77 · 17 DEC 2026. -->
+<!-- Finna Brand System · Rev 80 · 17 DEC 2026. -->
 
 ## Start here
 
@@ -25,8 +25,11 @@ Use [Buttons](../brand/index.html#buttons) for prototype actions and [Inputs and
 
 - Load website.css after tokens.css. Put .sg-form inside .sg. Use .sg-fields for the grid, .sg-field for a labelled group, .sg-control for a native input, textarea or select and .sg-check for checkboxes, switches and radio buttons. Use .sg-range for a labelled slider with a visible output. Use native types and correct autocomplete values on real forms.
 - Use Lexend 16 px for input text, 15 px medium labels and 14 px help. Use a white background, 1 px edge, 14 px corners, 16 px side padding and minimum height 52 px. At 760 px and below stack fields in one column and use 48 px controls. Maintain the light website palette in either guide theme.
+- For a dropdown, use a labelled native select.sg-control. Keep the empty prompt in the field and the real choices in the menu. Where supported, use the website picker with a 10 px gap, 14 px corners, 44 px rows and the same Lexend type as the field. Hover uses --primary-6. A checkmark and --primary-12 distinguish the selection from keyboard focus. Keep scrolling inside the open menu. The guide uses data-lenis-prevent on the select so smooth page scrolling leaves menu input alone. Preserve the platform picker elsewhere.
+- Keep date and number inputs native. Use the calendar icon with a 44 px target and retain the system date picker. For amounts, use decimal input, tabular figures and keyboard stepping without small spinner arrows.
+- For .sg-range, keep a 44 px input area, 6 px track and 20 px thumb. Set --sg-progress to the value's percentage of its range on first render and on input. Update the visible output and accessible value at the same time. Keep native controls in high contrast mode.
 - Keep labels visible. Use placeholders only as examples. Associate instructions and errors with aria-describedby. Keep read-only entries selectable. Disable unavailable controls with native disabled. Use fieldset and legend for groups. Expose mixed selection through indeterminate. Label icon buttons, make clear-search restore focus and support arrow keys for radio groups and sliders.
-- Follow the 56 px forest pill, 46 px compact pill and mobile sizes in website.css. Use .sg-inverse on dark and .sg-link for the secondary action. Reserve .sg-remove for destructive actions. Use .sg-icon-key for icon-only actions with a 44 px target. Use aria-pressed only for toggle buttons. Preserve 3 px keyboard focus rings with 4 px clearance. Respect reduced motion.
+- Follow the 56 px forest pill, 46 px compact pill and mobile sizes in website.css. Use .sg-inverse on dark and .sg-link for the secondary action. Reserve .sg-remove for destructive actions. Use .sg-icon-key for icon-only actions with a 44 px target. Use aria-pressed only for toggle buttons. Keep the browser’s native focus indicator on fields, buttons, links and disclosures. Preserve keyboard focus visibility and validation borders. Avoid extra focus outlines, offsets and shadow rings. Respect reduced motion.
 - Check empty, hover, press, keyboard focus, populated, autofill, valid, invalid, selected, mixed, read-only and disabled states as applicable. Show specific text alongside an invalid field, use aria-invalid, --warning for the edge and --warning-dark for text. On submit focus the first invalid entry and clear resolved errors. Use the actual field constraints and validate again on the server.
 - Handle submission once. Expose progress with aria-busy and a live status message. Keep the button width stable with .sg-busy-label and block repeat submissions. Preserve values after failure. Focus the retry notice or success confirmation and announce the result. Show success only after confirmation.
 - The waitlist example is local and simulated. Exclude forms-demo.js, data-demo-state, example details and failure switches from real sites. Replace the demo with actual service behaviour. Never send the sample details.

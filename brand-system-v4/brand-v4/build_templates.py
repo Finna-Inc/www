@@ -100,6 +100,14 @@ document.addEventListener('click', event => {
     # Only the press scale should animate. Leave the input prototype intact.
     styles = styles.replace('.hero .watch{left:50%;right:auto;transform:translateX(-50%);',
                             '.hero .watch{left:50%;right:auto;translate:-50% 0;')
+    # Keep the prototype intact. The website uses the browser's own focus indicator.
+    styles = styles.replace(
+        'button:focus-visible,summary:focus-visible,a:focus-visible,[tabindex="0"]:focus-visible'
+        '{outline:3px solid var(--primary-pressed);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}\n', '')
+    styles = styles.replace('.closing .key:focus-visible{outline-color:var(--bg)}',
+                            '.closing .key,.closing .textlink{color-scheme:dark}')
+    if 'box-shadow:0 0 0 4px var(--bg)' in styles:
+        raise ValueError('Check prototype focus styles before rebuilding the website templates')
     emit(css, styles)
     emit(js, script)
     website = (root / 'brand-v4/website.css').read_bytes()

@@ -10,7 +10,7 @@
 
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../chrome/fonts.css">
-<link rel="stylesheet" href="../brand-v4/tokens.css?v=bdbb6f431fc6">
+<link rel="stylesheet" href="../brand-v4/tokens.css?v=8745eea4b055">
 <link rel="stylesheet" href="../chrome/nav.css?v=b29cd550dd16">
 <link rel="stylesheet" href="../vendor/lenis.css">
 <style>/* ── brand/build/finna-ds.css ─────────────────────────────────────────────────
@@ -457,7 +457,7 @@ body .holiday-flight[hidden],body .winter-moon[hidden]{display:none}
 <meta property="og:site_name" content="Finna">
 <meta name="twitter:title" content="Finna Brand System 4.0">
 <meta name="twitter:description" content="Finna Brand System 4.0 for the At Home website. Explore the Lexend prototype, page templates, components and AI instructions.">
-<link rel="stylesheet" href="../brand-v4/website.css?v=c48d3c220974">
+<link rel="stylesheet" href="../brand-v4/website.css?v=c7635cb54298">
 <style>
 
 /* Identity contact sheets. The site assets themselves are shown at CSS pixel size. */
@@ -517,6 +517,7 @@ body .holiday-flight[hidden],body .winter-moon[hidden]{display:none}
 #forms .fd-placeholder {color:var(--text-secondary)}
 #forms .fd-choice-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
 #forms .fd-choice-grid output {float:right;color:var(--forest);font-variant-numeric:tabular-nums}
+#forms .fd-choice-grid label:has(+.sg-range:disabled) {color:var(--text-secondary)}
 #forms .fd-toggle-set .sg-option {margin:0;text-align:center;min-height:52px;cursor:pointer;font:500 16px/1.35 var(--font);letter-spacing:-.02em;color:var(--ink);border-color:var(--field-edge)}
 #forms .fd-toggle-set .sg-option:not(:disabled):hover {border-color:var(--forest);background-color:var(--primary-6)}
 #forms .fd-toggle-set .sg-option[aria-pressed=true] {background:var(--forest);color:var(--white)}
@@ -556,7 +557,7 @@ body .holiday-flight[hidden],body .winter-moon[hidden]{display:none}
 }
 @media (max-width:390px) {
   #forms .fd-form-card {padding:20px 16px}
-  #forms .fd-state-cell {display:grid;justify-content:center;text-align:center;gap:8px}
+  #forms .fd-state-cell {display:grid;justify-content:center;text-align:center;gap:16px}
 }
 
 /* Page template controls sit outside the isolated page viewport. */
@@ -568,7 +569,18 @@ body .holiday-flight[hidden],body .winter-moon[hidden]{display:none}
   color:var(--fg);font:500 15px/1.45 var(--font);letter-spacing:-.02em
 }
 #templates .pt-pages {gap:8px;min-width:0}
-#templates #pt-page {min-height:48px;width:232px;max-width:100%;border:1px solid var(--mut);border-radius:var(--r-card);padding:10px 12px;font-size:16px;background:var(--card);cursor:pointer}
+/* The guide toolbar uses the shared native picker in the guide's own palette. */
+#templates #pt-page {
+  --bg:var(--card);--text:var(--fg);--forest:var(--fg);
+  --primary-6:var(--card2);--primary-12:var(--line2);--primary-24:var(--line2);--primary-48:var(--mut);
+  min-height:48px;width:240px;min-width:0;max-width:100%;border:1px solid var(--mut);
+  border-radius:var(--r-card);padding:10px 16px;font-size:16px;background:var(--card);cursor:pointer
+}
+#templates #pt-page:hover {border-color:var(--fg)}
+#templates #pt-page:open {border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+#templates #pt-page::picker(select) {max-block-size:min(358px,45dvh)}
+#templates #pt-page option:checked {background:var(--line2);color:var(--fg)}
+html[data-theme=light] #templates #pt-page option:checked {background:#E5EDEA;color:#184537}
 #templates .pt-tools button {display:inline-flex;justify-content:center;align-items:center;min-height:44px;min-width:44px;appearance:none;background:transparent;border:none;padding:0;cursor:pointer}
 #templates .pt-views button[hidden] {display:none}
 #templates .pt-step button {border-radius:50%}
@@ -605,6 +617,7 @@ body .holiday-flight[hidden],body .winter-moon[hidden]{display:none}
   #templates .pt-summary {font-size:13px}
   #templates .pt-count {min-width:46px;font-size:14px}
   #templates .pt-tools a {font-size:14px}
+  #templates .pt-tools {row-gap:8px}
 }
 @media(max-width:390px){#templates .pt-views {display:none}}
 
@@ -669,8 +682,12 @@ html {scrollbar-gutter:auto} /* Use the prototype’s viewport basis for vw unit
 .fd-fluid {background:var(--tint);border-radius:0 0 var(--r-card) var(--r-card)}
 .fd-reading {padding:clamp(20px,5.55556vw,88px)}
 h3.fd-sub {font:500 clamp(21px,1.9vw,32px)/1.2 var(--font);letter-spacing:-.035em;margin:40px 0 20px}
-details.fd-more {margin-top:32px;border-top:1px solid var(--line);padding:16px 0}
-details.fd-more>summary {cursor:pointer;font-weight:500;padding:8px 0}
+details.fd-more {margin:32px 0 0;padding:8px 0}
+details.design-details>summary {
+  color:var(--fg);font:500 16px/1.5 var(--font);min-height:48px;
+  padding-inline-end:calc(var(--sign-size) + var(--space-4))
+}
+details.design-details>summary:hover {text-decoration:underline;text-underline-offset:.3em}
 .fd-more>p {max-width:70ch;margin:12px 0}
 #for-ai .ai-glow::before {border-radius:999px}
 #for-ai #ai-copy {gap:10px;max-width:100%}
@@ -686,7 +703,16 @@ details.fd-more>summary {cursor:pointer;font-weight:500;padding:8px 0}
 }
 @media(max-width:390px) {
   .fd-actions .fd-row {padding-inline:10px}
-  .fd-bars {padding-inline:10px}
+  .fd-bars > div {grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .fd-bars > div > :nth-child(2) {grid-column:1/-1;grid-row:2}
+  .fd-bars > div > b {grid-column:2;grid-row:1}
+  section:not(#for-ai) .sec-h {column-gap:8px}
+  section:not(#for-ai) .sec-ico,section:not(#for-ai) .sec-ico .sec-mark {
+    width:52px!important;height:52px!important
+  }
+  section:not(#for-ai) .sec-ico .sec-mark {margin-left:calc(-52px * 5 / 57)}
+  .sec-h h2 {font-size:clamp(26px,8.5vw,32px)}
+  button.sec-n {letter-spacing:.18em}
 }
 @media(max-width:359px) {
   .fd-actions .sg-watch {gap:6px;padding-inline:6px}
@@ -696,7 +722,7 @@ details.fd-more>summary {cursor:pointer;font-weight:500;padding:8px 0}
 </head>
 <body data-theme-switch>
 
-<nav class="fn-bar" data-shape="flush" data-nav="brand2" data-root=".." data-brand-version="4.0" data-brand-revision="77"></nav>
+<nav class="fn-bar" data-shape="flush" data-nav="brand2" data-root=".." data-brand-version="4.0" data-brand-revision="80"></nav>
 <script src="../chrome/nav.js?v=9bb89824a9f8"></script>
 
 <nav class="fn-sections"></nav>
@@ -744,7 +770,7 @@ details.fd-more>summary {cursor:pointer;font-weight:500;padding:8px 0}
     </button></span><div class="sec-t"><button type="button" class="sec-n" data-copy="Edit Brand System / For AI -" title="Copy this section’s address — Edit Brand System / For AI -">Start here · #for-ai<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg></button><h2>For AI</h2></div></div>
   <div class="ai-card ai-start">
     <div class="ai-line ai-caption">
-      <span class="ai-version" id="ai-version">Version 4.0 · REV 77</span>
+      <span class="ai-version" id="ai-version">Version 4.0 · REV 80</span>
       <span id="ai-edition">17 DEC 2026</span>
     </div>
     <p class="ai-caption ai-message" role="status" id="ai-warning"></p>
@@ -843,7 +869,7 @@ Check desktop and mobile, including either side of the 920 px menu and 760 px la
 </div>
 <!-- At Home preview ends -->
 <p class="fd-note fd-foot">At Home · Open Product or Resources, or try the menu on a phone. Links show their destination here. The header and footer preview hides the guide toolbar. Open the HTML prototype at the top to browse all 16 pages.</p>
-<details class="fd-more"><summary>Header, navigation and footer rules</summary>
+<details class="design-details fd-more"><summary>Header, navigation and footer rules</summary>
   <p>The white header stays at the top. On screens up to 920 px wide, Log in moves inside the menu and Start for free stays visible. At 760 px and below, the header is 66 px high and the wordmark is 102 px wide.</p>
   <p>Click, tap or press Enter or Space to open one menu at a time. Tab moves between links. Moving focus away or clicking outside closes the menu. Escape closes it and returns focus to the trigger.</p>
   <p>On phones, Product and Resources sit side by side. Finna spans the row below, with the notice and copyright last. The draft notice comes from the prototype and still needs approval.</p>
@@ -882,7 +908,7 @@ Check desktop and mobile, including either side of the 920 px menu and 760 px la
   <div class="fd-row"><div class="fd-meta"><b>Body</b><span data-measure="fontSize"></span> · 400 / 1.53<br>−0.02em</div><div class="sg-body">One statement for the whole household</div></div>
   <div class="fd-row"><div class="fd-meta"><b>Caption</b><span data-measure="fontSize"></span> · 400 / 1.45<br>−0.01em</div><div class="sg-label">Sample household statement</div></div>
 </div>
-<details class="fd-more"><summary>Fluid type sizes</summary>
+<details class="design-details fd-more"><summary>Fluid type sizes</summary>
 <p>Page titles scale from 52 to 96 px at 5.25vw. Section headings run from 40 to 72 px at 4.03vw. At 760 px and below, use 40–60 px at 10.5vw and 35–50 px at 9vw respectively.</p>
 <p>Subheadings use 21–32 px at 1.9vw. Paragraphs use 17–21 px at 1.32vw and a maximum measure of 44ch.</p>
 <p>The At Home headline uses 5.21vw, a 1.015 line height and −0.049em tracking. At 760 px and below its line height becomes 1. See <a href="../brand-v4/website.css">website.css</a> for every breakpoint.</p>
@@ -924,7 +950,7 @@ Check desktop and mobile, including either side of the 920 px menu and 760 px la
   <div class="fd-row fd-night"><div class="fd-meta"><b>On dark</b>White · black type</div><div><button type="button" class="sg-key sg-inverse">Open your family office</button></div></div>
   <div class="fd-row fd-mist"><div class="fd-meta"><b>Film</b>Portrait &amp; play</div><div><button type="button" class="sg-watch" aria-controls="sg-film" aria-haspopup="dialog"><img class="sg-host" alt="" src="../Assets/freya-small.webp" width="128" height="128" decoding="async">Watch the Finna film<span class="sg-time">1:01</span><span class="sg-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span></button></div></div>
 </div>
-<p class="fd-note fd-foot">Rest #184537 · Hover and focus #0D231B · Press 98% · Transition 140 ms. Focus adds a 3 px outline with 4 px clearance. Link underlines grow from 1 to 2 px. <a href="#forms" data-open-states>Compare button states</a></p>
+<p class="fd-note fd-foot">Rest #184537 · Hover and focus #0D231B · Press 98% · Transition 140 ms. Keyboard focus follows your browser settings. Link underlines grow from 1 to 2 px. <a href="#forms" data-open-states>Compare button states</a></p>
 </section>
 <section id="forms" data-rail="Inputs and forms"><div class="sec-h"><span class="sec-ico"><svg viewBox="0 0 57 57" fill="none" aria-hidden="true" class="sec-mark"><use href="#mk-full"/></svg></span><div class="sec-t"><button type="button" class="sec-n" data-copy="Edit Brand System / Section 05 Inputs and forms -" title="Copy section name">Section 05 · #forms<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg></button><h2>Inputs and forms</h2></div></div>
 <p class="fd-note">A 4.0 extension for the At Home website. Try the waitlist with sample details. Nothing is sent or saved.</p>
@@ -952,7 +978,7 @@ Check desktop and mobile, including either side of the 920 px menu and 760 px la
 <div class="sg-field"><label for="sg-join-first">First name</label><input type="text" class="sg-control" id="sg-join-first" required autocomplete="off" aria-describedby="sg-join-first-error" data-field="first" maxlength="120"><span id="sg-join-first-error" class="sg-error" hidden></span></div>
 <div class="sg-field"><label for="sg-join-last">Last name</label><input type="text" class="sg-control" id="sg-join-last" required autocomplete="off" aria-describedby="sg-join-last-error" data-field="last" maxlength="120"><span id="sg-join-last-error" class="sg-error" hidden></span></div>
 <div class="sg-field sg-wide"><label for="sg-join-email">Email address</label><input type="email" class="sg-control" id="sg-join-email" required autocomplete="off" aria-describedby="sg-join-email-error" data-field="email" maxlength="120"><span id="sg-join-email-error" class="sg-error" hidden></span></div>
-<div class="sg-field sg-wide"><label for="sg-join-country">Country of residence</label><select class="sg-control" id="sg-join-country" required autocomplete="off" aria-describedby="sg-join-country-error" data-field="country"><option value="">Choose a country</option><option>Australia</option><option>Canada</option><option>Denmark</option><option>France</option><option>Germany</option><option>India</option><option>Norway</option><option>Sweden</option><option>United Kingdom</option><option>United States</option><option>Other</option></select><span id="sg-join-country-error" class="sg-error" hidden></span></div>
+<div class="sg-field sg-wide"><label for="sg-join-country">Country of residence</label><select class="sg-control" id="sg-join-country" data-lenis-prevent required autocomplete="off" aria-describedby="sg-join-country-error" data-field="country"><option value="" hidden>Choose a country</option><option>Australia</option><option>Canada</option><option>Denmark</option><option>France</option><option>Germany</option><option>India</option><option>Norway</option><option>Sweden</option><option>United Kingdom</option><option>United States</option><option>Other</option></select><span id="sg-join-country-error" class="sg-error" hidden></span></div>
     </fieldset>
     <div class="sg-form-result fd-failure" tabindex="-1" hidden>
       <p class="sg-error">We couldn’t submit the form. Your details are still here. Please try again.</p>
@@ -1033,7 +1059,7 @@ Check desktop and mobile, including either side of the 920 px menu and 760 px la
 </div>
 <div class="fd-panel" id="sample-forms-actions" role="tabpanel" aria-labelledby="forms-actions" hidden>
 <p class="fd-note fd-state-note">Choose a button to compare its states. These are fixed examples. Try the live actions in the form or see the <a href="#buttons">website buttons</a>.</p><div class="sg fd-sheet"><div class="sg-form fd-form-sheet">
-<div class="sg-field fd-variant"><label for="sg-variant">Button style</label><select class="sg-control" id="sg-variant"><option value="primary">Primary</option><option value="compact">Compact</option><option value="inverse">On dark</option><option value="link">Text action</option><option value="icon">Icon only</option><option value="remove">Destructive</option></select></div>
+<div class="sg-field fd-variant"><label for="sg-variant">Button style</label><select class="sg-control" id="sg-variant" data-lenis-prevent><option value="primary">Primary</option><option value="compact">Compact</option><option value="inverse">On dark</option><option value="link">Text action</option><option value="icon">Icon only</option><option value="remove">Destructive</option></select></div>
 <div data-variant="primary" class="fd-state-grid">
 <div class="fd-state-cell"><span class="sg-caption">Rest</span><div><span class="sg-key" data-demo-state="rest">Continue</span></div></div>
 <div class="fd-state-cell"><span class="sg-caption">Hover</span><div><span class="sg-key" data-demo-state="hover">Continue</span></div></div>
@@ -1358,7 +1384,7 @@ Check desktop and mobile, including either side of the 920 px menu and 760 px la
 <p class="fd-note">Explore all 16 At Home pages at actual size. Follow the links inside each page or open it in a new tab. External actions are previews.</p>
 <div class="pt-tools">
   <div class="pt-pages">
-    <select id="pt-page" aria-label="Page template"><optgroup label="Explore"><option value="index">Home</option><option value="office">Your family office</option><option value="freya">Meet Freya</option><option value="how-it-works">How it works</option><option value="plans">Explore plans</option></optgroup>
+    <select id="pt-page" class="sg-picker" aria-label="Page template" data-lenis-prevent><optgroup label="Explore"><option value="index">Home</option><option value="office">Your family office</option><option value="freya">Meet Freya</option><option value="how-it-works">How it works</option><option value="plans">Explore plans</option></optgroup>
 <optgroup label="Desks"><option value="records">Records</option><option value="governance">Governance</option><option value="investment">Investment</option><option value="protection">Protection</option><option value="succession">Succession</option></optgroup>
 <optgroup label="Resources"><option value="resources">Resources</option><option value="learn">Learn</option><option value="security">Security</option><option value="help">Help and FAQs</option></optgroup>
 <optgroup label="Company"><option value="about">About Us</option><option value="contact">Contact</option></optgroup></select>
@@ -1414,7 +1440,7 @@ Check desktop and mobile, including either side of the 920 px menu and 760 px la
     </div>
   </div>
 </div>
-<p class="fd-note">A keyboard focus ring appears immediately. During loading, keep the button size fixed, announce progress and prevent repeat submissions. <a href="#forms">Try the full form</a> or <a href="#freya">open a Freya question</a> to see her 1.44 second gesture.</p>
+<p class="fd-note">The browser shows keyboard focus immediately. During loading, keep the button size fixed, announce progress and prevent repeat submissions. <a href="#forms">Try the full form</a> or <a href="#freya">open a Freya question</a> to see her 1.44 second gesture.</p>
 </section>
 <section id="sources" data-rail="Sources"><div class="sec-h"><span class="sec-ico" data-plate="pi-timeline"><svg viewBox="0 0 57 57" fill="none" aria-hidden="true" class="sec-mark"><use href="#mk-full"/></svg></span><div class="sec-t"><button type="button" class="sec-n" data-copy="Edit Brand System / Section 12 Sources -" title="Copy this section’s address — Edit Brand System / Section 12 Sources -">Section 12 · #sources<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg></button><h2>Sources</h2></div></div><details class="design-details"><summary>Source files and licences</summary><div class="srcs">
   <a class="src" href="../brand-v4/website.css"><span class="src-k">At Home styles</span><span class="src-t">website.css</span></a>
@@ -1425,8 +1451,8 @@ Check desktop and mobile, including either side of the 920 px menu and 760 px la
 </div></details></section>
 
   <footer class="brand-footer">
-    <div><strong>Finna Brand System</strong><p>Version 4.0 · Revision 77 · 17 DEC 2026</p></div>
-    <nav aria-label="Footer"><a href="#top">Back to top</a><a href="#for-ai">For AI</a><a href="../brand-v4/FINNA-STYLE-GUIDE.md">Style guide</a><a href="../brand-v4/tokens.css?v=bdbb6f431fc6">Design tokens</a></nav>
+    <div><strong>Finna Brand System</strong><p>Version 4.0 · Revision 80 · 17 DEC 2026</p></div>
+    <nav aria-label="Footer"><a href="#top">Back to top</a><a href="#for-ai">For AI</a><a href="../brand-v4/FINNA-STYLE-GUIDE.md">Style guide</a><a href="../brand-v4/tokens.css?v=8745eea4b055">Design tokens</a></nav>
   </footer>
 </div>
 
@@ -1538,7 +1564,7 @@ Check desktop and mobile, including either side of the 920 px menu and 760 px la
   viewer.addEventListener('close', () => opener?.focus({preventScroll:true}));
 })();
 </script>
-<script src="../brand-v4/system-data.js?v=d552f5d8d5dc"></script>
+<script src="../brand-v4/system-data.js?v=387eb9c6f56b"></script>
 <script>
 (() => {
   const section = document.getElementById('for-ai');
@@ -2338,7 +2364,7 @@ Check desktop and mobile, including either side of the 920 px menu and 760 px la
 <script src="../vendor/smooth-scroll.js" defer></script>
 <script src="../brand-v4/website.js?v=c49db14ef89e" defer></script>
 <script src="../brand-v4/template-viewer.js?v=e0bf9ffafce1" defer></script>
-<script src="../brand-v4/forms-demo.js?v=ff4433f11874" defer></script>
+<script src="../brand-v4/forms-demo.js?v=f6d848eef7a7" defer></script>
 <script>
 // Only this guide simulates loading. No submission or navigation takes place.
 (() => {
