@@ -51,7 +51,7 @@ html[data-theme="light"]{--nav-grey:var(--text-secondary);--nav-hover:var(--prim
   max-width:1240px;margin:0 auto;
   height:72px;display:flex;align-items:center;gap:20px;padding:0 16px 0 22px;
   border-radius:20px;border:0;
-  background:rgba(0,0,0,.70);
+  background:rgba(0,0,0,.94);
   backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
   font-family:var(--nav-app);-webkit-font-smoothing:antialiased;
 }
@@ -192,7 +192,12 @@ html[data-theme="light"]{--nav-grey:var(--text-secondary);--nav-hover:var(--prim
   transition:background 140ms,color 140ms;
 }
 .fn-theme button:hover{color:var(--nav-ink);background:var(--nav-line)}
-.fn-theme button[aria-pressed="true"]{background:var(--nav-line);color:var(--nav-ink)}
+.fn-theme button[aria-pressed="true"]{background:var(--nav-ink);color:var(--pg)}
+/* Keep keyboard focus inside the clipped switch, including the selected side. */
+.fn-bar .fn-theme button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+@media (forced-colors:active){
+  .fn-theme button[aria-pressed="true"]{background:Highlight;color:HighlightText;forced-color-adjust:none}
+}
 .fn-theme svg{width:16px;height:16px;display:block}
 
 /* MOBILE PASS (REV 40, Esben + design team): the links used to VANISH under 820px,
@@ -350,6 +355,7 @@ html[data-theme="light"] .fn-misc-panel{background:var(--white)}
 .fn-section-panel a{display:flex;align-items:baseline;gap:var(--space-2);padding:var(--space-3);color:var(--fg,var(--nav-item));font-size:var(--text-label);text-decoration:none;border:0;border-radius:var(--r-chip)}
 .fn-section-number{flex:none;min-width:2ch;font-variant-numeric:tabular-nums;color:var(--mut,var(--nav-grey))}
 .fn-section-panel a:hover,.fn-section-panel a[aria-current]{background:var(--card2,var(--nav-line))}
+.fn-section-panel a[aria-current]{font-weight:var(--weight-label)}
 .fn-section-toggle:focus,.fn-section-panel a:focus{outline:none}
 .fn-section-toggle:focus-visible,.fn-section-panel a:focus-visible{background:var(--card2,var(--nav-line));text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
 .fn-revision,.fn-misc-panel{border:0}

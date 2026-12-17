@@ -1,6 +1,6 @@
 # The Finna Brand System 4.0 — implementation guide for ChatGPT, Codex and Claude
 
-<!-- Finna Brand System · Rev 80 · 17 DEC 2026. -->
+<!-- Finna Brand System · Rev 81 · 17 DEC 2026. -->
 
 ## Start here
 

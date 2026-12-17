@@ -159,8 +159,10 @@ def build(root):
                    f'Version {version} · Revision {rev} · {date}', page)
     page = replace(r'(?<=id="ai-version">)[^<]+', label, page)
     page = replace(r'(?<=id="ai-edition">)[^<]+', date, page)
-    nav_hash = hashlib.sha256((root / 'chrome/nav.js').read_bytes()).hexdigest()[:12]
-    page = replace(r'(?<=chrome/nav.js\?v=)[0-9a-f]+', nav_hash, page)
+    for name in ('nav.js', 'nav.css', 'theme.js'):
+        path = 'chrome/' + name
+        digest = hashlib.sha256((root / path).read_bytes()).hexdigest()[:12]
+        page = replace(r'(?<=' + re.escape(path + '?v=') + r')[0-9a-f]+', digest, page)
     hashes = {}
     for name in ('tokens.css', 'system-data.js', 'website.css', 'website.js', 'forms-demo.js', 'template-viewer.js'):
         path = 'brand-v4/' + name

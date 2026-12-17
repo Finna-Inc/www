@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="../chrome/theme.js?v=69ba66495bcb"></script>
+<script src="../chrome/theme.js?v=fd99917af49d"></script>
 <link rel="preload" href="../fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
@@ -10,8 +10,8 @@
 
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../chrome/fonts.css">
-<link rel="stylesheet" href="../brand-v4/tokens.css?v=8745eea4b055">
-<link rel="stylesheet" href="../chrome/nav.css?v=b29cd550dd16">
+<link rel="stylesheet" href="../brand-v4/tokens.css?v=e6f03f0d6f2d">
+<link rel="stylesheet" href="../chrome/nav.css?v=a145b93b084f">
 <link rel="stylesheet" href="../vendor/lenis.css">
 <style>/* ── brand/build/finna-ds.css ─────────────────────────────────────────────────
    The stylesheet assemble.py inlines into brand/index.html.
@@ -70,7 +70,7 @@
     --claude-bg:#1E1830;     /* a dark PURPLE surface, not a grey with a hint of it */
     --cipher:#B8923B;        /* the decrypt lens, Rose's tuning — 7.4:1 on the stamp */
     --ok:#A9D3C4; --mid:#E3C98C; --bad:#D4A894;      /* verdict chips */
-    --navbg:rgba(22,22,22,.58);   /* the bar, frosted over the monochrome ground */
+    --navbg:rgba(22,22,22,.94);   /* the bar, frosted over the monochrome ground */
   }
 
   /* ── LIGHT MODE ───────────────────────────────────────────────────────────────────────
@@ -103,7 +103,7 @@
     --claude:#5B3E9E;        /* 7.0:1 — the bright purple dies on white, same as the amber */
     --claude-bg:#F2EEFA;     /* cool lilac — the purple surface, inverted for white */
     --ok:#184537; --mid:#7A5200; --bad:#A54A1F;   /* the light-theme verdicts; the dark ones die on white */
-    --navbg:rgba(255,255,255,.74);
+    --navbg:rgba(255,255,255,.94);
     /* the two panels that DEMONSTRATE the dark palette keep their dark ground on purpose —
        they are samples, not chrome. Everything else that was hardcoded to #0D0D0F is not. */
     --elev-bg:#161616;       /* 2.0: Midwinter, the one dark surface */
@@ -412,10 +412,9 @@ body .holiday-flight[hidden],body .winter-moon[hidden]{display:none}
   #for-ai .ai-glow:has(#ai-copy:is(:hover,:focus-visible))::before{animation:ai-light 3.2s ease-in-out infinite alternate}
 }
 @keyframes ai-light{from{background-position:0% 50%}to{background-position:100% 50%}}
-#for-ai .key{max-width:100%;white-space:normal;text-align:center;text-decoration:none}
 @media(max-width:600px){
   #for-ai .ai-card{padding:var(--space-4)}
-  #for-ai .ai-glow,#for-ai .key{width:100%}
+  #for-ai .ai-glow,#for-ai #ai-copy{width:100%}
 }
 
 .brand-footer{border-top:1px solid var(--line);margin-top:var(--space-8);padding-block:var(--space-7);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-5);color:var(--mut);font-size:var(--text-label)}
@@ -580,7 +579,6 @@ body .holiday-flight[hidden],body .winter-moon[hidden]{display:none}
 #templates #pt-page:open {border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
 #templates #pt-page::picker(select) {max-block-size:min(358px,45dvh)}
 #templates #pt-page option:checked {background:var(--line2);color:var(--fg)}
-html[data-theme=light] #templates #pt-page option:checked {background:#E5EDEA;color:#184537}
 #templates .pt-tools button {display:inline-flex;justify-content:center;align-items:center;min-height:44px;min-width:44px;appearance:none;background:transparent;border:none;padding:0;cursor:pointer}
 #templates .pt-views button[hidden] {display:none}
 #templates .pt-step button {border-radius:50%}
@@ -691,6 +689,9 @@ details.design-details>summary:hover {text-decoration:underline;text-underline-o
 .fd-more>p {max-width:70ch;margin:12px 0}
 #for-ai .ai-glow::before {border-radius:999px}
 #for-ai #ai-copy {gap:10px;max-width:100%}
+/* The guide action sits on a dark card. Match the inverse At Home button. */
+html[data-theme="dark"] #ai-copy {background:var(--bg);color:var(--ink);color-scheme:dark}
+html[data-theme="dark"] #ai-copy:is(:hover,:focus-visible,:active) {background:var(--primary-12);color:var(--forest)}
 #for-ai #ai-copy svg {width:20px;height:20px;flex-shrink:0}
 @media(max-width:760px) {
   .mast h1 {font-size:clamp(40px,10.5vw,60px)}
@@ -722,7 +723,7 @@ details.design-details>summary:hover {text-decoration:underline;text-underline-o
 </head>
 <body data-theme-switch>
 
-<nav class="fn-bar" data-shape="flush" data-nav="brand2" data-root=".." data-brand-version="4.0" data-brand-revision="80"></nav>
+<nav class="fn-bar" data-shape="flush" data-nav="brand2" data-root=".." data-brand-version="4.0" data-brand-revision="81"></nav>
 <script src="../chrome/nav.js?v=9bb89824a9f8"></script>
 
 <nav class="fn-sections"></nav>
@@ -770,7 +771,7 @@ details.design-details>summary:hover {text-decoration:underline;text-underline-o
     </button></span><div class="sec-t"><button type="button" class="sec-n" data-copy="Edit Brand System / For AI -" title="Copy this section’s address — Edit Brand System / For AI -">Start here · #for-ai<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg></button><h2>For AI</h2></div></div>
   <div class="ai-card ai-start">
     <div class="ai-line ai-caption">
-      <span class="ai-version" id="ai-version">Version 4.0 · REV 80</span>
+      <span class="ai-version" id="ai-version">Version 4.0 · REV 81</span>
       <span id="ai-edition">17 DEC 2026</span>
     </div>
     <p class="ai-caption ai-message" role="status" id="ai-warning"></p>
@@ -1451,8 +1452,8 @@ Check desktop and mobile, including either side of the 920 px menu and 760 px la
 </div></details></section>
 
   <footer class="brand-footer">
-    <div><strong>Finna Brand System</strong><p>Version 4.0 · Revision 80 · 17 DEC 2026</p></div>
-    <nav aria-label="Footer"><a href="#top">Back to top</a><a href="#for-ai">For AI</a><a href="../brand-v4/FINNA-STYLE-GUIDE.md">Style guide</a><a href="../brand-v4/tokens.css?v=8745eea4b055">Design tokens</a></nav>
+    <div><strong>Finna Brand System</strong><p>Version 4.0 · Revision 81 · 17 DEC 2026</p></div>
+    <nav aria-label="Footer"><a href="#top">Back to top</a><a href="#for-ai">For AI</a><a href="../brand-v4/FINNA-STYLE-GUIDE.md">Style guide</a><a href="../brand-v4/tokens.css?v=e6f03f0d6f2d">Design tokens</a></nav>
   </footer>
 </div>
 
@@ -1564,7 +1565,7 @@ Check desktop and mobile, including either side of the 920 px menu and 760 px la
   viewer.addEventListener('close', () => opener?.focus({preventScroll:true}));
 })();
 </script>
-<script src="../brand-v4/system-data.js?v=387eb9c6f56b"></script>
+<script src="../brand-v4/system-data.js?v=ca43ec7cf25f"></script>
 <script>
 (() => {
   const section = document.getElementById('for-ai');

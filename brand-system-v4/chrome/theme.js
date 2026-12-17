@@ -22,9 +22,13 @@
       return Promise.all(pending).then(function () { if (debug) root.setAttribute('data-theme-update-ms', (performance.now() - started).toFixed(1)); });
     }
     function done() { if (ticket === serial) root.removeAttribute('data-theme-changing'); }
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve(update()).finally(done);
+    // A root snapshot includes the scrollbar on systems that reserve a gutter.
+    var hasGutter = window.innerWidth > root.clientWidth + 1;
+    if (hasGutter || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve(update()).finally(done);
     active = document.startViewTransition(update);
     var transition = active;
+    // A rapid second switch or resize can skip the animation before it is ready.
+    transition.ready.catch(function () {});
     return transition.finished.catch(function () {}).finally(function () { if (active === transition) active = null; done(); });
   }
   window.FinnaTheme = { set: set, get: function () { return current; } };
