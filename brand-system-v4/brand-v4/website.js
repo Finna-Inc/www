@@ -33,13 +33,97 @@
     matchMedia('(max-width:920px)').addEventListener('change', () => closeExcept());
   }
 
+  // At Home examples keep selection local to the component instance.
+  const compact = matchMedia('(max-width:760px)');
+  for (const grid of document.querySelectorAll('.sg .sg-desks')) {
+    const desks = Array.from(grid.querySelectorAll('button[data-sg-desk]'));
+    function activate(selected) {
+      for (const button of desks) {
+        const active = selected === button;
+        button.setAttribute('aria-expanded', String(active));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+      }
+    }
+    for (const button of desks) {
+      button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-expanded') === 'true';
+        if (open && !compact.matches) return;
+        activate(open ? null : button);
+        if (!open && compact.matches) {
+          const top = button.getBoundingClientRect().top;
+          if (top < parseFloat(getComputedStyle(button).scrollMarginTop) || top > innerHeight * .55) {
+            button.scrollIntoView({block:'start', behavior:'instant'});
+          }
+        }
+      });
+    }
+    compact.addEventListener('change', () => {
+      if (!compact.matches && !grid.querySelector('[aria-expanded="true"]')) activate(desks[0]);
+    });
+  }
+  for (const process of document.querySelectorAll('.sg .sg-how')) {
+    const steps = process.querySelectorAll('details[name]');
+    for (const step of steps) step.addEventListener('toggle', () => {
+      if (step.open) for (const other of steps) if (other !== step) other.open = false;
+    });
+  }
+  for (const question of document.querySelectorAll('.sg .sg-paper')) {
+    const options = question.querySelectorAll('.sg-option');
+    for (const option of options) option.addEventListener('click', () => {
+      for (const item of options) item.setAttribute('aria-pressed', String(item === option));
+      question.querySelector('.sg-result').textContent = option.dataset.feedback;
+    });
+  }
+
+  for (const modal of document.querySelectorAll('.sg dialog.sg-film')) {
+    const player = modal.querySelector('video');
+    let trigger;
+    for (const button of document.querySelectorAll('.sg .sg-watch[aria-controls]')) {
+      if (button.getAttribute('aria-controls') !== modal.id) continue;
+      button.addEventListener('click', () => {
+        trigger = button;
+        modal.showModal();
+        modal.scrollTop = 0;
+        if (!player.hasAttribute('poster')) {
+          player.poster = player.dataset.poster;
+          for (const item of player.querySelectorAll('[data-src]')) item.src = item.dataset.src;
+          player.load();
+        }
+        player.play().catch(() => { /* Keep native controls available. */ });
+      });
+    }
+    modal.querySelector('.sg-dismiss').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+    modal.addEventListener('close', () => {
+      const message = modal.querySelector('.sg-feedback');
+      if (message) message.textContent = '';
+      player.pause();
+      player.currentTime = 0;
+      if (trigger?.offsetWidth) trigger.focus({preventScroll:true});
+    });
+  }
+
   // Keep the example local. Real sites omit data-sg-preview and use their own routes.
   for (const demo of document.querySelectorAll('[data-sg-preview]')) {
-    const status = demo.querySelector('.sg-feedback');
+    const status = demo.querySelector(':scope > .sg-feedback');
     let timer;
     function preview(event) {
       const action = event.target.closest('a,button');
-      if (!action) return;
+      if (!action || action.matches('.sg-watch, .sg-dismiss, .sg-option, [data-sg-desk]')) return;
+      if (action.closest('.sg-tabs')) {
+        event.preventDefault();
+        const key = action.hash.slice(2);
+        for (const link of demo.querySelectorAll('.sg-tabs a')) {
+          if (link === action) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        }
+        for (const page of demo.querySelectorAll('[data-sg-page]')) {
+          page.hidden = page.dataset.sgPage !== key;
+        }
+        const original = demo.closest('.fd-panel')?.querySelector('.fd-description a');
+        if (original) original.hash = action.hash;
+        return;
+      }
       if (action.classList.contains('sg-skip')) {
         event.preventDefault();
         demo.querySelector('#site-content').focus({preventScroll:true});
@@ -55,9 +139,11 @@
       const toggle = action.closest('details')?.querySelector('summary');
       if (toggle) toggle.focus({preventScroll:true});
       const label = action.getAttribute('aria-label') || action.textContent.trim();
-      status.textContent = 'Preview only · ' + label;
+      const message = action.closest('dialog')?.querySelector('.sg-feedback') || status;
+      status.textContent = '';
+      message.textContent = 'Preview only · ' + label;
       clearTimeout(timer);
-      timer = setTimeout(() => { status.textContent = ''; }, 2500);
+      timer = setTimeout(() => { message.textContent = ''; }, 2500);
     }
     demo.addEventListener('click', preview);
     demo.addEventListener('auxclick', event => {

@@ -3,7 +3,7 @@
 # Claude skill are all emitted from here, so they cannot disagree.
 META = dict(name="Finna", system="Brand System", version="4.0", rev=0,
             date="",    # rev + date are DERIVED from REVISIONS — see the foot of this file
-            edition="At Home · Website foundations, navigation and layouts")
+            edition="At Home · Website foundations, layouts and components")
 
 ONE_RULE = ("Everything must read **an institution that explains itself** — a textbook, "
             "not a brochure. Serious, quiet, and willing to show its working. If it would "
@@ -635,6 +635,7 @@ FIGURES = [
 ]
 
 REVISIONS = [
+ ("REV 72","17 Dec 2026","Added eight working website examples, including desk controls, disclosures, Learn feedback, plan comparison and the captioned film. Updated AI guidance."),
  ("REV 71","17 Dec 2026","Linked the full Lexend prototype and added five responsive At Home layouts with matching AI guidance."),
  ("REV 70","17 Dec 2026","Added the At Home header, desktop and mobile menus, footer and local full-width preview."),
  ("REV 69","17 Dec 2026","Added At Home website colours, fluid type, responsive spacing and pill actions. Existing app controls are separate."),
@@ -722,7 +723,7 @@ META["date"] = REVISIONS[0][1].upper()
 # component that has an entry here.
 # Exceptions to the shared component catalogue, also exported for AI consumers.
 USAGE_STATUS = [
-    ("At Home website", "Prototype", "Use website.css inside .sg for At Home foundations, navigation, footer and layouts. Use website.js for menus. Compare with brand/prototype.html. Other rules below apply to the existing app."),
+    ("At Home website", "Prototype", "Use website.css inside .sg for At Home foundations, navigation, footer, layouts and components. See #components and use website.js for behaviour. Compare with brand/prototype.html. Other rules below apply to the existing app."),
     ("Primary Gradient (--wash-hero)", "Approved", "Use on existing product screens only."),
     ("Boreal, Snowmelt and Fjord gradients", "Beta", "Examples for review only. Use the approved Primary Gradient for a hero."),
     ("Freya states", "Alpha", "Confirm before implementation. Her replacement logo is pending. Do not invent a mark or reuse an archived one."),

@@ -346,3 +346,227 @@
   .sg .sg-closing .sg-h2 {font-size:clamp(39px,10.5vw,56px);max-width:10em}
   .sg .sg-closing .sg-copy {max-width:34ch;font-size:16px}
 }
+
+/* At Home · working components. The website palette remains light in the guide. */
+.sg {--bg-sunken:#F0F0F0;--border-strong:#CCCCCC}
+.sg-ui [hidden] {display:none!important}
+.sg.sg-ui :where(button:not(.sg-watch),summary),.sg .sg-dismiss {
+  appearance:none;border:0;padding:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;
+  text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.sg-ui summary {list-style:none}
+.sg-ui summary::-webkit-details-marker {display:none}
+.sg-ui :is(button,summary,a,[tabindex="0"]):focus-visible,.sg .sg-film :focus-visible {
+  outline:3px solid var(--forest);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)
+}
+.sg-ui :is(b,strong) {font-weight:500}
+.sg-ui small,.sg .sg-dateline {font-size:var(--text-label);letter-spacing:-.01em;line-height:1.45;color:var(--text)}
+.sg .sg-icon {width:24px;height:24px;flex-shrink:0;vertical-align:middle;transition:transform var(--t-move) var(--ease)}
+.sg .sg-icon[data-sg-icon=chevron] {width:19px;height:19px}
+.sg details[open]>summary>[data-sg-icon=chevron] {transform:rotate(-180deg)}
+.sg details[open]>summary>[data-sg-icon=plus],.sg button[aria-expanded=true]>[data-sg-icon=plus] {transform:rotate(45deg)}
+
+/* Household record and its source disclosures. */
+.sg .sg-problem {align-items:start}
+.sg .sg-problem>div:first-child {padding-top:2.4vw}
+.sg .sg-problem .sg-copy, .sg .sg-trust .sg-copy {max-width:37ch}
+.sg .sg-ledger, .sg .sg-sheet, .sg .sg-paper {font-variant-numeric:tabular-nums;letter-spacing:-.02em;font-size:clamp(15px,1.23vw,19px)}
+.sg .sg-ledger {padding:0 0 0 var(--space-5)}
+.sg .sg-ledger details[open] .sg-marked {font-weight:500}
+.sg .sg-ledger .sg-dateline {border-color:var(--forest)}
+.sg .sg-dateline, .sg .sg-line, .sg .sg-evidence>summary, .sg .sg-faqs summary, .sg .sg-how summary, .sg .sg-desk button, .sg .sg-modal-header, .sg .sg-filmfoot {display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)}
+.sg .sg-dateline {border-bottom:2px solid currentColor;padding-bottom:16px}
+.sg .sg-dateline span:last-child {text-align:right}
+.sg .sg-allocation, .sg .sg-band {height:10px;display:flex;position:relative;background:var(--primary-24);border-radius:var(--r-pill);margin-bottom:20px}
+.sg .sg-allocation i, .sg .sg-band i {background:var(--primary)}
+.sg .sg-allocation i:first-child {border-radius:var(--r-pill) 0 0 var(--r-pill)}
+.sg .sg-line, .sg .sg-evidence summary {padding:17px 0}
+.sg .sg-line, .sg .sg-evidence {border-bottom:1px solid var(--border)}
+.sg .sg-line b, .sg .sg-evidence b {text-align:right}
+.sg .sg-evidence b {margin-left:auto}
+.sg .sg-evidence>div {background:var(--tint);padding:18px 22px;font-size:clamp(14px,1.08vw,17px)}
+.sg .sg-evidence .sg-line {padding:7px 0;border:0}
+.sg .sg-evidence .sg-line+small {color:var(--forest)}
+.sg .sg-evidence>div>small:first-child {display:block;margin-bottom:4px}
+.sg .sg-evidence summary:hover, .sg .sg-faqs summary:hover, .sg .sg-how summary:hover {color:var(--forest)}
+.sg .sg-drawing {display:block;width:100%;height:auto;aspect-ratio:2.26;object-fit:cover;object-position:50% 49%;margin-bottom:24px}
+.sg .sg-totals summary {color:var(--forest);font-weight:500}
+.sg .sg-totals .sg-line:last-child {margin-top:7px;border-top:1px solid var(--primary-24);padding-top:12px}
+.sg .sg-sheet details[open]>div, .sg .sg-ledger .sg-evidence>div {background:var(--primary-12)}
+
+/* Five desks and the individual desk links. */
+.sg .sg-desk button {scroll-margin-top:calc(var(--sg-top, var(--mast)) + 1rem)}
+.sg .sg-tabs a {color:inherit;text-decoration:none;touch-action:manipulation}
+.sg .sg-office-title {margin-bottom:clamp(42px,4.7vw,72px);text-align:center}
+.sg .sg-office-title .sg-copy {margin:18px auto 0;max-width:none}
+.sg .sg-desks {display:grid;grid-template-columns:42% 52%;column-gap:6%;grid-template-rows:repeat(5,auto)}
+.sg .sg-desk {display:contents}
+.sg .sg-desk>.sg-h3 {grid-column:1;align-self:stretch}
+.sg .sg-desk button {width:100%;height:100%;min-height:94px;font-size:clamp(24px,2.4vw,40px);padding-block:26px;border-top:1px solid var(--border);letter-spacing:-.04em}
+.sg .sg-desk:last-child button {border-bottom:1px solid var(--border)}
+.sg .sg-desk button small {margin-left:auto;font-size:clamp(14px,1.08vw,17px);font-weight:400}
+.sg .sg-desk button[aria-expanded=true], .sg .sg-desk button[aria-expanded=true] small, .sg .sg-desk button:hover {color:var(--forest)}
+.sg .sg-desk button[aria-expanded=true] {border-top:2px solid currentColor}
+.sg .sg-view {grid-row:1/6;grid-column:2;background:var(--tint);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,3.8vw,64px);border-radius:var(--r-card)}
+.sg .sg-trail {margin-top:32px}
+.sg .sg-trail .sg-copy {font-size:clamp(17px,1.4vw,24px);color:var(--ink);font-weight:500;line-height:1.35;max-width:36ch;letter-spacing:-.035em}
+.sg .sg-trail .sg-link {margin:2px 0 0;color:var(--forest);font-size:15px}
+.sg .sg-sheet .sg-dateline {color:var(--forest)}
+.sg .sg-sheet .sg-h3 {margin:24px 0;font-size:clamp(26px,2.5vw,46px);text-wrap:initial}
+.sg .sg-sheet .sg-evidence, .sg .sg-sheet .sg-line {border-color:var(--primary-24)}
+.sg .sg-sheet .sg-evidence>div {background:var(--bg);color:var(--forest)}
+.sg .sg-sheet>.sg-link {margin-top:20px}
+.sg .sg-marked {color:var(--forest)}
+.sg .sg-band {margin-block:36px 20px}
+.sg .sg-band i {position:absolute;inset:0 auto 0 20%;width:15%}
+.sg .sg-band b {position:absolute;left:38%;top:50%;width:3px;height:24px;transform:translate(-50%,-50%);background:var(--ink)}
+.sg .sg-allocation i:first-child {width:62.48%}
+.sg .sg-allocation i:nth-child(2) {width:11.17%;background:var(--primary-72)}
+.sg .sg-allocation i:last-child {flex:1;background:var(--primary-24);border-radius:0 var(--r-pill) var(--r-pill) 0}
+.sg .sg-tabs {display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,70px);border-top:1px solid var(--border);font-size:15px;font-weight:500}
+.sg .sg-tabs a {padding:21px 0;border-bottom:3px solid transparent}
+.sg .sg-tabs a:hover, .sg .sg-tabs a[aria-current] {color:var(--forest);border-bottom-color:currentColor}
+.sg .sg-deskpage {background:var(--tint)}
+.sg .sg-deskpage .sg-sheet, .sg .sg-paper {padding:clamp(24px,3.25vw,56px);background:var(--bg);border-radius:var(--r-card)}
+.sg .sg-deskpage .sg-sheet .sg-evidence>div {background:var(--tint)}
+.sg .sg-paper {background:var(--tint)}
+.sg .sg-deskpage .sg-copy {font-size:var(--text-subhead);max-width:33ch}
+
+/* Numbered process, independent questions and sample learning activity. */
+.sg .sg-how {display:grid;grid-template-columns:1fr 1fr;background:var(--primary-6)}
+.sg .sg-how>img {display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:55% 50%}
+.sg .sg-how>div {padding:clamp(64px,7vw,140px) var(--gutter) clamp(64px,7vw,140px) 6.25vw;align-self:center}
+.sg .sg-how>div .sg-h2 {margin-bottom:clamp(28px,3.3vw,56px)}
+.sg .sg-how summary, .sg .sg-faqs summary {font-size:clamp(18px,1.5vw,24px);letter-spacing:-.035em;font-weight:500;line-height:1.3;padding:23px 0}
+.sg .sg-how summary, .sg .sg-trust .sg-faqs summary {justify-content:start;gap:18px}
+.sg .sg-how summary span {flex:0 0 25px;color:var(--forest);font-size:15px;font-variant-numeric:tabular-nums}
+.sg .sg-how summary svg, .sg .sg-trust .sg-faqs summary [data-sg-icon=plus] {margin-left:auto}
+.sg .sg-how details {border-top:1px solid var(--border-strong)}
+.sg .sg-how details .sg-copy, .sg .sg-faqs details .sg-copy {font-size:clamp(16px,1.18vw,19px);margin:-4px 0 24px}
+.sg .sg-how details .sg-copy, .sg .sg-trust .sg-faqs details .sg-copy {margin-left:43px}
+.sg .sg-how .sg-link {margin-top:24px}
+.sg .sg-faqs details {border-top:1px solid var(--border)}
+.sg .sg-faqs details:last-child {border-bottom:1px solid var(--border)}
+.sg .sg-trust .sg-faqs summary .sg-icon:first-child {color:var(--forest)}
+.sg .sg-trust .sg-choices {column-gap:24px}
+.sg .sg-trust .sg-choices .sg-link {font-size:15px}
+.sg .sg-paper .sg-h3 {margin:14px 0 24px;font-size:clamp(21px,1.75vw,28px)}
+.sg .sg-option {display:block;width:100%;margin-top:10px;padding:15px 20px;border:1px solid var(--primary-24);border-radius:var(--r-chip);background:var(--bg);font-size:16px}
+.sg .sg-option:hover {border-color:var(--forest)}
+.sg .sg-option[aria-pressed=true] {background:var(--forest);color:var(--bg)}
+.sg .sg-result:not(:empty) {font-size:16px;margin-top:24px}
+
+/* Plan comparison. Keep native table semantics and the mobile plan names. */
+.sg .sg-table-wrap table {
+  width:100%;max-width:none;border-collapse:collapse;line-height:1.4;font-size:inherit;
+  background:transparent;box-shadow:none;border:0;border-radius:0
+}
+.sg .sg-table-wrap :is(th,td) {text-transform:none;color:inherit;font:inherit;letter-spacing:inherit;background:transparent}
+.sg .sg-table-wrap th {font-weight:500}
+.sg .sg-table-wrap tr:hover td {background:transparent}
+.sg .sg-table-wrap {margin:48px 0 32px;overflow-x:auto}
+.sg .sg-table-wrap td, .sg .sg-table-wrap th {padding:22px 18px;text-align:left;width:25%;border-bottom:1px solid var(--border)}
+.sg .sg-table-wrap thead th {font-size:clamp(18px,1.55vw,25px);vertical-align:bottom;background:var(--tint);color:var(--forest)}
+.sg .sg-table-wrap th:first-child {padding-left:0;background:var(--bg)}
+.sg .sg-compare .sg-copy {max-width:60ch}
+
+/* Welcome film. Native dialog, controls and captions. */
+body:has(.sg-film[open]) {overflow:hidden}
+.sg .sg-feature .sg-watch {margin-top:28px}
+.sg .sg-film {margin:auto;font:400 16px/1.53 var(--font);letter-spacing:-.02em}
+.sg .sg-film-note {margin:12px 0 0;font-size:13px;letter-spacing:-.01em;line-height:1.65;color:var(--muted);max-width:unset}
+.sg .sg-film .sg-dismiss {
+  display:inline-flex;align-items:center;justify-content:center;line-height:1.2;font-size:16px;
+  font-weight:500;letter-spacing:-.02em;border-radius:var(--r-pill);transition:background var(--t-state);
+  min-height:44px;width:44px;background:var(--bg-sunken);color:var(--ink)
+}
+.sg .sg-film .sg-dismiss:hover {background:var(--primary-24)}
+.sg .sg-film {background:var(--bg);border:0;border-radius:var(--r-card);padding:0;width:min(94vw,1050px);max-width:none;max-height:92dvh;color:var(--ink);overscroll-behavior:contain}
+.sg .sg-film::backdrop {background:rgb(0 0 0/.72)}
+.sg .sg-modal-content {padding:20px 24px 24px}
+.sg .sg-modal-header {margin-bottom:16px}
+.sg .sg-modal-header .sg-h2 {font-size:clamp(23px,2.3vw,32px)}
+.sg .sg-film video {display:block;width:100%;height:auto;background:var(--black);aspect-ratio:16/9;object-fit:contain;max-height:65dvh}
+.sg .sg-filmfoot {margin-top:20px;font-size:15px}
+.sg .sg-filmfoot a:first-child {color:inherit;text-decoration:underline;text-underline-offset:4px}
+
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes sg-enter {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  @keyframes sg-highlight {from{background:var(--primary-24)}}
+  .sg .sg-view:not([hidden]),.sg .sg-film[open],.sg-ui details[open]>.sg-copy {animation:sg-enter var(--t-move) var(--ease)}
+  .sg .sg-evidence[open]>div {animation:sg-highlight var(--t-move) var(--ease)}
+}
+@media (min-width:761px) {
+  .sg .sg-desk button[aria-expanded=true] {cursor:default}
+  .sg .sg-desk button[aria-expanded=true] svg {visibility:hidden}
+}
+@media (min-width:761px) and (max-width:1100px) {
+  .sg .sg-ledger {padding-left:0}
+  .sg .sg-desks {grid-template-columns:41% 55%;column-gap:4%}
+  .sg .sg-desk button {gap:10px;min-height:85px}
+  .sg .sg-view {padding:25px}
+  .sg .sg-how>div {padding-inline:4.7vw}
+  .sg .sg-how summary, .sg .sg-trust .sg-faqs summary {gap:11px}
+  .sg .sg-how details .sg-copy, .sg .sg-trust .sg-faqs details .sg-copy {margin-left:36px}
+}
+@media (min-width:761px) and (max-width:940px) {
+  .sg .sg-trust .sg-choices {gap:3px 20px}
+}
+@media (min-width:761px) and (max-width:920px) {
+  .sg .sg-deskpage .sg-h1 {font-size:clamp(40px,5.25vw,48px)}
+}
+@media (max-width:920px) {
+  .sg .sg-evidence .sg-line {flex-wrap:wrap;row-gap:2px}
+  .sg .sg-office-title .sg-copy {max-width:36ch}
+  .sg .sg-tabs {gap:24px}
+}
+@media (max-width:760px) {
+  .sg .sg-problem>div:first-child {padding:0}
+  .sg .sg-problem .sg-copy {max-width:44ch}
+  .sg .sg-ledger {padding:0}
+  .sg .sg-drawing {aspect-ratio:1.9}
+  .sg .sg-evidence>div {padding-inline:14px}
+  .sg .sg-dateline {font-size:13px}
+  .sg .sg-line, .sg .sg-evidence summary {gap:8px}
+  .sg .sg-office-title {text-align:left;margin-bottom:32px}
+  .sg .sg-office-title .sg-copy {margin:16px 0 0}
+  .sg .sg-desks, .sg .sg-desk {display:block}
+  .sg .sg-desk button {min-height:74px;padding:20px 0}
+  .sg .sg-desk button small {font-size:14px}
+  .sg .sg-view {padding:22px 18px;margin:0 0 18px}
+  .sg .sg-trail {margin-top:22px}
+  .sg .sg-trail .sg-link {padding-bottom:4px}
+  .sg .sg-sheet .sg-dateline {gap:6px;font-size:12px}
+  .sg .sg-sheet .sg-h3 {margin:18px 0}
+  .sg .sg-sheet .sg-evidence>div {padding:14px}
+  .sg .sg-how>img {height:auto;aspect-ratio:1.27;object-position:center}
+  .sg .sg-how>div {padding:50px var(--gutter)}
+  .sg .sg-how summary, .sg .sg-faqs summary {gap:12px;padding:20px 0;font-size:17px}
+  .sg .sg-how details .sg-copy, .sg .sg-trust .sg-faqs details .sg-copy {margin-left:37px}
+  .sg .sg-how .sg-link {margin-top:12px}
+  .sg .sg-trust .sg-choices {gap:0 18px}
+  .sg .sg-trust .sg-choices .sg-link {font-size:14px}
+  .sg .sg-modal-content {padding:12px}
+  .sg .sg-modal-header {margin-bottom:10px}
+  .sg .sg-filmfoot {font-size:14px}
+  .sg .sg-filmfoot .sg-key {font-size:13px;padding:12px}
+  .sg .sg-film-note {font-size:12px}
+  .sg .sg-tabs {font-size:14px;justify-content:flex-start;flex-wrap:wrap;gap:0 20px;padding:8px 0}
+  .sg .sg-tabs a {padding:10px 0}
+  .sg .sg-deskpage .sg-sheet, .sg .sg-paper {padding:22px 18px}
+  .sg .sg-deskpage .sg-copy {font-size:18px}
+  .sg .sg-table-wrap {overflow:visible;margin:32px 0}
+  .sg .sg-table-wrap table, .sg .sg-table-wrap tbody, .sg .sg-table-wrap tr, .sg .sg-table-wrap th, .sg .sg-table-wrap td {display:block;width:100%;min-width:0}
+  .sg .sg-table-wrap thead {position:absolute;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sg .sg-table-wrap tbody th:first-child {position:static;background:var(--tint);padding:14px;font-size:17px;color:var(--forest);border-bottom:0}
+  .sg .sg-table-wrap td {display:grid;grid-template-columns:42% 1fr;gap:10px;text-align:right;font-size:15px;padding:14px}
+  .sg .sg-table-wrap td:before {content:attr(data-plan);font-weight:500;text-align:left}
+  .sg .sg-table-wrap tr {margin-bottom:24px}
+  .sg .sg-how details .sg-copy, .sg .sg-faqs details .sg-copy {font-size:16px}
+  .sg .sg-how {grid-template-columns:minmax(0,1fr)}
+  .sg .sg-table-wrap table {overflow:visible}
+}
+@media (max-width:370px) {
+  .sg .sg-ledger, .sg .sg-sheet {font-size:14px}
+  .sg .sg-evidence summary, .sg .sg-line, .sg .sg-sheet .sg-dateline {flex-wrap:wrap;row-gap:2px}
+}

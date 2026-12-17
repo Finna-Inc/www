@@ -1,6 +1,6 @@
 # The Finna Brand System 4.0 — implementation guide for ChatGPT, Codex and Claude
 
-<!-- Finna Brand System · Rev 71 · 17 DEC 2026. -->
+<!-- Finna Brand System · Rev 72 · 17 DEC 2026. -->
 
 Finna is a family-office platform for households: one view of everything owned, owed,
 insured and inherited, with a chief of staff called Freya and a Learn system that opens
@@ -41,6 +41,21 @@ Use [Layouts](../brand/index.html#layouts) alongside the [16-page prototype](../
 - [Two columns](../brand/prototype.html#/security) uses .sg-wrap.sg-pad.sg-duo.sg-narrative with .sg-parts. Align the columns at the top. The stacked gap is 38 px.
 - [Films](../brand/prototype.html#/resources) uses .sg-triptych inside .sg-wrap.sg-pad. Use three columns, 32 px gaps and 16:9 thumbnails. Stacked films have a 36 px gap.
 - [Closing](../brand/prototype.html) uses .sg-closing with a full-width photo and .sg-wrap for the content. The shading changes from the left to the top at 760 px. Use .sg-key.sg-inverse.
+
+### Website components
+
+Use [Components](../brand/index.html#components) to inspect default and interactive states. Load [website.js](website.js) with defer after the website styles. Put .sg and .sg-ui on the same full-width parent. Use semantic headings with the example classes. Keep the website light when the guide changes theme. The guide-only .fd-* tabs and data-sg-preview simulate navigation. Omit these from real pages.
+
+- Statement (.sg-ledger). Use native .sg-evidence details. The mortgage starts open. The home and total start closed. Each row opens independently. Right-align tabular figures and keep the original source visible inside its row.
+- Five desks (.sg-desks). Use buttons with unique aria-controls and matching labelled regions. At 761 px and above keep one selection open beside the list. At 760 px and below insert the selected record directly under its button and allow all rows to close. Reopen the first desk when widening from an empty selection. Use the same values for the chart and its text.
+- Desk navigation (.sg-tabs). Keep ordinary links with aria-current="page" on one destination. Wrap them on phones. Only the guide changes the sample sheet in place.
+- Steps (.sg-how). Use native details with a shared name unique to the group. Start with step 01 open and show at most one answer.
+- FAQs (.sg-trust .sg-faqs). Leave the details ungrouped. Keep the topic icon still. Rotate the trailing plus 45 degrees when open.
+- Learn (.sg-paper). A single aria-pressed option updates .sg-result with polite feedback. The local demo uses data-feedback. Never copy sample answers or scoring into product logic.
+- Plans (.sg-table-wrap). Keep real table headers with scope, then repeat the matching plan name using data-plan on every cell. Stack by feature at 760 px and below.
+- Film (.sg-watch). Use aria-controls to open the labelled .sg-film dialog. Load the movie and captions on demand. Provide native controls, close on Escape, backdrop or close button, stop playback, rewind and restore focus.
+
+Support Tab, Enter or Space on buttons and disclosures, visible focus and reduced motion. Check the original page at 1440, 820, 390 and 320 px. Sample records, links, plan descriptions and sample answers are design references only.
 
 ### At Home header, navigation and footer
 
