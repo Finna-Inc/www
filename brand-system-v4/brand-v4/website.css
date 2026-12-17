@@ -570,3 +570,14 @@ body:has(.sg-film[open]) {overflow:hidden}
   .sg .sg-ledger, .sg .sg-sheet {font-size:14px}
   .sg .sg-evidence summary, .sg .sg-line, .sg .sg-sheet .sg-dateline {flex-wrap:wrap;row-gap:2px}
 }
+
+/* About · Who we are. Keep faces near the upper third of the frame. */
+.sg .sg-people figure {margin:0}
+.sg .sg-people img {display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.sg .sg-people figcaption {margin-top:20px}
+.sg .sg-people figcaption .sg-copy {margin-top:6px}
+@media (max-width:760px) {
+  .sg .sg-people figure {display:grid;grid-template-columns:38% auto;align-items:center;gap:20px}
+  .sg .sg-people figcaption {margin:0}
+  .sg .sg-people img {aspect-ratio:1}
+}

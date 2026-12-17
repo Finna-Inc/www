@@ -1,6 +1,6 @@
 # The Finna Brand System 4.0 — implementation guide for ChatGPT, Codex and Claude
 
-<!-- Finna Brand System · Rev 72 · 17 DEC 2026. -->
+<!-- Finna Brand System · Rev 73 · 17 DEC 2026. -->
 
 Finna is a family-office platform for households: one view of everything owned, owed,
 insured and inherited, with a chief of staff called Freya and a Learn system that opens
@@ -41,6 +41,16 @@ Use [Layouts](../brand/index.html#layouts) alongside the [16-page prototype](../
 - [Two columns](../brand/prototype.html#/security) uses .sg-wrap.sg-pad.sg-duo.sg-narrative with .sg-parts. Align the columns at the top. The stacked gap is 38 px.
 - [Films](../brand/prototype.html#/resources) uses .sg-triptych inside .sg-wrap.sg-pad. Use three columns, 32 px gaps and 16:9 thumbnails. Stacked films have a 36 px gap.
 - [Closing](../brand/prototype.html) uses .sg-closing with a full-width photo and .sg-wrap for the content. The shading changes from the left to the top at 760 px. Use .sg-key.sg-inverse.
+
+### Website visual identity
+
+Use [Visual identity](../brand/index.html#identity) and the [website artwork map](website-identity.json). Asset paths in the map resolve from brand-v4/. The website uses its own ten SVGs. Reserve icons.json, the app logo ladder and the illustrated icons for the existing app.
+
+- Use [the complete black wordmark](../Assets/at-home-wordmark.svg) on white with alt text “Finna”. Keep its aspect ratio. Header and footer widths are 128 px above 760 px and 102 px at 760 px and below. Only the header drops to 84 px below 320 px. The orange [tab icon](../Assets/at-home-favicon.svg) is a prototype reference. Confirm before using it on a public site.
+- Use the supplied SVG paths with a 24 × 24 viewBox, currentColor, 1.75 stroke, round caps and joins. Name the control and hide its decorative SVG from assistive technology. Chevrons are 16 px in navigation and 19 px in disclosures. Rotate 180° when open. Menu and close are 28 px in the mobile header. Film close is 24 px.
+- Use 24 px plus signs that rotate 45° on expansion. Use forest for 24 px FAQ symbols and the 19 px statement. Play is a 17 px filled white glyph with a 1-unit stroke in a forest circle. Circle diameters are 40 px above 1100 px, 34 px at 761–1100 px and 36 px at 760 px and below.
+- Use the original photographs. In the opening picture select at-home-mobile.webp at 760 px and below and at-home-wide.webp above. Keep the responsive .sg-hero positioning. Match keys to Office, kitchen to About, album to Learn and Plans, and dusk to .sg-closing with its responsive gradient. Follow the prototype for other placements. Keep alt text for meaningful images and empty alt text on decorative crops.
+- In .sg-people use three 4:5 portraits with captions below. Crop with object-fit cover and object-position 50% 30%. At 760 px and below, stack the rows with a square photo in the first 38% and the caption 20 px alongside. The examples reproduce the prototype’s names and roles.
 
 ### Website components
 

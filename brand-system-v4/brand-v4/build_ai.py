@@ -54,13 +54,14 @@ def build(root):
     system['implementationStatus'] = [dict(pattern=p, status=s, guidance=g) for p,s,g in source['USAGE_STATUS']]
     system['infoTips'] = dict(source['INFO_TIP_RULES'])
     system['website'] = {
-        'scope': 'At Home website only. Overrides app defaults for colours, type, spacing, actions, navigation, header, footer, layouts and components.',
+        'scope': 'At Home website only. Overrides app defaults for colours, type, spacing, actions, navigation, header, footer, layouts, components and visual identity.',
         'selector': '.sg', 'theme': 'light', 'example': '../brand/index.html#foundations',
         'css': text('brand-v4/website.css'),
         'navigation': '../brand-v4/website.js', 'preview': '../brand/at-home.html',
         'guidance': guide.split('## At Home website foundations', 1)[1].split('## Implementation status', 1)[0].strip(),
         'prototype': '../brand/prototype.html', 'layouts': '../brand/index.html#layouts',
         'components': '../brand/index.html#components',
+        'identity': json.loads(text('brand-v4/website-identity.json')),
         'behaviour': '../brand-v4/website.js',
         'wordmark': '../Assets/at-home-wordmark.svg',
     }
@@ -100,7 +101,7 @@ def build(root):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>At Home · Finna {version} preview · REV {rev}</title>
-<link rel="icon" href="../brand-v4/favicon.svg">
+<link rel="icon" href="../Assets/at-home-favicon.svg">
 <link rel="stylesheet" href="../chrome/fonts.css">
 <link rel="stylesheet" href="../brand-v4/tokens.css?v={hashes['tokens.css']}">
 <link rel="stylesheet" href="../brand-v4/website.css?v={hashes['website.css']}">
@@ -118,6 +119,8 @@ def build(root):
     resources = {
         'version': 'brand-v4/version.json', 'guide': 'brand-v4/FINNA-STYLE-GUIDE.md',
         'prototype': 'brand/prototype.html', 'layouts': 'brand/index.html#layouts',
+        'websiteIdentity': 'brand/index.html#identity',
+        'websiteArtwork': 'brand-v4/website-identity.json',
         'websiteComponents': 'brand/index.html#components',
         'websitePreview': 'brand/at-home.html', 'navigation': 'brand-v4/website.js',
         'website': 'brand-v4/website.css', 'visualGuide': 'brand/index.html', 'example': 'brand/index.html#example',
@@ -141,7 +144,12 @@ def build(root):
     offline = page.replace(PREVIOUS, LIVE_V3)
     files = {**out, 'brand/index.html': offline.encode('utf-8')}
     files['brand-v4/FINNA-STYLE-GUIDE.md'] = guide.replace(PREVIOUS, LIVE_V3).encode('utf-8')
-    for name in ('brand/prototype.html',
+    for name in ('brand/prototype.html', 'brand-v4/website-identity.json',
+                 'Assets/at-home-favicon.svg',
+                 'Assets/at-home-album.webp',
+                 'Assets/at-home-christian-lindekilde.jpg',
+                 'Assets/at-home-tanushree-mukherjee.jpg',
+                 'Assets/at-home-krishna-pinnamaneni.jpg',
                  'Assets/at-home-kitchen.webp',
                  'Assets/at-home-welcome.jpg',
                  'Assets/at-home-welcome.mp4',
@@ -166,7 +174,7 @@ def build(root):
         f'Finna Brand System · {label} · {date}\n\n'
         'Open brand/index.html in your browser. The guide works offline.\n'
         'Give your AI brand-v4/brand-system.json and brand-v4/FINNA-STYLE-GUIDE.md.\n'
-        'For At Home open brand/prototype.html. See brand/index.html#layouts, brand/index.html#components and the header and footer preview in brand/at-home.html. Use chrome/fonts.css and brand-v4/tokens.css, website.css and website.js.\n'
+        'For At Home open brand/prototype.html. See brand/index.html#layouts, brand/index.html#components, brand/index.html#identity and the header and footer preview in brand/at-home.html. Use chrome/fonts.css and brand-v4/tokens.css, website.css and website.js.\n'
         'For existing product work use brand-v4/tokens.css, components.css and components.js.\n'
         'Use the local files together. The link to version 3.0 needs internet access.\n\n'
         'Project instructions\n\n' + prompt + '\n'
