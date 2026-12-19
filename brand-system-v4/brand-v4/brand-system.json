@@ -1,0 +1,596 @@
+{
+  "version": "4.0",
+  "revision": 81,
+  "date": "17 DEC 2026",
+  "links": {
+    "version": "../brand-v4/version.json",
+    "guide": "../brand-v4/FINNA-STYLE-GUIDE.md",
+    "prototype": "../brand/prototype.html",
+    "layouts": "../brand/index.html#layouts",
+    "websiteTemplates": "../brand/index.html#templates",
+    "websiteForms": "../brand/index.html#forms",
+    "websiteActions": "../brand/index.html#buttons",
+    "websiteFreya": "../brand/index.html#freya",
+    "freyaPortrait": "../Assets/freya-sea-glass.webp",
+    "websiteIdentity": "../brand/index.html#identity",
+    "websiteArtwork": "../brand-v4/website-identity.json",
+    "websiteComponents": "../brand/index.html#components",
+    "websitePreview": "../brand/at-home.html",
+    "navigation": "../brand-v4/website.js",
+    "website": "../brand-v4/website.css",
+    "visualGuide": "../brand/index.html",
+    "tokens": "../brand-v4/tokens.css",
+    "motion": "../brand/index.html#motion",
+    "typography": "../brand/index.html#type",
+    "colours": "../brand/index.html#gran",
+    "spacing": "../brand/index.html#spacing",
+    "fonts": "../chrome/fonts.css"
+  },
+  "projectInstructions": "FINNA BRAND SYSTEM 4.0 · AT HOME WEBSITE\nhttps://finnafamilyoffice.com/brand-system-v4/brand/index.html#templates\n\nFor Finna website design and UI work, use the current 4.0 guide. Check its revision against ../brand-v4/version.json. For unpublished work use the matching local www/brand-system-v4 files. Resolve paths from the guide URL. If the references are missing or disagree, explain the gap before guessing. Version 3.0 is an archive.\n\nStart with the matching page in #templates. Use ../brand-v4/brand-system.json → designSystem.website.templates.pages for the route, file and section order. Compare that route in prototype.html at the same width. Use the complete template for page composition and the guide for reusable parts.\n\nLoad ../chrome/fonts.css, ../brand-v4/tokens.css and ../brand-v4/website.css in order. Wrap website content in .sg and use ../brand-v4/website.js for interactions. Follow #foundations, #gran, #type, #spacing and #layouts. Use #identity for original artwork, #components and #freya for interactions, #buttons for actions and #motion for timing. The website stays light in either guide theme.\n\nUse #forms for inputs and loading states added in 4.0. Keep demo scripts, simulated links, sample records and guide-only effects out of the implementation. Preserve real actions and data.\n\nCheck desktop and mobile, including either side of the 920 px menu and 760 px layout changes. Test keyboard, touch, focus, reduced motion and text wrapping. Report the revision, page, differences and anything unverified.",
+  "implementationStatus": [
+    {
+      "pattern": "At Home website",
+      "status": "Prototype",
+      "guidance": "Use website.css inside .sg for At Home foundations, navigation, footer, layouts, components, visual identity and Freya. See #identity for website artwork and #components for interactions. Use website.js for behaviour. Compare with brand/prototype.html."
+    },
+    {
+      "pattern": "At Home page templates",
+      "status": "Prototype",
+      "guidance": "Start at #templates. Match the complete page to the original at the same width. Use the guide components for implementation. Preview actions and sample records stay in the guide."
+    },
+    {
+      "pattern": "At Home forms",
+      "status": "4.0 extension",
+      "guidance": "Use #forms with #buttons for fields, choices, validation and action states. The prototype contains no forms. Keep the demo script out of production."
+    },
+    {
+      "pattern": "At Home Freya",
+      "status": "Prototype",
+      "guidance": "Use the Sea Glass portrait and scripted Q&A at #freya. The sample household is illustrative."
+    },
+    {
+      "pattern": "At Home motion",
+      "status": "Prototype and form extension",
+      "guidance": "Use #motion for website transitions and reduced motion. The simulated loading delay belongs to the guide only."
+    }
+  ],
+  "usage": "At Home website only. Resolve relative paths from brand-v4/. Match the guide revision, page template and source route. Use .sg with the stylesheets in order. Forms extend the prototype.",
+  "guideSections": {
+    "Start here": "Use the [4.0 visual guide](../brand/index.html#for-ai) for the At Home website. The **Copy AI instructions** button supplies the same project instructions as [brand-system.json](brand-system.json). Resolve links in that file from its own directory.\n\n1. Match the guide revision to [version.json](version.json). Keep previews and published files from the same revision.\n2. Select the [page template](../brand/index.html#templates) and check the same route in [the original prototype](../brand/prototype.html). Follow the template for composition, the website stylesheet for reusable rules and the forms section for the new form extension.\n3. If a reference is missing or conflicts with another, identify the affected page and ask before inventing a rule. Report the revision, widths tested and unresolved differences.",
+    "At Home website foundations": "For website work use [Website foundations](../brand/index.html#foundations) and [website.css](website.css). Load chrome/fonts.css, tokens.css and website.css in that order. Apply .sg to a parent of the website content. Its white palette stays light in either guide theme. The prototype supplies no dark website theme.\n\n- [Colour](../brand/index.html#gran). Inside .sg, --primary is #246853. The main action uses --forest (#184537) at rest and --bg-dark (#0D231B) on hover, focus and press. Black headings, #2C2C2C copy, #F2F6F5 features and #E5EDEA Freya panels.\n- [Type](../brand/index.html#type). Lexend Variable 500 for .sg-h1, .sg-h2, .sg-h3 and actions. Use 400 for .sg-copy and .sg-label. The hero uses dedicated .sg-hero rules including its line breaks.\n- [Spacing](../brand/index.html#spacing). Use .sg-wrap, .sg-pad and .sg-duo. The content limit is 1,500 px. At 760 px and below switch to one column and 5.13vw side margins. Keep the hero full bleed.\n- [Actions](../brand/index.html#buttons). Use .sg-choices with .sg-key and .sg-link, .sg-key.sg-inverse on dark and .sg-key.sg-compact in navigation. Use .sg-watch for film playback. Use links for navigation and buttons for actions. The guide demonstrates states without opening destinations.\n\n### Website inputs, actions and forms\n\nUse [Buttons](../brand/index.html#buttons) for prototype actions and [Inputs and forms](../brand/index.html#forms) for their 4.0 extension. The At Home prototype contains no input forms. The waitlist uses existing Finna field types to demonstrate this extension.\n\n- Load website.css after tokens.css. Put .sg-form inside .sg. Use .sg-fields for the grid, .sg-field for a labelled group, .sg-control for a native input, textarea or select and .sg-check for checkboxes, switches and radio buttons. Use .sg-range for a labelled slider with a visible output. Use native types and correct autocomplete values on real forms.\n- Use Lexend 16 px for input text, 15 px medium labels and 14 px help. Use a white background, 1 px edge, 14 px corners, 16 px side padding and minimum height 52 px. At 760 px and below stack fields in one column and use 48 px controls. Maintain the light website palette in either guide theme.\n- For a dropdown, use a labelled native select.sg-control. Keep the empty prompt in the field and the real choices in the menu. Where supported, use the website picker with a 10 px gap, 14 px corners, 44 px rows and the same Lexend type as the field. Hover uses --primary-6. A checkmark and --primary-12 distinguish the selection from keyboard focus. Keep scrolling inside the open menu. The guide uses data-lenis-prevent on the select so smooth page scrolling leaves menu input alone. Preserve the platform picker elsewhere.\n- Keep date and number inputs native. Use the calendar icon with a 44 px target and retain the system date picker. For amounts, use decimal input, tabular figures and keyboard stepping without small spinner arrows.\n- For .sg-range, keep a 44 px input area, 6 px track and 20 px thumb. Set --sg-progress to the value's percentage of its range on first render and on input. Update the visible output and accessible value at the same time. Keep native controls in high contrast mode.\n- Keep labels visible. Use placeholders only as examples. Associate instructions and errors with aria-describedby. Keep read-only entries selectable. Disable unavailable controls with native disabled. Use fieldset and legend for groups. Expose mixed selection through indeterminate. Label icon buttons, make clear-search restore focus and support arrow keys for radio groups and sliders.\n- Follow the 56 px forest pill, 46 px compact pill and mobile sizes in website.css. Use .sg-inverse on dark and .sg-link for the secondary action. Reserve .sg-remove for destructive actions. Use .sg-icon-key for icon-only actions with a 44 px target. Use aria-pressed only for toggle buttons. Keep the browser’s native focus indicator on fields, buttons, links and disclosures. Preserve keyboard focus visibility and validation borders. Avoid extra focus outlines, offsets and shadow rings. Respect reduced motion.\n- Check empty, hover, press, keyboard focus, populated, autofill, valid, invalid, selected, mixed, read-only and disabled states as applicable. Show specific text alongside an invalid field, use aria-invalid, --warning for the edge and --warning-dark for text. On submit focus the first invalid entry and clear resolved errors. Use the actual field constraints and validate again on the server.\n- Handle submission once. Expose progress with aria-busy and a live status message. Keep the button width stable with .sg-busy-label and block repeat submissions. Preserve values after failure. Focus the retry notice or success confirmation and announce the result. Show success only after confirmation.\n- The waitlist example is local and simulated. Exclude forms-demo.js, data-demo-state, example details and failure switches from real sites. Replace the demo with actual service behaviour. Never send the sample details.\n\n### Website page templates\n\nStart with [Page templates](../brand/index.html#templates) for a whole At Home page. Choose a page, then open it at the same width as the [Lexend prototype](../brand/prototype.html). Full width fills the available space. Tablet uses 820 px and Phone uses 390 px where they fit. To check a narrower width, resize the standalone page. All three views render at natural size.\n\n- Find the exact file and source route in `designSystem.website.templates.pages` in [brand-system.json](brand-system.json). Resolve its links relative to brand-v4/. Each entry lists the visible page heading and section order. Use the template for composition, copy, image crops, interactions and responsive order. The short header and footer example omits the middle of the homepage.\n- [Home](../brand/templates/index.html) combines the opening photo, statement, Freya, desks, steps, security and closing. [Office](../brand/templates/office.html) uses the desk chooser. Each [desk page](../brand/templates/records.html) starts with the same five links, with one current desk. Preserve the distinctive page content and the matching record for each desk.\n- [Freya](../brand/templates/freya.html) opens directly on the conversation. [Learn](../brand/templates/learn.html), [Plans](../brand/templates/plans.html) and [Resources](../brand/templates/resources.html) share a photo opening and use different interactive content below. Follow the individual outline for every route, including the text-led introductions on Help, Contact and How it works.\n- All pages keep the light website palette, shared sticky header and closing photo before the footer. The header switches at 920 px. Check the content either side of 760 px and preserve the original source order. Also test at 1440, 820, 390 and 320 px.\n- The standalone HTML, template-page.css and template-page.js are generated references. The page viewer belongs to the guide. For implementation use the .sg examples with website.css and website.js. Never combine both sets of handlers or import template-page.css into the app. Preserve reviewed destinations, replace simulated actions with approved routing and confirm legal copy before release. Leave the sample records and scripted answers in the examples.\n\n### Website layouts\n\nUse [Layouts](../brand/index.html#layouts) alongside the [16-page prototype](../brand/prototype.html). Match the relevant page at the same viewport width. The prototype is a visual reference. Use the current guide for the revision, tokens and class names. Keep the .sg parent full width. Use semantic headings with the example classes.\n\n- [Text and photo](../brand/prototype.html#/office) uses .sg-feature with two equal columns. The image covers its half at 55% 50%. At 760 px and below it sits under the copy with a 1.27:1 crop.\n- [Page title](../brand/prototype.html#/how-it-works) uses .sg-wrap.sg-pad.sg-duo.sg-title. Centre the two columns vertically. The gap is 7%, then 5% at 761–1,100 px and 24 px when stacked.\n- [Two columns](../brand/prototype.html#/security) uses .sg-wrap.sg-pad.sg-duo.sg-narrative with .sg-parts. Align the columns at the top. The stacked gap is 38 px.\n- [Films](../brand/prototype.html#/resources) uses .sg-triptych inside .sg-wrap.sg-pad. Use three columns, 32 px gaps and 16:9 thumbnails. Stacked films have a 36 px gap.\n- [Closing](../brand/prototype.html) uses .sg-closing with a full-width photo and .sg-wrap for the content. The shading changes from the left to the top at 760 px. Use .sg-key.sg-inverse.\n\n### Freya on the At Home website\n\nFollow [Freya](../brand/index.html#freya) and the [dedicated prototype page](../brand/prototype.html#/freya). The [Sea Glass portrait](../Assets/freya-sea-glass.webp) is a 672 × 672 transparent WebP. Preserve its proportions and shadow. Use [the small image](../Assets/freya-small.webp) only in the film control.\n\n- Use .sg.sg-ui around .sg-freya with website.css and website.js. Use --primary-12 for the introduction, white for .sg-ask, --primary-24 for the border and --primary-6 for .sg-source. Keep the sample light in both guide themes.\n- On the homepage use the section heading and the link “Your first weekly briefing”. On the Freya page use the page heading, omit the link and put the three briefing topics below. Keep “She prepares. You decide.” on its own line. The prototype supplies the text.\n- On desktop, align the columns at the top. Set portrait width to clamp(128px, 11.1vw, 180px) and shift it left 15%. At 760 px and below stack the introduction above the card, centre the portrait at clamp(88px, 26vw, 128px) and remove the shift. Tighten record padding at 390 px and below.\n- Keep “Sample household · Scripted preview” visible. Group the three .sg-exchange details by a unique name per instance, with just the first one open initially. Click, tap, Enter or Space opens or closes the focused question. A nested .sg-source opens independently and links to the relevant desk. Keep focus visible.\n- Opening a question triggers a single 1.44-second listening gesture when the portrait is visible. Opening a source or closing a question leaves it still. Use a same-origin or embedded image. With reduced motion or unavailable canvas, show the original static image.\n- These examples contain fixed answers. Never use them as household data, connect them to a live assistant or imply that Freya moves money.\n\n### Website visual identity\n\nUse [Visual identity](../brand/index.html#identity) and the [website artwork map](website-identity.json). Asset paths in the map resolve from brand-v4/. The website uses its own ten SVGs.\n\n- Use [the complete black wordmark](../Assets/at-home-wordmark.svg) on white with alt text “Finna”. Keep its aspect ratio. Header and footer widths are 128 px above 760 px and 102 px at 760 px and below. Only the header drops to 84 px below 320 px. The orange [tab icon](../Assets/at-home-favicon.svg) is a prototype reference. Confirm before using it on a public site.\n- Use the supplied SVG paths with a 24 × 24 viewBox, currentColor, 1.75 stroke, round caps and joins. Name the control and hide its decorative SVG from assistive technology. Chevrons are 16 px in navigation and 19 px in disclosures. Rotate 180° when open. Menu and close are 28 px in the mobile header. Film close is 24 px.\n- Use 24 px plus signs that rotate 45° on expansion. Use forest for 24 px FAQ symbols and the 19 px statement. Play is a 17 px filled white glyph with a 1-unit stroke in a forest circle. Circle diameters are 40 px above 1100 px, 34 px at 761–1100 px and 36 px at 760 px and below.\n- Use the original photographs. In the opening picture select at-home-mobile.webp at 760 px and below and at-home-wide.webp above. Keep the responsive .sg-hero positioning. Match keys to Office, kitchen to About, album to Learn and Plans, and dusk to .sg-closing with its responsive gradient. Follow the prototype for other placements. Keep alt text for meaningful images and empty alt text on decorative crops.\n- In .sg-people use three 4:5 portraits with captions below. Crop with object-fit cover and object-position 50% 30%. At 760 px and below, stack the rows with a square photo in the first 38% and the caption 20 px alongside. The examples reproduce the prototype’s names and roles.\n\n### Website components\n\nUse [Components](../brand/index.html#components) to inspect default and interactive states. Load [website.js](website.js) with defer after the website styles. Put .sg and .sg-ui on the same full-width parent. Use semantic headings with the example classes. Keep the website light when the guide changes theme. The guide-only .fd-* tabs and data-sg-preview simulate navigation. Omit these from real pages.\n\n- Statement (.sg-ledger). Use native .sg-evidence details. The mortgage starts open. The home and total start closed. Each row opens independently. Right-align tabular figures and keep the original source visible inside its row.\n- Five desks (.sg-desks). Use buttons with unique aria-controls and matching labelled regions. At 761 px and above keep one selection open beside the list. At 760 px and below insert the selected record directly under its button and allow all rows to close. Reopen the first desk when widening from an empty selection. Use the same values for the chart and its text.\n- Desk navigation (.sg-tabs). Keep ordinary links with aria-current=\"page\" on one destination. Wrap them on phones. Only the guide changes the sample sheet in place.\n- Steps (.sg-how). Use native details with a shared name unique to the group. Start with step 01 open and show at most one answer.\n- FAQs (.sg-trust .sg-faqs). Leave the details ungrouped. Keep the topic icon still. Rotate the trailing plus 45 degrees when open.\n- Learn (.sg-paper). A single aria-pressed option updates .sg-result with polite feedback. The local demo uses data-feedback. Never copy sample answers or scoring into product logic.\n- Plans (.sg-table-wrap). Keep real table headers with scope, then repeat the matching plan name using data-plan on every cell. Stack by feature at 760 px and below.\n- Film (.sg-watch). Use aria-controls to open the labelled .sg-film dialog. Load the movie and captions on demand. Provide native controls, close on Escape, backdrop or close button, stop playback, rewind and restore focus.\n\nSupport Tab, Enter or Space on buttons and disclosures, visible focus and reduced motion. Check the original page at 1440, 820, 390 and 320 px. Sample records, links, plan descriptions and sample answers are design references only.\n\n### At Home header, navigation and footer\n\nSee the [header and footer preview](../brand/at-home.html), [header](../brand/index.html#site-header) and [footer](../brand/index.html#site-footer). The example shortens the page to the header, hero and footer. Load [website.js](website.js) with defer. Use [the supplied wordmark](../Assets/at-home-wordmark.svg). Reuse the markup inside .sg with the corresponding website styles.\n\n- Use a sticky white header with .sg-bar and .sg-word. The wordmark is 128 px wide and the desktop action uses .sg-key.sg-compact. At 920 px and below hide desktop navigation, put Log in in the mobile menu and keep Start for free visible. At 760 px and below the header is 66 px high and the wordmark 102 px wide. Below 320 px the header mark shrinks to 84 px.\n- Use native details and summary with the supplied chevrons. Hover changes styling. Click, tap, Enter or Space toggles a menu. Open one at a time. Tab follows document order. Escape restores focus to the trigger. Close on selection, outside click, focus leaving or switching layouts. Keep the mobile menu scrollable.\n- Use .sg-columns with the wordmark, Product, Resources and Finna in that order. At 760 px and below place the wordmark above two columns and split Finna links into two columns on the next row. Keep the notice and copyright last.\n- Only previews use data-sg-preview and .sg-feedback. For a real site remove those and confirm routing and legal copy. The prototype explicitly marks its footer as awaiting clearance.\n\n### Motion and interactions\n\nTry [Motion](../brand/index.html#motion). Use the existing transitions in [website.css](website.css).\n\n- Use --t-state (140 ms) for button feedback and --t-move (240 ms) for entrances. Buttons use CSS ease. Panel entrances use --ease, cubic-bezier(.2,.8,.2,1). Press scales to 98%. Focus is immediate.\n- A newly opened answer fades in from 5 px below. Its plus turns 45°. A chevron turns 180°. Let native details and summary handle keyboard and pointer input.\n- The [Freya](../brand/index.html#freya) gesture runs once for 1,440 ms when a question opens.\n- For busy form actions, disable repeat submission, keep the label in the layout, set aria-busy and announce progress. The spinner turns once every 720 ms. End only when the real operation settles. The guide timer is a simulation.\n- Under prefers-reduced-motion, skip transitions, movement and rotation animations. Keep the final state, visible focus, progress text and result.",
+    "Implementation status": "The 16 page templates represent the At Home prototype. Forms are a 4.0 extension. All sample submissions, records and conversations are illustrative. The guide theme, seasonal effects and preview controls belong to the guide only. [Version 3.0](../../brand-system/brand/index.html) is archived."
+  },
+  "designSystem": {
+    "website": {
+      "templates": {
+        "example": "../brand/index.html#templates",
+        "scope": "At Home website only. Full pages, scripted examples and simulated external links.",
+        "menuMaxWidthPx": 920,
+        "stackMaxWidthPx": 760,
+        "previewOnly": [
+          "template-page.css",
+          "template-page.js",
+          "template-viewer.js"
+        ],
+        "pages": {
+          "index": {
+            "name": "Home",
+            "group": "Explore",
+            "heading": "Your family’s finances. Finally together.",
+            "order": [
+              "Header",
+              "Hero",
+              "Statement",
+              "Freya",
+              "Five desks",
+              "Steps",
+              "Security",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/index.html",
+            "prototype": "../brand/prototype.html#/index"
+          },
+          "office": {
+            "name": "Your family office",
+            "group": "Explore",
+            "heading": "Your family office.",
+            "order": [
+              "Header",
+              "Photo introduction",
+              "Five desks",
+              "Around the desks",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/office.html",
+            "prototype": "../brand/prototype.html#/office"
+          },
+          "freya": {
+            "name": "Meet Freya",
+            "group": "Explore",
+            "heading": "Meet Freya, your AI chief of staff.",
+            "order": [
+              "Header",
+              "Freya and questions",
+              "Weekly briefing",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/freya.html",
+            "prototype": "../brand/prototype.html#/freya"
+          },
+          "how-it-works": {
+            "name": "How it works",
+            "group": "Explore",
+            "heading": "One picture. Clear direction. Real action.",
+            "order": [
+              "Header",
+              "Page title",
+              "Steps",
+              "First week",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/how-it-works.html",
+            "prototype": "../brand/prototype.html#/how-it-works"
+          },
+          "plans": {
+            "name": "Explore plans",
+            "group": "Explore",
+            "heading": "Free for your household.",
+            "order": [
+              "Header",
+              "Photo introduction",
+              "Plan comparison",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/plans.html",
+            "prototype": "../brand/prototype.html#/plans"
+          },
+          "records": {
+            "name": "Records",
+            "group": "Desks",
+            "heading": "Gather it.",
+            "order": [
+              "Header",
+              "Desk navigation",
+              "Desk overview",
+              "Record and explanation",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/records.html",
+            "prototype": "../brand/prototype.html#/records"
+          },
+          "governance": {
+            "name": "Governance",
+            "group": "Desks",
+            "heading": "Govern it.",
+            "order": [
+              "Header",
+              "Desk navigation",
+              "Desk overview",
+              "Record and explanation",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/governance.html",
+            "prototype": "../brand/prototype.html#/governance"
+          },
+          "investment": {
+            "name": "Investment",
+            "group": "Desks",
+            "heading": "Grow it.",
+            "order": [
+              "Header",
+              "Desk navigation",
+              "Desk overview",
+              "Record and explanation",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/investment.html",
+            "prototype": "../brand/prototype.html#/investment"
+          },
+          "protection": {
+            "name": "Protection",
+            "group": "Desks",
+            "heading": "Protect it.",
+            "order": [
+              "Header",
+              "Desk navigation",
+              "Desk overview",
+              "Record and explanation",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/protection.html",
+            "prototype": "../brand/prototype.html#/protection"
+          },
+          "succession": {
+            "name": "Succession",
+            "group": "Desks",
+            "heading": "Pass it on.",
+            "order": [
+              "Header",
+              "Desk navigation",
+              "Desk overview",
+              "Record and explanation",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/succession.html",
+            "prototype": "../brand/prototype.html#/succession"
+          },
+          "resources": {
+            "name": "Resources",
+            "group": "Resources",
+            "heading": "Watch it explained.",
+            "order": [
+              "Header",
+              "Photo introduction",
+              "Film grid",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/resources.html",
+            "prototype": "../brand/prototype.html#/resources"
+          },
+          "learn": {
+            "name": "Learn",
+            "group": "Resources",
+            "heading": "Learn your way in.",
+            "order": [
+              "Header",
+              "Photo introduction",
+              "Sample question",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/learn.html",
+            "prototype": "../brand/prototype.html#/learn"
+          },
+          "security": {
+            "name": "Security",
+            "group": "Resources",
+            "heading": "Your money stays where it is.",
+            "order": [
+              "Header",
+              "Photo introduction",
+              "Household decisions",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/security.html",
+            "prototype": "../brand/prototype.html#/security"
+          },
+          "help": {
+            "name": "Help and FAQs",
+            "group": "Resources",
+            "heading": "Before you start.",
+            "order": [
+              "Header",
+              "Page title",
+              "Help and FAQs",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/help.html",
+            "prototype": "../brand/prototype.html#/help"
+          },
+          "about": {
+            "name": "About Us",
+            "group": "Company",
+            "heading": "Why Finna exists.",
+            "order": [
+              "Header",
+              "Photo introduction",
+              "Founding story",
+              "Team",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/about.html",
+            "prototype": "../brand/prototype.html#/about"
+          },
+          "contact": {
+            "name": "Contact",
+            "group": "Company",
+            "heading": "Talk to Finna.",
+            "order": [
+              "Header",
+              "Page title",
+              "Privacy and contact",
+              "Closing",
+              "Footer"
+            ],
+            "template": "../brand/templates/contact.html",
+            "prototype": "../brand/prototype.html#/contact"
+          }
+        }
+      },
+      "scope": "At Home website only. Reference for colours, type, spacing, actions, navigation, header, footer, layouts, components, visual identity, Freya and page templates.",
+      "selector": ".sg",
+      "theme": "light",
+      "example": "../brand/index.html#foundations",
+      "focus": "Use native browser focus indicators. Keep keyboard focus visible and retain validation borders. Do not layer custom rings or shadows.",
+      "css": "/* Finna 4.0 · At Home. Load after tokens.css and chrome/fonts.css.\n   A website specimen stays in its own light palette, even in the dark guide. */\n.sg {\n  --primary:#246853;\n  --primary-pressed:#184537;\n  --bg-dark:#0D231B;\n  --primary-6:#F2F6F5;\n  --primary-12:#E5EDEA;\n  --primary-24:#CADBD6;\n  --primary-hover:#33735F;\n  --primary-72:#619283;\n  --primary-48:#96B7AC;\n  --black:#000000;\n  --text:#2C2C2C;\n  --text-secondary:#555555;\n  --text-tertiary:#737373;\n  --border:#E0E0E0;\n  --white:#FFFFFF;\n  --bg:var(--white);\n  --heading:var(--black);\n  --forest:var(--primary-pressed);\n  --ink:var(--black);\n  --muted:var(--text);\n  --tint:var(--primary-6);\n  --gutter:max(5.55556vw,calc((100vw - 1500px)/2));\n  --pad:clamp(72px,8.35vw,144px);\n  --mast:clamp(76px,6.11vw,96px);\n  color-scheme:light;\n  color:var(--ink);\n  font:400 16px/1.53 var(--font);\n  letter-spacing:-.02em;\n  -webkit-font-smoothing:antialiased;\n  text-size-adjust:100%;\n}\n.sg, .sg *, .sg *::before, .sg *::after {box-sizing:border-box}\n.sg ::selection {background:var(--primary-24);color:var(--ink)}\n.sg .sg-wrap {width:calc(100% - var(--gutter)*2);max-width:1500px;margin-inline:auto}\n.sg .sg-pad {padding-block:var(--pad)}\n.sg .sg-duo {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7%;align-items:center}\n.sg .sg-duo > * {min-width:0}\n\n/* Type. Classes let a guide show the H1 specimen without a second page title. */\n.sg :is(.sg-h1,.sg-h2,.sg-h3) {margin:0;color:var(--ink);font:500 1em/1.05 var(--font);letter-spacing:-.052em;text-wrap:balance}\n.sg .sg-h1 {font-size:clamp(52px,5.25vw,96px)}\n.sg .sg-h2 {font-size:clamp(40px,4.03vw,72px)}\n.sg .sg-h3 {font-size:clamp(21px,1.9vw,32px);line-height:1.2;letter-spacing:-.035em}\n.sg .sg-copy {margin:0;font:400 clamp(17px,1.32vw,21px)/1.55 var(--font);letter-spacing:-.02em;color:var(--muted);max-width:44ch;text-wrap:pretty}\n.sg :is(.sg-h1,.sg-h2)+.sg-copy {margin-top:var(--space-5)}\n.sg :is(.sg-h3,.sg-copy)+.sg-copy {margin-top:var(--space-3)}\n.sg.sg-statement .sg-copy {max-width:37ch}\n.sg .sg-label {font:400 var(--text-label)/1.45 var(--font);letter-spacing:-.01em;color:var(--text)}\n\n/* Standard actions. The final Sea Glass override makes forest the resting fill. */\n.sg .sg-choices {display:flex;gap:12px 30px;align-items:center;flex-wrap:wrap}\n.sg .sg-copy+:is(.sg-choices,.sg-key,.sg-link) {margin-top:28px}\n.sg :is(.sg-key,.sg-watch,.sg-link) {\n  appearance:none;border:0;box-shadow:none;background:none;cursor:pointer;touch-action:manipulation;\n  -webkit-tap-highlight-color:transparent;text-decoration:none;text-transform:none;\n  font:500 16px/1.2 var(--font);letter-spacing:-.02em;margin:0;\n}\n.sg :is(.sg-key,.sg-watch) {\n  display:inline-flex;align-items:center;justify-content:center;text-align:center;border-radius:var(--r-pill);\n  min-height:56px;padding:14px 28px;background:var(--forest);color:var(--bg);\n  transition:color var(--t-state),background var(--t-state),transform var(--t-state);\n}\n.sg .sg-key.sg-compact {min-height:46px;font-size:15px;padding:12px 22px}\n.sg .sg-link {display:inline-block;color:var(--forest);padding:12px 0;line-height:1.4;text-align:left;\n  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em;transition:color var(--t-state);overflow-wrap:anywhere}\n.sg .sg-key:is(:hover,:focus-visible,:active), .sg .sg-watch:is(:hover,:focus-visible) .sg-play {background:var(--bg-dark)}\n.sg :is(.sg-key,.sg-watch):active {transform:scale(.98)}\n.sg .sg-key.sg-inverse {background:var(--bg);color:var(--ink);color-scheme:dark}\n.sg .sg-key.sg-inverse:is(:hover,:focus-visible) {background:var(--primary-12);color:var(--forest)}\n.sg .sg-link:is(:hover,:focus-visible) {color:var(--forest);text-decoration-thickness:2px}\n.sg .sg-watch {gap:var(--space-3);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);\n  color:var(--ink);background:var(--bg);white-space:nowrap;font-size:14px;box-shadow:0 var(--space-1) var(--space-4) rgb(13 35 27/.08)}\n.sg .sg-host {display:block;width:var(--space-6);height:var(--space-6);object-fit:contain;flex:0 0 auto}\n.sg .sg-time {font-size:13px;font-weight:400;color:var(--muted)}\n.sg .sg-play {display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;border-radius:50%;background:var(--forest);color:white;transition:background var(--t-state)}\n.sg .sg-play svg {width:17px;height:17px;fill:currentColor;stroke-width:1;transition:transform var(--t-move) var(--ease)}\n.sg .sg-watch:hover svg {transform:scale(1.09)}\n\n/* At Home is full bleed. Its headline, margins and actions scale independently. */\n.sg .sg-hero {position:relative;isolation:isolate;background:var(--tint)}\n.sg .sg-hero :is(picture,picture img) {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:-1}\n.sg .sg-hero .sg-wrap {position:relative;max-width:none;width:88.88889%;min-height:42.64vw;padding-block:4.25vw 10vw}\n.sg .sg-hero .sg-h1 {font-size:5.21vw;line-height:1.015;letter-spacing:-.049em;text-wrap:initial}\n.sg .sg-hero .sg-copy {font-size:clamp(16px,1.39vw,24px);max-width:21.1em;color:var(--ink);line-height:1.45;letter-spacing:-.022em;margin-top:1.65vw;text-wrap:initial}\n.sg .sg-hero .sg-choices {margin-top:2vw;gap:2.08vw}\n.sg .sg-hero :is(.sg-key,.sg-link) {font-size:clamp(14px,1.111vw,18px)}\n.sg .sg-hero .sg-link:not(:hover,:focus-visible) {color:var(--ink)}\n.sg .sg-hero .sg-key {min-height:clamp(48px,3.89vw,64px);padding:12px clamp(19px,1.95vw,32px)}\n.sg .sg-hero .sg-watch {position:absolute;right:0;bottom:2.5vw}\n\n@media (min-width:761px) and (max-width:1100px) {\n  .sg .sg-duo {gap:5%}\n  .sg .sg-hero .sg-wrap {padding-top:3.65vw}\n  .sg .sg-hero .sg-copy {font-size:clamp(15px,1.56vw,17px)}\n  .sg .sg-play {width:34px;height:34px}\n  .sg .sg-hero .sg-choices {margin-top:1.75vw}\n  .sg .sg-hero .sg-watch {min-height:48px;padding:8px 8px 8px 12px;gap:8px;font-size:13px}\n  .sg .sg-hero .sg-host {width:24px;height:24px}\n  .sg .sg-hero .sg-key {min-height:44px;padding:12px 18px}\n}\n@media (min-width:761px) and (max-width:949px) {\n  .sg .sg-hero .sg-copy {font-size:16px;max-width:min(43vw,21.1em)}\n  .sg .sg-hero .sg-wrap {min-height:47vw}\n  .sg .sg-hero picture img {object-position:56% top}\n  .sg .sg-hero .sg-watch {bottom:2vw}\n}\n@media (min-width:761px) and (max-width:940px) {\n  .sg .sg-hero .sg-wrap {padding-top:3.2vw}\n  .sg .sg-hero .sg-h1 {font-size:5.15vw}\n  .sg .sg-hero .sg-key {padding-inline:15px}\n  .sg .sg-hero .sg-choices {gap:14px}\n}\n@media (max-width:920px) {\n  .sg .sg-key.sg-compact {min-height:48px}\n}\n@media (max-width:760px) {\n  .sg {--gutter:5.13vw;--mast:66px;--pad:clamp(64px,13vw,96px)}\n  .sg .sg-duo {grid-template-columns:minmax(0,1fr);gap:38px}\n  .sg .sg-h1 {font-size:clamp(40px,10.5vw,60px)}\n  .sg.sg-statement .sg-copy {max-width:44ch}\n  .sg .sg-h2 {font-size:clamp(35px,9vw,50px)}\n  .sg :is(.sg-h1,.sg-h2)+.sg-copy,.sg .sg-copy+:is(.sg-key,.sg-link,.sg-choices) {margin-top:18px}\n  .sg .sg-key {min-height:50px;padding:14px 22px;font-size:15px}\n  .sg .sg-key.sg-compact {font-size:14px;padding:10px 18px}\n  .sg .sg-link {font-size:15px}\n  .sg .sg-choices {column-gap:20px}\n  .sg .sg-watch {min-height:48px;padding:8px 8px 8px 12px;gap:8px;font-size:13px}\n  .sg .sg-host {width:24px;height:24px}\n  .sg .sg-play {width:36px;height:36px}\n  .sg .sg-hero .sg-wrap {padding-block:7vw 89vw;width:calc(100% - var(--gutter)*2);min-height:177.7vw;text-align:center}\n  .sg .sg-hero .sg-h1 {font-size:min(11.79vw,61px);line-height:1}\n  .sg .sg-hero .sg-copy {font-size:clamp(16px,3.85vw,19px);margin:4vw auto 0}\n  .sg .sg-hero .sg-choices {margin-top:5vw;gap:0 6.7vw;justify-content:center}\n  .sg .sg-hero :is(.sg-key,.sg-link) {font-size:clamp(14px,3.59vw,16px)}\n  .sg .sg-hero .sg-key {min-height:48px;padding-inline:clamp(12px,5.5vw,25px)}\n  .sg .sg-hero .sg-watch {left:50%;right:auto;translate:-50% 0;bottom:5vw}\n  .sg .sg-hero picture img {object-position:center center}\n}\n@media (min-width:481px) and (max-width:760px) {\n  .sg .sg-hero .sg-wrap {min-height:0;padding:38px 0 min(87vw,530px)}\n  .sg .sg-hero .sg-choices {margin-top:24px;column-gap:4vw}\n  .sg .sg-hero .sg-copy {margin-top:20px}\n  .sg .sg-hero .sg-h1 {font-size:min(9.55vw,56px)}\n}\n@media (min-width:625px) and (max-width:760px) {\n  .sg .sg-hero .sg-wrap {padding:5vw 0 62vw}\n  .sg .sg-hero .sg-h1 {font-size:7.7vw}\n  .sg .sg-hero picture img {object-position:50% 54%}\n  .sg .sg-hero .sg-watch {bottom:3vw}\n}\n@media (max-width:370px) {\n  .sg .sg-key.sg-compact {padding-inline:15px;font-size:13px}\n  .sg .sg-choices {column-gap:14px}\n  .sg .sg-hero .sg-wrap {min-height:max(177.7vw,595px);padding-block:6vw max(89vw,298px)}\n  .sg .sg-hero .sg-copy {max-width:100%;margin-top:3.4vw}\n  .sg .sg-hero .sg-key {min-height:44px;padding-inline:12px}\n  .sg .sg-hero .sg-choices {gap:0 10px;margin-top:3.8vw}\n}\n@media (max-width:319px) {\n  .sg .sg-key.sg-compact {padding-inline:12px}\n  .sg .sg-hero .sg-watch {padding-inline:6px;gap:6px}\n  .sg .sg-hero .sg-host {display:none}\n}\n\n/* At Home · site header, navigation and footer */\n.sg .sg-header {\n  position:sticky;top:var(--sg-top,0px);z-index:50;\n  background:var(--bg);box-shadow:0 1px 0 rgb(0 0 0/.04);\n}\n.sg :is(.sg-header,.sg-footer) a:not(.sg-key), .sg .sg-header summary {\n  color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;\n}\n.sg :is(.sg-header,.sg-footer) :is(a,summary) {\n  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;\n}\n.sg .sg-bar, .sg .sg-desktop, .sg .sg-account, .sg .sg-header summary {\n  display:flex;align-items:center;\n}\n.sg .sg-bar {height:var(--mast);font-weight:500;font-size:15px;letter-spacing:-.02em}\n.sg .sg-word {display:block;width:128px;flex-shrink:0}\n.sg .sg-word img {display:block;width:100%;height:auto}\n.sg .sg-bar .sg-word {margin-right:clamp(32px,4.7vw,80px)}\n.sg .sg-desktop {gap:clamp(24px,2.78vw,48px)}\n.sg .sg-header summary {list-style:none;padding:0;border:0;background:none;text-align:left}\n.sg .sg-header summary::-webkit-details-marker {display:none}\n.sg .sg-desktop > a, .sg .sg-desktop summary, .sg .sg-login {padding-block:14px}\n.sg .sg-desktop summary {gap:6px}\n.sg .sg-header .sg-ic {width:16px;height:16px;flex-shrink:0;vertical-align:middle;transition:transform var(--t-move) var(--ease)}\n.sg .sg-menu[open] [data-sg-icon=chevron] {transform:rotate(-180deg)}\n.sg .sg-account {margin-left:auto;gap:var(--space-6)}\n.sg .sg-menu {position:relative}\n.sg .sg-drop, .sg .sg-mobile nav {\n  position:absolute;background:var(--bg);box-shadow:0 16px 40px rgb(0 0 0/.10);border:1px solid var(--border);\n}\n.sg .sg-drop {top:100%;left:-24px;width:240px;padding:8px;border-radius:var(--r-card)}\n.sg .sg-drop a, .sg .sg-mobile nav a {display:block;padding:13px 15px;border-radius:var(--r-chip)}\n.sg .sg-drop a:is(:hover,:focus-visible) {background:var(--primary-12)}\n.sg .sg-mobile nav a:hover {background:var(--tint)}\n.sg .sg-header .sg-desktop > a:hover, .sg .sg-header .sg-login:hover,\n.sg .sg-header .sg-desktop summary:hover, .sg .sg-header .sg-menu[open] summary {\n  color:var(--forest);text-decoration:underline;text-underline-offset:6px;\n}\n.sg .sg-mobile, .sg .sg-mobile[open] [data-sg-icon=menu], .sg .sg-mobile:not([open]) [data-sg-icon=close] {display:none}\n.sg .sg-mobile nav {\n  inset:100% 0 auto;padding:12px calc(var(--gutter) - 12px) 28px;\n  max-height:calc(100dvh - var(--mast) - var(--sg-top,0px));overflow:auto;overscroll-behavior:contain;\n}\n.sg .sg-mobile summary {justify-content:center;width:48px;height:48px;margin-right:-10px}\n.sg .sg-mobile summary .sg-ic {width:28px;height:28px}\n.sg .sg-mobile nav strong {\n  display:block;font-size:14px;font-weight:500;color:var(--forest);padding:16px 15px 4px;\n  margin-top:8px;border-top:1px solid var(--border);\n}\n@media (prefers-reduced-motion:no-preference) {\n  @keyframes sg-enter {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}\n  .sg .sg-menu[open] > .sg-drop {animation:sg-enter var(--t-move) var(--ease)}\n}\n\n.sg .sg-footer {padding:80px 0 38px;scroll-margin-top:var(--mast)}\n.sg .sg-columns {display:grid;grid-template-columns:2fr repeat(3,1fr);gap:24px}\n.sg .sg-columns h3 {margin:0 0 16px;color:var(--ink);font:500 17px/1.2 var(--font);letter-spacing:-.02em;text-wrap:balance}\n.sg .sg-footer .sg-columns a:not(.sg-word) {display:block;font-size:15px;padding-block:9px;width:fit-content;color:var(--muted)}\n.sg .sg-footer .sg-columns a:hover {text-decoration:underline;text-underline-offset:4px}\n.sg .sg-notice {margin-top:58px;padding-top:24px;border-top:1px solid var(--border)}\n.sg .sg-notice p {margin:0;text-wrap:pretty}\n.sg .sg-notice, .sg .sg-notice p {font-size:13px;letter-spacing:-.01em;line-height:1.65;color:var(--muted);max-width:unset}\n.sg .sg-footnote {display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);margin-top:16px;flex-wrap:wrap}\n\n@media (min-width:1800px) {\n  .sg .sg-bar {width:88.88889%;max-width:none}\n}\n@media (max-width:920px) {\n  .sg .sg-bar .sg-desktop, .sg .sg-account .sg-login {display:none}\n  .sg .sg-bar .sg-mobile {display:block;margin-left:20px}\n  .sg .sg-bar .sg-word {margin-right:auto}\n  .sg .sg-columns {grid-template-columns:1.4fr repeat(3,1fr)}\n}\n@media (max-width:760px) {\n  .sg .sg-word {width:102px}\n  .sg .sg-bar .sg-mobile {margin-left:15px}\n  .sg .sg-footer {padding:54px 0 34px}\n  .sg .sg-columns {grid-template-columns:1fr 1fr;gap:36px 22px}\n  .sg .sg-columns > div:first-child, .sg .sg-columns > div:last-child h3 {grid-column:span 2}\n  .sg .sg-columns > div:last-child {\n    grid-column:span 2;border-top:1px solid var(--border);padding-top:20px;\n    display:grid;grid-template-columns:1fr 1fr;column-gap:22px;\n  }\n  .sg .sg-columns h3 {margin-bottom:12px}\n  .sg .sg-notice {margin-top:32px}\n  .sg .sg-footnote {gap:6px}\n}\n@media (max-width:370px) {\n  .sg .sg-bar .sg-mobile {margin-left:10px}\n  .sg .sg-footer .sg-columns a:not(.sg-word) {font-size:14px}\n}\n@media (max-width:319px) {\n  .sg .sg-bar .sg-word {width:84px}\n  .sg .sg-bar .sg-mobile {margin-left:3px}\n}\n\n/* Skip navigation in the full preview. The embedded example uses the guide's landmarks. */\n.sg .sg-skip {\n  position:fixed;top:-200px;left:var(--space-4);z-index:101;padding:var(--space-4);\n  background:var(--bg);color:inherit;text-decoration:none;\n}\n.sg .sg-skip:focus {top:10px}\n.sg #site-content:focus {outline:none}\n.sg[data-sg-preview] {background:var(--bg)}\n\n/* Destination feedback only in the guide's previews. */\n.sg .sg-feedback:not(:empty) {\n  position:fixed;inset:auto 16px 24px;z-index:60;margin-inline:auto;max-width:calc(100% - 32px);\n  width:fit-content;padding:12px 20px;background:var(--bg-dark);color:var(--white);\n  border-radius:var(--r-card);font-size:14px;overflow-wrap:anywhere;pointer-events:none;\n}\n\n/* At Home · page layouts. Place sections inside a full-width .sg root. */\n.sg .sg-feature {\n  display:grid;grid-template-columns:1fr 1fr;background:var(--primary-6);\n}\n.sg .sg-feature > div {align-self:center;padding:clamp(64px,7vw,140px) 5vw clamp(64px,7vw,140px) var(--gutter)}\n.sg .sg-feature > img {display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:55% 50%}\n.sg :is(.sg-feature,.sg-title) .sg-copy {font-size:var(--text-subhead);max-width:33ch}\n.sg .sg-title {border-bottom:1px solid var(--border)}\n.sg .sg-title .sg-h1 {font-size:clamp(48px,4.65vw,82px)}\n.sg .sg-title .sg-link {margin-top:18px}\n.sg .sg-narrative {align-items:start;border-top:1px solid var(--border)}\n.sg .sg-parts > div {padding:25px 0;border-bottom:1px solid var(--border)}\n.sg .sg-parts > div:first-child {padding-top:0}\n.sg .sg-parts .sg-h3 {font-size:clamp(20px,1.56vw,26px)}\n.sg .sg-parts .sg-copy {font-size:clamp(16px,1.21vw,19px)}\n\n.sg .sg-triptych {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6);margin-top:48px}\n.sg .sg-triptych .sg-h3 {font-size:clamp(19px,1.65vw,28px)}\n.sg .sg-video {color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;touch-action:manipulation}\n.sg .sg-video img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}\n.sg .sg-video .sg-label {display:block;margin:16px 0 6px}\n.sg .sg-video:hover .sg-h3 {text-decoration:underline;text-underline-offset:5px}\n.sg .sg-triptych + .sg-link {margin-top:22px}\n\n.sg .sg-closing {\n  position:relative;isolation:isolate;display:grid;align-content:center;\n  min-height:max(510px,41vw);background:var(--bg-dark);color:var(--bg);\n}\n.sg .sg-closing::before {\n  content:\"\";position:absolute;inset:0;z-index:-1;\n  background:linear-gradient(90deg,rgba(0,0,0,.79) 0%,rgba(0,0,0,.65) 36%,rgba(0,0,0,0) 69%);\n}\n.sg .sg-closing > img {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}\n.sg .sg-closing .sg-wrap {padding-block:80px}\n.sg .sg-closing .sg-h2 {max-width:11em;font-size:clamp(48px,4.65vw,80px);color:inherit}\n.sg .sg-closing .sg-copy {color:inherit;max-width:min(36vw,37ch)}\n@media (min-width:761px) and (max-width:1100px) {\n  .sg .sg-feature > div {padding-inline:4.7vw}\n  .sg .sg-closing > img {object-position:58% center}\n}\n@media (min-width:761px) and (max-width:940px) {\n  .sg .sg-closing .sg-copy {max-width:40vw}\n}\n@media (min-width:761px) and (max-width:920px) {\n  .sg :is(.sg-title,.sg-feature) .sg-h1 {font-size:clamp(40px,5.25vw,48px)}\n}\n@media (max-width:760px) {\n  .sg .sg-title {gap:24px}\n  .sg .sg-title .sg-h1 {font-size:clamp(40px,10.5vw,60px)}\n  .sg .sg-feature {grid-template-columns:minmax(0,1fr)}\n  .sg .sg-feature > img {height:auto;aspect-ratio:1.27;object-position:center}\n  .sg .sg-feature > div {padding:50px var(--gutter)}\n  .sg :is(.sg-feature,.sg-title) .sg-copy {font-size:18px}\n  .sg .sg-triptych {grid-template-columns:1fr;gap:36px;margin-top:30px}\n  .sg .sg-closing {min-height:max(600px,133vw);align-content:start}\n  .sg .sg-closing > img {object-position:70% 50%}\n  .sg .sg-closing::before {background:linear-gradient(180deg,rgba(0,0,0,.81),rgba(0,0,0,.72) 36%,rgba(0,0,0,0) 61%)}\n  .sg .sg-closing .sg-wrap {padding-block:46px}\n  .sg .sg-closing .sg-h2 {font-size:clamp(39px,10.5vw,56px);max-width:10em}\n  .sg .sg-closing .sg-copy {max-width:34ch;font-size:16px}\n}\n\n/* At Home · working components. The website palette remains light in the guide. */\n.sg {--bg-sunken:#F0F0F0;--border-strong:#CCCCCC}\n.sg-ui [hidden] {display:none!important}\n.sg.sg-ui :where(button:not(.sg-watch),summary),.sg .sg-dismiss {\n  appearance:none;border:0;padding:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;\n  text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;\n}\n.sg-ui summary {list-style:none}\n.sg-ui summary::-webkit-details-marker {display:none}\n.sg-ui :is(b,strong) {font-weight:500}\n.sg-ui small,.sg .sg-dateline {font-size:var(--text-label);letter-spacing:-.01em;line-height:1.45;color:var(--text)}\n.sg .sg-icon {width:24px;height:24px;flex-shrink:0;vertical-align:middle;transition:transform var(--t-move) var(--ease)}\n.sg .sg-icon[data-sg-icon=chevron] {width:19px;height:19px}\n.sg details[open]>summary>[data-sg-icon=chevron] {transform:rotate(-180deg)}\n.sg details[open]>summary>[data-sg-icon=plus],.sg button[aria-expanded=true]>[data-sg-icon=plus] {transform:rotate(45deg)}\n\n/* Household record and its source disclosures. */\n.sg .sg-problem {align-items:start}\n.sg .sg-problem>div:first-child {padding-top:2.4vw}\n.sg .sg-problem .sg-copy, .sg .sg-trust .sg-copy {max-width:37ch}\n.sg .sg-ledger, .sg .sg-sheet, .sg .sg-paper {font-variant-numeric:tabular-nums;letter-spacing:-.02em;font-size:clamp(15px,1.23vw,19px)}\n.sg .sg-ledger {padding:0 0 0 var(--space-5)}\n.sg .sg-ledger details[open] .sg-marked {font-weight:500}\n.sg .sg-ledger .sg-dateline {border-color:var(--forest)}\n.sg .sg-dateline, .sg .sg-line, .sg .sg-evidence>summary, .sg .sg-faqs summary, .sg .sg-how summary, .sg .sg-desk button, .sg .sg-modal-header, .sg .sg-filmfoot {display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)}\n.sg .sg-dateline {border-bottom:2px solid currentColor;padding-bottom:16px}\n.sg .sg-dateline span:last-child {text-align:right}\n.sg .sg-allocation, .sg .sg-band {height:10px;display:flex;position:relative;background:var(--primary-24);border-radius:var(--r-pill);margin-bottom:20px}\n.sg .sg-allocation i, .sg .sg-band i {background:var(--primary)}\n.sg .sg-allocation i:first-child {border-radius:var(--r-pill) 0 0 var(--r-pill)}\n.sg .sg-line, .sg .sg-evidence summary {padding:17px 0}\n.sg .sg-line, .sg .sg-evidence {border-bottom:1px solid var(--border)}\n.sg .sg-line b, .sg .sg-evidence b {text-align:right}\n.sg .sg-evidence b {margin-left:auto}\n.sg .sg-evidence>div {background:var(--tint);padding:18px 22px;font-size:clamp(14px,1.08vw,17px)}\n.sg .sg-evidence .sg-line {padding:7px 0;border:0}\n.sg .sg-evidence .sg-line+small {color:var(--forest)}\n.sg .sg-evidence>div>small:first-child {display:block;margin-bottom:4px}\n.sg .sg-evidence summary:hover, .sg .sg-faqs summary:hover, .sg .sg-how summary:hover {color:var(--forest)}\n.sg .sg-drawing {display:block;width:100%;height:auto;aspect-ratio:2.26;object-fit:cover;object-position:50% 49%;margin-bottom:24px}\n.sg .sg-totals summary {color:var(--forest);font-weight:500}\n.sg .sg-totals .sg-line:last-child {margin-top:7px;border-top:1px solid var(--primary-24);padding-top:12px}\n.sg .sg-sheet details[open]>div, .sg .sg-ledger .sg-evidence>div {background:var(--primary-12)}\n\n/* Five desks and the individual desk links. */\n.sg .sg-desk button {scroll-margin-top:calc(var(--sg-top, var(--mast)) + 1rem)}\n.sg .sg-tabs a {color:inherit;text-decoration:none;touch-action:manipulation}\n.sg .sg-office-title {margin-bottom:clamp(42px,4.7vw,72px);text-align:center}\n.sg .sg-office-title .sg-copy {margin:18px auto 0;max-width:none}\n.sg .sg-desks {display:grid;grid-template-columns:42% 52%;column-gap:6%;grid-template-rows:repeat(5,auto)}\n.sg .sg-desk {display:contents}\n.sg .sg-desk>.sg-h3 {grid-column:1;align-self:stretch}\n.sg .sg-desk button {width:100%;height:100%;min-height:94px;font-size:clamp(24px,2.4vw,40px);padding-block:26px;border-top:1px solid var(--border);letter-spacing:-.04em}\n.sg .sg-desk:last-child button {border-bottom:1px solid var(--border)}\n.sg .sg-desk button small {margin-left:auto;font-size:clamp(14px,1.08vw,17px);font-weight:400}\n.sg .sg-desk button[aria-expanded=true], .sg .sg-desk button[aria-expanded=true] small, .sg .sg-desk button:hover {color:var(--forest)}\n.sg .sg-desk button[aria-expanded=true] {border-top:2px solid currentColor}\n.sg .sg-view {grid-row:1/6;grid-column:2;background:var(--tint);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,3.8vw,64px);border-radius:var(--r-card)}\n.sg .sg-trail {margin-top:32px}\n.sg .sg-trail .sg-copy {font-size:clamp(17px,1.4vw,24px);color:var(--ink);font-weight:500;line-height:1.35;max-width:36ch;letter-spacing:-.035em}\n.sg .sg-trail .sg-link {margin:2px 0 0;color:var(--forest);font-size:15px}\n.sg .sg-sheet .sg-dateline {color:var(--forest)}\n.sg .sg-sheet .sg-h3 {margin:24px 0;font-size:clamp(26px,2.5vw,46px);text-wrap:initial}\n.sg .sg-sheet .sg-evidence, .sg .sg-sheet .sg-line {border-color:var(--primary-24)}\n.sg .sg-sheet .sg-evidence>div {background:var(--bg);color:var(--forest)}\n.sg .sg-sheet>.sg-link {margin-top:20px}\n.sg .sg-marked {color:var(--forest)}\n.sg .sg-band {margin-block:36px 20px}\n.sg .sg-band i {position:absolute;inset:0 auto 0 20%;width:15%}\n.sg .sg-band b {position:absolute;left:38%;top:50%;width:3px;height:24px;transform:translate(-50%,-50%);background:var(--ink)}\n.sg .sg-allocation i:first-child {width:62.48%}\n.sg .sg-allocation i:nth-child(2) {width:11.17%;background:var(--primary-72)}\n.sg .sg-allocation i:last-child {flex:1;background:var(--primary-24);border-radius:0 var(--r-pill) var(--r-pill) 0}\n.sg .sg-tabs {display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,70px);border-top:1px solid var(--border);font-size:15px;font-weight:500}\n.sg .sg-tabs a {padding:21px 0;border-bottom:3px solid transparent}\n.sg .sg-tabs a:hover, .sg .sg-tabs a[aria-current] {color:var(--forest);border-bottom-color:currentColor}\n.sg .sg-deskpage {background:var(--tint)}\n.sg .sg-deskpage .sg-sheet, .sg .sg-paper {padding:clamp(24px,3.25vw,56px);background:var(--bg);border-radius:var(--r-card)}\n.sg .sg-deskpage .sg-sheet .sg-evidence>div {background:var(--tint)}\n.sg .sg-paper {background:var(--tint)}\n.sg .sg-deskpage .sg-copy {font-size:var(--text-subhead);max-width:33ch}\n\n/* Numbered process, independent questions and sample learning activity. */\n.sg .sg-how {display:grid;grid-template-columns:1fr 1fr;background:var(--primary-6)}\n.sg .sg-how>img {display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:55% 50%}\n.sg .sg-how>div {padding:clamp(64px,7vw,140px) var(--gutter) clamp(64px,7vw,140px) 6.25vw;align-self:center}\n.sg .sg-how>div .sg-h2 {margin-bottom:clamp(28px,3.3vw,56px)}\n.sg .sg-how summary, .sg .sg-faqs summary {font-size:clamp(18px,1.5vw,24px);letter-spacing:-.035em;font-weight:500;line-height:1.3;padding:23px 0}\n.sg .sg-how summary, .sg .sg-trust .sg-faqs summary {justify-content:start;gap:18px}\n.sg .sg-how summary span {flex:0 0 25px;color:var(--forest);font-size:15px;font-variant-numeric:tabular-nums}\n.sg .sg-how summary svg, .sg .sg-trust .sg-faqs summary [data-sg-icon=plus] {margin-left:auto}\n.sg .sg-how details {border-top:1px solid var(--border-strong)}\n.sg .sg-how details .sg-copy, .sg .sg-faqs details .sg-copy {font-size:clamp(16px,1.18vw,19px);margin:-4px 0 24px}\n.sg .sg-how details .sg-copy, .sg .sg-trust .sg-faqs details .sg-copy {margin-left:43px}\n.sg .sg-how .sg-link {margin-top:24px}\n.sg .sg-faqs details {border-top:1px solid var(--border)}\n.sg .sg-faqs details:last-child {border-bottom:1px solid var(--border)}\n.sg .sg-trust .sg-faqs summary .sg-icon:first-child {color:var(--forest)}\n.sg .sg-trust .sg-choices {column-gap:24px}\n.sg .sg-trust .sg-choices .sg-link {font-size:15px}\n.sg .sg-paper .sg-h3 {margin:14px 0 24px;font-size:clamp(21px,1.75vw,28px)}\n.sg .sg-option {display:block;width:100%;margin-top:10px;padding:15px 20px;border:1px solid var(--primary-24);border-radius:var(--r-chip);background:var(--bg);font-size:16px}\n.sg .sg-option:hover {border-color:var(--forest)}\n.sg .sg-option[aria-pressed=true] {background:var(--forest);color:var(--bg)}\n.sg .sg-result:not(:empty) {font-size:16px;margin-top:24px}\n\n/* Plan comparison. Keep native table semantics and the mobile plan names. */\n.sg .sg-table-wrap table {\n  width:100%;max-width:none;border-collapse:collapse;line-height:1.4;font-size:inherit;\n  background:transparent;box-shadow:none;border:0;border-radius:0\n}\n.sg .sg-table-wrap :is(th,td) {text-transform:none;color:inherit;font:inherit;letter-spacing:inherit;background:transparent}\n.sg .sg-table-wrap th {font-weight:500}\n.sg .sg-table-wrap tr:hover td {background:transparent}\n.sg .sg-table-wrap {margin:48px 0 32px;overflow-x:auto}\n.sg .sg-table-wrap td, .sg .sg-table-wrap th {padding:22px 18px;text-align:left;width:25%;border-bottom:1px solid var(--border)}\n.sg .sg-table-wrap thead th {font-size:clamp(18px,1.55vw,25px);vertical-align:bottom;background:var(--tint);color:var(--forest)}\n.sg .sg-table-wrap th:first-child {padding-left:0;background:var(--bg)}\n.sg .sg-compare .sg-copy {max-width:60ch}\n\n/* Welcome film. Native dialog, controls and captions. */\nbody:has(.sg-film[open]) {overflow:hidden}\n.sg .sg-feature .sg-watch {margin-top:28px}\n.sg .sg-film {margin:auto;font:400 16px/1.53 var(--font);letter-spacing:-.02em}\n.sg .sg-film-note {margin:12px 0 0;font-size:13px;letter-spacing:-.01em;line-height:1.65;color:var(--muted);max-width:unset}\n.sg .sg-film .sg-dismiss {\n  display:inline-flex;align-items:center;justify-content:center;line-height:1.2;font-size:16px;\n  font-weight:500;letter-spacing:-.02em;border-radius:var(--r-pill);transition:background var(--t-state);\n  min-height:44px;width:44px;background:var(--bg-sunken);color:var(--ink)\n}\n.sg .sg-film .sg-dismiss:hover {background:var(--primary-24)}\n.sg .sg-film {background:var(--bg);border:0;border-radius:var(--r-card);padding:0;width:min(94vw,1050px);max-width:none;max-height:92dvh;color:var(--ink);overscroll-behavior:contain}\n.sg .sg-film::backdrop {background:rgb(0 0 0/.72)}\n.sg .sg-modal-content {padding:20px 24px 24px}\n.sg .sg-modal-header {margin-bottom:16px}\n.sg .sg-modal-header .sg-h2 {font-size:clamp(23px,2.3vw,32px)}\n.sg .sg-film video {display:block;width:100%;height:auto;background:var(--black);aspect-ratio:16/9;object-fit:contain;max-height:65dvh}\n.sg .sg-filmfoot {margin-top:20px;font-size:15px}\n.sg .sg-filmfoot a:first-child {color:inherit;text-decoration:underline;text-underline-offset:4px}\n\n@media (prefers-reduced-motion:no-preference) {\n  @keyframes sg-enter {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}\n  @keyframes sg-highlight {from{background:var(--primary-24)}}\n  .sg .sg-view:not([hidden]),.sg .sg-film[open],.sg-ui details[open]>.sg-copy {animation:sg-enter var(--t-move) var(--ease)}\n  .sg .sg-evidence[open]>div {animation:sg-highlight var(--t-move) var(--ease)}\n}\n@media (min-width:761px) {\n  .sg .sg-desk button[aria-expanded=true] {cursor:default}\n  .sg .sg-desk button[aria-expanded=true] svg {visibility:hidden}\n}\n@media (min-width:761px) and (max-width:1100px) {\n  .sg .sg-ledger {padding-left:0}\n  .sg .sg-desks {grid-template-columns:41% 55%;column-gap:4%}\n  .sg .sg-desk button {gap:10px;min-height:85px}\n  .sg .sg-view {padding:25px}\n  .sg .sg-how>div {padding-inline:4.7vw}\n  .sg .sg-how summary, .sg .sg-trust .sg-faqs summary {gap:11px}\n  .sg .sg-how details .sg-copy, .sg .sg-trust .sg-faqs details .sg-copy {margin-left:36px}\n}\n@media (min-width:761px) and (max-width:940px) {\n  .sg .sg-trust .sg-choices {gap:3px 20px}\n}\n@media (min-width:761px) and (max-width:920px) {\n  .sg .sg-deskpage .sg-h1 {font-size:clamp(40px,5.25vw,48px)}\n}\n@media (max-width:920px) {\n  .sg .sg-evidence .sg-line {flex-wrap:wrap;row-gap:2px}\n  .sg .sg-office-title .sg-copy {max-width:36ch}\n  .sg .sg-tabs {gap:24px}\n}\n@media (max-width:760px) {\n  .sg .sg-problem>div:first-child {padding:0}\n  .sg .sg-problem .sg-copy {max-width:44ch}\n  .sg .sg-ledger {padding:0}\n  .sg .sg-drawing {aspect-ratio:1.9}\n  .sg .sg-evidence>div {padding-inline:14px}\n  .sg .sg-dateline {font-size:13px}\n  .sg .sg-line, .sg .sg-evidence summary {gap:8px}\n  .sg .sg-office-title {text-align:left;margin-bottom:32px}\n  .sg .sg-office-title .sg-copy {margin:16px 0 0}\n  .sg .sg-desks, .sg .sg-desk {display:block}\n  .sg .sg-desk button {min-height:74px;padding:20px 0}\n  .sg .sg-desk button small {font-size:14px}\n  .sg .sg-view {padding:22px 18px;margin:0 0 18px}\n  .sg .sg-trail {margin-top:22px}\n  .sg .sg-trail .sg-link {padding-bottom:4px}\n  .sg .sg-sheet .sg-dateline {gap:6px;font-size:12px}\n  .sg .sg-sheet .sg-h3 {margin:18px 0}\n  .sg .sg-sheet .sg-evidence>div {padding:14px}\n  .sg .sg-how>img {height:auto;aspect-ratio:1.27;object-position:center}\n  .sg .sg-how>div {padding:50px var(--gutter)}\n  .sg .sg-how summary, .sg .sg-faqs summary {gap:12px;padding:20px 0;font-size:17px}\n  .sg .sg-how details .sg-copy, .sg .sg-trust .sg-faqs details .sg-copy {margin-left:37px}\n  .sg .sg-how .sg-link {margin-top:12px}\n  .sg .sg-trust .sg-choices {gap:0 18px}\n  .sg .sg-trust .sg-choices .sg-link {font-size:14px}\n  .sg .sg-modal-content {padding:12px}\n  .sg .sg-modal-header {margin-bottom:10px}\n  .sg .sg-filmfoot {font-size:14px}\n  .sg .sg-filmfoot .sg-key {font-size:13px;padding:12px}\n  .sg .sg-film-note {font-size:12px}\n  .sg .sg-tabs {font-size:14px;justify-content:flex-start;flex-wrap:wrap;gap:0 20px;padding:8px 0}\n  .sg .sg-tabs a {padding:10px 0}\n  .sg .sg-deskpage .sg-sheet, .sg .sg-paper {padding:22px 18px}\n  .sg .sg-deskpage .sg-copy {font-size:18px}\n  .sg .sg-table-wrap {overflow:visible;margin:32px 0}\n  .sg .sg-table-wrap table, .sg .sg-table-wrap tbody, .sg .sg-table-wrap tr, .sg .sg-table-wrap th, .sg .sg-table-wrap td {display:block;width:100%;min-width:0}\n  .sg .sg-table-wrap thead {position:absolute;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}\n  .sg .sg-table-wrap tbody th:first-child {position:static;background:var(--tint);padding:14px;font-size:17px;color:var(--forest);border-bottom:0}\n  .sg .sg-table-wrap td {display:grid;grid-template-columns:42% 1fr;gap:10px;text-align:right;font-size:15px;padding:14px}\n  .sg .sg-table-wrap td:before {content:attr(data-plan);font-weight:500;text-align:left}\n  .sg .sg-table-wrap tr {margin-bottom:24px}\n  .sg .sg-how details .sg-copy, .sg .sg-faqs details .sg-copy {font-size:16px}\n  .sg .sg-how {grid-template-columns:minmax(0,1fr)}\n  .sg .sg-table-wrap table {overflow:visible}\n}\n@media (max-width:370px) {\n  .sg .sg-ledger, .sg .sg-sheet {font-size:14px}\n  .sg .sg-evidence summary, .sg .sg-line, .sg .sg-sheet .sg-dateline {flex-wrap:wrap;row-gap:2px}\n}\n\n/* About · Who we are. Keep faces near the upper third of the frame. */\n.sg .sg-people figure {margin:0}\n.sg .sg-people img {display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}\n.sg .sg-people figcaption {margin-top:20px}\n.sg .sg-people figcaption .sg-copy {margin-top:6px}\n@media (max-width:760px) {\n  .sg .sg-people figure {display:grid;grid-template-columns:38% auto;align-items:center;gap:20px}\n  .sg .sg-people figcaption {margin:0}\n  .sg .sg-people img {aspect-ratio:1}\n}\n\n/* At Home · Sea Glass. Only the introduction has the stronger mist backdrop. */\n.sg.sg-freya-scene {background:var(--bg)}\n.sg .sg-freya {background:var(--primary-12)}\n.sg .sg-freya .sg-duo {padding-block:clamp(var(--space-7),6.1vw,104px);gap:5%;align-items:start}\n.sg .sg-freya-copy {position:relative}\n.sg .sg-freya-copy :is(.sg-h1,.sg-h2) {font-size:clamp(38px,3.65vw,64px)}\n.sg .sg-freya-copy .sg-copy {max-width:32ch}\n.sg .sg-decision {display:block}\n.sg .sg-freya-copy .sg-link {margin-top:var(--space-3)}\n.sg .sg-freya-portrait {\n  position:relative;isolation:isolate;width:clamp(128px,11.1vw,180px);aspect-ratio:1;\n  transform:translateX(-15%);margin:0 0 var(--space-5)\n}\n.sg .sg-freya-portrait::after {\n  content:\"\";position:absolute;inset:auto 0 0 26%;width:46%;height:6%;z-index:-1;\n  background:radial-gradient(ellipse closest-side,var(--primary-pressed),transparent);opacity:.14\n}\n.sg .sg-freya-portrait :is(.sg-character,canvas) {display:block;width:100%;height:auto;margin:0;object-fit:contain}\n.sg .sg-freya-portrait canvas {position:absolute;inset:0;pointer-events:none}\n.sg .sg-freya-portrait.responding .sg-character {opacity:0}\n.sg .sg-ask {\n  margin:0;border:1px solid var(--primary-24);background:var(--bg);border-radius:var(--r-card);\n  padding:clamp(var(--space-5),3.12vw,48px)\n}\n.sg .sg-ask .sg-sample {\n  padding-bottom:var(--space-4);font-size:var(--text-label);line-height:1.45;letter-spacing:-.01em;color:var(--forest)\n}\n.sg .sg-exchange {border-top:1px solid var(--primary-24)}\n.sg .sg-exchange summary {display:flex;align-items:center;gap:var(--space-3)}\n.sg .sg-exchange summary:hover {color:var(--forest)}\n.sg .sg-exchange>summary {\n  justify-content:space-between;font-size:clamp(17px,1.41vw,22px);font-weight:500;\n  letter-spacing:-.035em;line-height:1.35;padding-block:var(--space-5)\n}\n.sg .sg-exchange[open]>summary {padding-bottom:var(--space-4)}\n.sg .sg-exchange:last-child:not([open])>summary {padding-bottom:4px}\n.sg .sg-spoken {display:flex;align-items:center;gap:14px}\n.sg .sg-spoken .sg-copy {font-size:clamp(16px,1.25vw,20px)}\n.sg .sg-answer {position:relative;padding-left:var(--space-5);padding-bottom:var(--space-5)}\n.sg .sg-answer::before {content:\"\";position:absolute;left:0;top:0;bottom:var(--space-5);width:var(--key-offset);background:var(--primary-48)}\n.sg .sg-source {margin:var(--space-4) 0 0;background:var(--primary-6);font-size:14px;color:var(--forest);border-radius:var(--r-chip)}\n.sg .sg-source summary {justify-content:start;padding:14px 18px;font-weight:500}\n.sg .sg-source summary :last-child {margin-left:auto}\n.sg .sg-source .sg-icon {width:19px;height:19px}\n.sg .sg-entry {padding:0 18px 12px;color:var(--text)}\n.sg .sg-entry .sg-line {padding:12px 0 7px;border:0;border-top:1px solid var(--primary-24)}\n.sg .sg-entry small {color:var(--forest)}\n.sg .sg-entry .sg-link {display:block;width:fit-content;font-size:14px;padding-block:12px 6px}\n@media (prefers-reduced-motion:no-preference) {\n  .sg :is(.sg-answer,.sg-entry) {animation:sg-enter var(--t-move) var(--ease)}\n  .sg .sg-entry .sg-line {animation:sg-highlight var(--t-move) var(--ease)}\n}\n@media (max-width:1100px) {\n  .sg .sg-freya .sg-duo {gap:var(--space-6)}\n  .sg .sg-freya-copy :is(.sg-h1,.sg-h2) {font-size:clamp(32px,3.8vw,42px)}\n  .sg .sg-ask {padding:var(--space-5)}\n  .sg .sg-exchange>summary {padding-block:var(--space-4)}\n  .sg .sg-answer {padding-left:var(--space-4)}\n}\n@media (max-width:760px) {\n  .sg .sg-freya .sg-duo {padding-block:var(--space-7)}\n  .sg .sg-freya-copy {display:flex;flex-direction:column;align-items:center;text-align:center}\n  .sg .sg-freya-copy :is(.sg-h1,.sg-h2) {font-size:clamp(32px,8.35vw,46px)}\n  .sg .sg-freya-portrait {width:clamp(88px,26vw,128px);transform:none;margin:0 auto var(--space-4)}\n  .sg .sg-freya-copy .sg-link {margin-top:var(--space-2)}\n  .sg .sg-ask {width:100%}\n  .sg .sg-spoken {gap:12px}\n  .sg .sg-spoken .sg-copy {font-size:16px}\n  .sg .sg-source summary {padding:12px}\n  .sg .sg-entry {padding-inline:14px}\n}\n@media (max-width:390px) {\n  .sg .sg-ask {padding:var(--space-4)}\n  .sg .sg-answer {padding-left:var(--space-3)}\n  .sg .sg-source summary {padding:var(--space-3);gap:var(--space-2)}\n  .sg .sg-entry {padding-inline:var(--space-3)}\n  .sg .sg-entry .sg-line {flex-wrap:wrap;row-gap:var(--space-1)}\n}\n\n/* At Home forms · the new controls use the website palette in either guide theme. */\n.sg .sg-form, .sg.sg-form {\n  --warning:#E54B28;--warning-dark:#661C28;\n  --field-edge:var(--text-tertiary);--control-height:52px;\n  color:var(--ink);font:400 16px/1.53 var(--font);letter-spacing:-.02em;color-scheme:light\n}\n.sg .sg-form [hidden] {display:none!important}\n.sg .sg-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5) var(--space-4)}\n.sg .sg-fields > * {min-width:0}\n.sg .sg-wide {grid-column:1/-1}\n.sg .sg-field {display:grid;align-content:start;gap:var(--space-2);min-width:0;margin:0}\n.sg .sg-field label,.sg .sg-caption,.sg .sg-group legend {\n  margin:0;padding:0;color:var(--ink);font:500 15px/1.4 var(--font);letter-spacing:-.02em\n}\n.sg .sg-control {\n  display:block;width:100%;min-width:0;min-height:var(--control-height);margin:0;\n  padding:13px 16px;border:1px solid var(--field-edge);border-radius:var(--r-card);\n  color:var(--ink);background:var(--bg);font:400 16px/1.5 var(--font);letter-spacing:-.02em;\n  text-align:left;box-shadow:none;accent-color:var(--forest);caret-color:var(--forest);\n  transition:background var(--t-state),border-color var(--t-state)\n}\n.sg .sg-control::placeholder {color:var(--text-secondary);opacity:1}\n.sg textarea.sg-control {resize:vertical;min-height:128px}\n/* Keep date editing, locale, keyboard stepping and the system calendar. */\n.sg input.sg-control[type=number] {appearance:textfield;font-variant-numeric:tabular-nums}\n.sg input.sg-control[type=number]::-webkit-inner-spin-button,\n.sg input.sg-control[type=number]::-webkit-outer-spin-button {appearance:none;margin:0}\n.sg input.sg-control[type=date] {\n  height:var(--control-height);padding-block:0;padding-inline-end:4px;\n  font-variant-numeric:tabular-nums\n}\n.sg input.sg-control[type=date]::-webkit-datetime-edit {padding:0}\n.sg input.sg-control[type=date]::-webkit-calendar-picker-indicator {\n  box-sizing:border-box;width:44px;height:44px;margin:0;padding:0;cursor:pointer;\n  border-radius:50%;opacity:1;background-position:center;background-repeat:no-repeat;background-size:20px\n}\n@media (forced-colors:none) {\n  .sg input.sg-control[type=date]::-webkit-calendar-picker-indicator {\n    background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23184537' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.1M8 17h1m3 0h1'/%3E%3C/svg%3E\")\n  }\n  .sg input.sg-control[type=date]:enabled::-webkit-calendar-picker-indicator:hover {background-color:var(--primary-12)}\n}\n.sg input.sg-control[type=date]:disabled::-webkit-calendar-picker-indicator {cursor:not-allowed;opacity:.5}\n/* Keep the select as the form control. Browsers without a stylable picker\n   use their native menu, including assistive input and platform shortcuts. */\n.sg select.sg-control {\n  appearance:auto;cursor:pointer;padding-inline:var(--space-4);\n  text-overflow:ellipsis;white-space:nowrap\n}\n.sg select.sg-control:required:invalid {color:var(--text-secondary)}\n@supports (appearance:base-select) and selector(select::picker(select)) {\n  :is(.sg select.sg-control,select.sg-picker),:is(.sg select.sg-control,select.sg-picker)::picker(select) {appearance:base-select}\n  :is(.sg select.sg-control,select.sg-picker) {\n    display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)\n  }\n  :is(.sg select.sg-control,select.sg-picker)::picker-icon {\n    content:\"\";width:20px;height:20px;flex:none;background:var(--forest);\n    mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\") center/contain no-repeat;\n    transition:transform var(--t-move) var(--ease)\n  }\n  :is(.sg select.sg-control,select.sg-picker):open::picker-icon {transform:rotate(-180deg)}\n  :is(.sg select.sg-control,select.sg-picker):disabled::picker-icon {background:currentColor}\n  :is(.sg select.sg-control,select.sg-picker):open:not([aria-invalid=true]) {\n    background:var(--bg);border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)\n  }\n  :is(.sg select.sg-control,select.sg-picker)::picker(select) {\n    box-sizing:border-box;inline-size:anchor-size(width);margin-block:10px;\n    position-try-order:normal;\n    /* Six complete rows plus padding and border. */\n    max-block-size:min(278px,45dvh);overflow-y:auto;overscroll-behavior:contain;\n    padding:6px;border:1px solid var(--primary-24);border-radius:var(--r-card);\n    background:var(--bg);color:var(--text);color-scheme:inherit;\n    box-shadow:0 12px 32px rgb(13 35 27 / .12),0 2px 6px rgb(13 35 27 / .05);\n    scrollbar-width:thin;scrollbar-color:var(--primary-48) transparent;\n    font:400 16px/1.5 var(--font);letter-spacing:-.02em\n  }\n  select.sg-picker optgroup {\n    padding:6px 0 0;color:var(--mut);font:500 13px/1.5 var(--font);letter-spacing:0\n  }\n  select.sg-picker optgroup+optgroup {margin-top:6px;border-top:1px solid var(--line);padding-top:10px}\n  select.sg-picker optgroup option:first-child {margin-top:6px}\n  :is(.sg select.sg-control,select.sg-picker) option {\n    display:flex;align-items:center;gap:var(--space-3);min-block-size:44px;\n    padding:10px;border-radius:var(--space-2);background:var(--bg);color:var(--text);\n    font:400 16px/1.5 var(--font);letter-spacing:-.02em;cursor:pointer;white-space:normal;\n    transition:background-color var(--t-state),color var(--t-state)\n  }\n  :is(.sg select.sg-control,select.sg-picker) option[hidden] {display:none}\n  :is(.sg select.sg-control,select.sg-picker) option::checkmark {display:none}\n  :is(.sg select.sg-control,select.sg-picker) option:enabled:hover {background:var(--primary-6);color:var(--forest)}\n  :is(.sg select.sg-control,select.sg-picker) option:checked {\n    background:var(--primary-12);color:var(--forest);font-weight:500\n  }\n  :is(.sg select.sg-control,select.sg-picker) option:checked::after {\n    content:\"\";margin-inline-start:auto;width:20px;height:20px;flex:none;background:currentColor;\n    mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4 10-10'/%3E%3C/svg%3E\") center/contain no-repeat\n  }\n  :is(.sg select.sg-control,select.sg-picker) option:focus-visible {outline:2px solid var(--forest);outline-offset:-2px}\n  :is(.sg select.sg-control,select.sg-picker) option:enabled:active {background:var(--primary-24)}\n  :is(.sg select.sg-control,select.sg-picker) option:disabled {color:var(--text-tertiary);cursor:not-allowed}\n  @media (prefers-reduced-motion:reduce) {\n    :is(.sg select.sg-control,select.sg-picker)::picker-icon {transition:none}\n  }\n  @media (forced-colors:active) {\n    :is(.sg select.sg-control,select.sg-picker)::picker-icon,:is(.sg select.sg-control,select.sg-picker) option:checked::after {\n      forced-color-adjust:none;background:ButtonText\n    }\n    :is(.sg select.sg-control,select.sg-picker)::picker(select) {border-color:ButtonText}\n  }\n}\n.sg .sg-control:is(:hover,[data-demo-state=hover]):not(:disabled) {border-color:var(--forest);background-color:var(--primary-6)}\n.sg .sg-control:is(:active,[data-demo-state=pressed]):not(:disabled) {border-color:var(--bg-dark);background-color:var(--primary-12)}\n/* Live controls use the browser's own focus indicator. Only the static\n   examples need to depict focus without moving it away from the visitor. */\n.sg .sg-form [data-demo-state=focus] {\n  outline:auto 1px;\n  outline-color:-webkit-focus-ring-color\n}\n.sg .sg-form :is(input,textarea,select,button,.sg-form-result) {scroll-margin-block:40px 48px}\n.sg .sg-control:is([readonly],[data-demo-state=readonly]) {background:var(--primary-6);color:var(--text);border-color:var(--primary-24)}\n.sg .sg-control:is(:disabled,[data-demo-state=disabled]) {\n  color:var(--text-secondary);-webkit-text-fill-color:currentColor;opacity:1;background:var(--bg-sunken);border-color:var(--border-strong);cursor:not-allowed\n}\n.sg .sg-control[data-valid] {border-color:var(--forest)}\n.sg .sg-field .sg-control:is([aria-invalid=true],[data-demo-state=error]) {border-color:var(--warning);box-shadow:inset 0 0 0 1px var(--warning)}\n.sg .sg-field .sg-control:autofill {color:var(--ink);background:var(--primary-6)}\n.sg .sg-help,.sg .sg-error,.sg .sg-confirm {\n  display:block;margin:0;max-width:none;color:var(--text-secondary);font:400 14px/1.45 var(--font);letter-spacing:-.01em\n}\n.sg .sg-error {color:var(--warning-dark);font-weight:500}\n.sg .sg-confirm {color:var(--forest);font-weight:500}\n.sg .sg-group {margin:0;padding:0;border:0;min-width:0}\n.sg .sg-group legend {display:block;width:100%;margin-bottom:var(--space-2)}\n.sg .sg-check {display:flex;align-items:center;gap:12px;width:fit-content;min-height:44px;padding:8px 0;margin:0;\n  color:var(--ink);font:400 16px/1.45 var(--font);letter-spacing:-.02em;cursor:pointer;touch-action:manipulation}\n.sg .sg-check input {\n  flex:0 0 auto;appearance:none;width:22px;height:22px;display:grid;place-items:center;\n  padding:0;margin:0;background:var(--bg);border:1px solid var(--field-edge);border-radius:6px;cursor:inherit;\n  transition:background var(--t-state),border-color var(--t-state)\n}\n.sg .sg-check input::before {content:\"\";box-sizing:border-box;display:block}\n.sg .sg-check input[type=radio] {border-radius:50%}\n.sg .sg-check:hover input:not(:disabled) {border-color:var(--forest);box-shadow:0 0 0 4px var(--primary-12)}\n.sg .sg-check:active input:not(:disabled) {box-shadow:0 0 0 4px var(--primary-24)}\n.sg .sg-check input:checked,.sg .sg-check input[type=checkbox]:indeterminate {border-color:var(--forest);background:var(--forest)}\n.sg .sg-check input[type=radio]:checked::before {width:9px;height:9px;background:var(--white);border-radius:50%}\n.sg .sg-check input[type=checkbox]:not([role=switch]):checked::before {\n  width:7px;height:13px;border:solid var(--white);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)\n}\n.sg .sg-check input[type=checkbox]:indeterminate::before {width:12px;height:2px;background:var(--white)}\n.sg .sg-check input[role=switch] {width:46px;height:26px;border-radius:var(--r-pill);justify-items:start;background:var(--field-edge);padding:3px}\n.sg .sg-check input[role=switch]::before {width:18px;height:18px;border-radius:50%;background:var(--white);transition:transform var(--t-state)}\n.sg .sg-check input[role=switch]:checked {background:var(--forest)}\n.sg .sg-check input[role=switch]:checked::before {transform:translateX(20px)}\n.sg .sg-check:has(:disabled) {color:var(--text-secondary);cursor:not-allowed}\n.sg .sg-check input:disabled {background:var(--bg-sunken);border-color:var(--border-strong);opacity:1}\n.sg .sg-check input:disabled:is(:checked,:indeterminate) {background:var(--text-tertiary)}\n.sg .sg-check input[role=switch]:disabled {background:var(--bg-sunken)}\n.sg .sg-check input[role=switch]:disabled::before {background:var(--text-tertiary)}\n.sg .sg-check input[role=switch]:disabled:checked {background:var(--primary-24)}\n.sg .sg-check input[role=switch]:disabled:checked::before {background:var(--text-secondary)}\n.sg .sg-check input[aria-invalid=true] {border-color:var(--warning);box-shadow:inset 0 0 0 1px var(--warning)}\n.sg .sg-range {display:block;width:100%;height:44px;accent-color:var(--forest);cursor:pointer;margin:0}\n.sg .sg-range:disabled {cursor:not-allowed}\n/* Native range semantics, with a value-driven track and a 44px input area.\n   Unsupported engines and high contrast mode keep the platform control. */\n@media (forced-colors:none) {\n  @supports selector(input::-webkit-slider-thumb) or selector(input::-moz-range-thumb) {\n    .sg .sg-range {\n      --rail:var(--primary-24);--fill:var(--forest);--halo:transparent;\n      --track:linear-gradient(to right,var(--fill) var(--sg-progress,0%),var(--rail) var(--sg-progress,0%));\n      appearance:none;border:0;border-radius:var(--r-card);padding:0;background:transparent\n    }\n    .sg .sg-range:enabled:is(:hover,:focus-visible) {--halo:var(--primary-12)}\n    .sg .sg-range:enabled:active {--halo:var(--primary-24);--fill:var(--bg-dark)}\n    .sg .sg-range:disabled {--rail:var(--border);--fill:var(--text-tertiary)}\n    .sg .sg-range::-webkit-slider-runnable-track {height:6px;border-radius:var(--r-pill);background:var(--track);border:0}\n    .sg .sg-range::-moz-range-track {height:6px;border-radius:var(--r-pill);background:var(--track);border:0}\n    .sg .sg-range::-moz-range-progress {background:none}\n    .sg .sg-range::-webkit-slider-thumb {\n      appearance:none;box-sizing:border-box;width:20px;height:20px;margin-top:-7px;\n      border-radius:50%;border:2px solid var(--bg);background:var(--fill);\n      box-shadow:0 0 0 1px var(--fill),0 0 0 5px var(--halo)\n    }\n    .sg .sg-range::-moz-range-thumb {\n      box-sizing:border-box;width:20px;height:20px;\n      border-radius:50%;border:2px solid var(--bg);background:var(--fill);\n      box-shadow:0 0 0 1px var(--fill),0 0 0 5px var(--halo)\n    }\n  }\n}\n.sg .sg-search {display:flex;align-items:center;position:relative}\n.sg .sg-search .sg-control {padding-right:56px;appearance:none}\n.sg .sg-search input::-webkit-search-cancel-button {appearance:none}\n.sg .sg-icon-key {display:inline-flex;align-items:center;justify-content:center;flex:none;height:44px;width:44px;\n  padding:0;margin:0;border:0;border-radius:50%;color:var(--forest);background:var(--primary-6);cursor:pointer;\n  transition:background var(--t-state),transform var(--t-state)}\n.sg .sg-search .sg-icon-key {position:absolute;right:4px}\n.sg .sg-search .sg-icon-key:where(:not(:hover,:focus-visible,:active)) {background:transparent}\n.sg .sg-search .sg-icon-key svg {width:20px;height:20px}\n.sg .sg-icon-key svg {display:block;width:24px;height:24px}\n.sg .sg-icon-key:is(:hover,:focus-visible,[data-demo-state=hover],[data-demo-state=focus]) {background:var(--primary-12)}\n.sg .sg-icon-key:is(:active,[data-demo-state=pressed]) {background:var(--primary-24);transform:scale(.98)}\n/* Action states share the same dimensions, including when a request is pending. */\n.sg .sg-key.sg-remove {background:var(--warning-dark,#661C28);color:var(--white)}\n.sg .sg-key.sg-remove:is(:hover,:focus-visible,:active,[data-demo-state=hover],[data-demo-state=focus],[data-demo-state=pressed]) {background:var(--ink)}\n.sg .sg-key:is([data-demo-state=hover],[data-demo-state=focus],[data-demo-state=pressed]) {background:var(--bg-dark)}\n.sg .sg-key.sg-inverse:is([data-demo-state=hover],[data-demo-state=focus],[data-demo-state=pressed]) {background:var(--primary-12);color:var(--forest)}\n.sg .sg-link:is([data-demo-state=hover],[data-demo-state=focus],[data-demo-state=pressed]) {text-decoration-thickness:2px}\n.sg .sg-link:is(:active,[data-demo-state=pressed]) {color:var(--bg-dark)}\n.sg .sg-key[data-demo-state=pressed] {transform:scale(.98)}\n.sg :is(.sg-key,.sg-link,.sg-icon-key,.sg-watch,.sg-option):is(:disabled,[aria-disabled=true],[data-demo-state=disabled]) {\n  background:var(--bg-sunken);color:var(--text-secondary);box-shadow:none;transform:none;cursor:not-allowed;opacity:1\n}\n.sg .sg-link:is(:disabled,[aria-disabled=true],[data-demo-state=disabled]) {background:transparent;text-decoration:none}\n.sg .sg-key.sg-inverse:is(:disabled,[aria-disabled=true],[data-demo-state=disabled]) {background:var(--primary-24);color:var(--text-secondary)}\n.sg :is(.sg-key,.sg-link,.sg-icon-key,.sg-option)[aria-busy=true] {position:relative;cursor:progress;transform:none}\n.sg .sg-key[aria-busy=true] {background:var(--forest);color:var(--white)}\n.sg .sg-key.sg-remove[aria-busy=true] {background:var(--warning-dark);color:var(--white)}\n.sg .sg-key.sg-inverse[aria-busy=true] {background:var(--bg);color:var(--ink)}\n.sg .sg-icon-key[aria-busy=true] {background:var(--primary-6);color:var(--forest)}\n.sg .sg-link[aria-busy=true] {background:transparent;color:var(--forest);text-decoration:none}\n.sg .sg-form [aria-busy=true] > .sg-busy-label {visibility:hidden}\n.sg .sg-form [aria-busy=true]:is(.sg-key,.sg-link,.sg-icon-key)::after {\n  content:\"\";position:absolute;inset:0;margin:auto;box-sizing:border-box;width:20px;height:20px;border:2px solid currentColor;\n  border-right-color:transparent;border-radius:50%;animation:sg-busy .72s linear infinite\n}\n@keyframes sg-busy {to{transform:rotate(360deg)}}\n@media (max-width:760px) {\n  .sg .sg-form,.sg.sg-form {--control-height:48px}\n  .sg .sg-control {padding-block:11px}\n  .sg .sg-fields {grid-template-columns:minmax(0,1fr);gap:20px}\n}\n@media (prefers-reduced-motion:reduce) {\n  .sg,.sg *,.sg *::before,.sg *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}\n  .sg :is(.sg-key,.sg-watch):active {transform:none}\n}\n@media (forced-colors:active) {\n  .sg .sg-check input {appearance:auto;accent-color:auto;padding:0}\n  .sg .sg-check input::before {display:none}\n  .sg .sg-control,.sg .sg-key,.sg .sg-icon-key {border:1px solid ButtonText}\n}\n",
+      "stylesheets": [
+        "../chrome/fonts.css",
+        "tokens.css",
+        "website.css"
+      ],
+      "colours": {
+        "--primary": "#246853",
+        "--primary-pressed": "#184537",
+        "--bg-dark": "#0D231B",
+        "--primary-6": "#F2F6F5",
+        "--primary-12": "#E5EDEA",
+        "--primary-24": "#CADBD6",
+        "--primary-hover": "#33735F",
+        "--primary-72": "#619283",
+        "--primary-48": "#96B7AC",
+        "--black": "#000000",
+        "--text": "#2C2C2C",
+        "--text-secondary": "#555555",
+        "--text-tertiary": "#737373",
+        "--border": "#E0E0E0",
+        "--white": "#FFFFFF"
+      },
+      "typography": {
+        "font": "Lexend",
+        "headings": [
+          ".sg-h1",
+          ".sg-h2",
+          ".sg-h3"
+        ],
+        "body": ".sg-copy",
+        "caption": ".sg-label",
+        "example": "../brand/index.html#type"
+      },
+      "spacing": {
+        "wrapper": ".sg-wrap",
+        "section": ".sg-pad",
+        "columns": ".sg-duo",
+        "maxContentWidthPx": 1500,
+        "example": "../brand/index.html#spacing"
+      },
+      "motion": {
+        "example": "../brand/index.html#motion",
+        "stateMs": 140,
+        "enterMs": 240,
+        "stateEase": "ease",
+        "enterEase": "cubic-bezier(.2,.8,.2,1)",
+        "pressScale": 0.98,
+        "risePx": 5,
+        "formSpinnerMs": 720,
+        "reducedMotion": "Immediate state changes and text feedback."
+      },
+      "navigation": "../brand-v4/website.js",
+      "preview": "../brand/at-home.html",
+      "guidance": "For website work use [Website foundations](../brand/index.html#foundations) and [website.css](website.css). Load chrome/fonts.css, tokens.css and website.css in that order. Apply .sg to a parent of the website content. Its white palette stays light in either guide theme. The prototype supplies no dark website theme.\n\n- [Colour](../brand/index.html#gran). Inside .sg, --primary is #246853. The main action uses --forest (#184537) at rest and --bg-dark (#0D231B) on hover, focus and press. Black headings, #2C2C2C copy, #F2F6F5 features and #E5EDEA Freya panels.\n- [Type](../brand/index.html#type). Lexend Variable 500 for .sg-h1, .sg-h2, .sg-h3 and actions. Use 400 for .sg-copy and .sg-label. The hero uses dedicated .sg-hero rules including its line breaks.\n- [Spacing](../brand/index.html#spacing). Use .sg-wrap, .sg-pad and .sg-duo. The content limit is 1,500 px. At 760 px and below switch to one column and 5.13vw side margins. Keep the hero full bleed.\n- [Actions](../brand/index.html#buttons). Use .sg-choices with .sg-key and .sg-link, .sg-key.sg-inverse on dark and .sg-key.sg-compact in navigation. Use .sg-watch for film playback. Use links for navigation and buttons for actions. The guide demonstrates states without opening destinations.\n\n### Website inputs, actions and forms\n\nUse [Buttons](../brand/index.html#buttons) for prototype actions and [Inputs and forms](../brand/index.html#forms) for their 4.0 extension. The At Home prototype contains no input forms. The waitlist uses existing Finna field types to demonstrate this extension.\n\n- Load website.css after tokens.css. Put .sg-form inside .sg. Use .sg-fields for the grid, .sg-field for a labelled group, .sg-control for a native input, textarea or select and .sg-check for checkboxes, switches and radio buttons. Use .sg-range for a labelled slider with a visible output. Use native types and correct autocomplete values on real forms.\n- Use Lexend 16 px for input text, 15 px medium labels and 14 px help. Use a white background, 1 px edge, 14 px corners, 16 px side padding and minimum height 52 px. At 760 px and below stack fields in one column and use 48 px controls. Maintain the light website palette in either guide theme.\n- For a dropdown, use a labelled native select.sg-control. Keep the empty prompt in the field and the real choices in the menu. Where supported, use the website picker with a 10 px gap, 14 px corners, 44 px rows and the same Lexend type as the field. Hover uses --primary-6. A checkmark and --primary-12 distinguish the selection from keyboard focus. Keep scrolling inside the open menu. The guide uses data-lenis-prevent on the select so smooth page scrolling leaves menu input alone. Preserve the platform picker elsewhere.\n- Keep date and number inputs native. Use the calendar icon with a 44 px target and retain the system date picker. For amounts, use decimal input, tabular figures and keyboard stepping without small spinner arrows.\n- For .sg-range, keep a 44 px input area, 6 px track and 20 px thumb. Set --sg-progress to the value's percentage of its range on first render and on input. Update the visible output and accessible value at the same time. Keep native controls in high contrast mode.\n- Keep labels visible. Use placeholders only as examples. Associate instructions and errors with aria-describedby. Keep read-only entries selectable. Disable unavailable controls with native disabled. Use fieldset and legend for groups. Expose mixed selection through indeterminate. Label icon buttons, make clear-search restore focus and support arrow keys for radio groups and sliders.\n- Follow the 56 px forest pill, 46 px compact pill and mobile sizes in website.css. Use .sg-inverse on dark and .sg-link for the secondary action. Reserve .sg-remove for destructive actions. Use .sg-icon-key for icon-only actions with a 44 px target. Use aria-pressed only for toggle buttons. Keep the browser’s native focus indicator on fields, buttons, links and disclosures. Preserve keyboard focus visibility and validation borders. Avoid extra focus outlines, offsets and shadow rings. Respect reduced motion.\n- Check empty, hover, press, keyboard focus, populated, autofill, valid, invalid, selected, mixed, read-only and disabled states as applicable. Show specific text alongside an invalid field, use aria-invalid, --warning for the edge and --warning-dark for text. On submit focus the first invalid entry and clear resolved errors. Use the actual field constraints and validate again on the server.\n- Handle submission once. Expose progress with aria-busy and a live status message. Keep the button width stable with .sg-busy-label and block repeat submissions. Preserve values after failure. Focus the retry notice or success confirmation and announce the result. Show success only after confirmation.\n- The waitlist example is local and simulated. Exclude forms-demo.js, data-demo-state, example details and failure switches from real sites. Replace the demo with actual service behaviour. Never send the sample details.\n\n### Website page templates\n\nStart with [Page templates](../brand/index.html#templates) for a whole At Home page. Choose a page, then open it at the same width as the [Lexend prototype](../brand/prototype.html). Full width fills the available space. Tablet uses 820 px and Phone uses 390 px where they fit. To check a narrower width, resize the standalone page. All three views render at natural size.\n\n- Find the exact file and source route in `designSystem.website.templates.pages` in [brand-system.json](brand-system.json). Resolve its links relative to brand-v4/. Each entry lists the visible page heading and section order. Use the template for composition, copy, image crops, interactions and responsive order. The short header and footer example omits the middle of the homepage.\n- [Home](../brand/templates/index.html) combines the opening photo, statement, Freya, desks, steps, security and closing. [Office](../brand/templates/office.html) uses the desk chooser. Each [desk page](../brand/templates/records.html) starts with the same five links, with one current desk. Preserve the distinctive page content and the matching record for each desk.\n- [Freya](../brand/templates/freya.html) opens directly on the conversation. [Learn](../brand/templates/learn.html), [Plans](../brand/templates/plans.html) and [Resources](../brand/templates/resources.html) share a photo opening and use different interactive content below. Follow the individual outline for every route, including the text-led introductions on Help, Contact and How it works.\n- All pages keep the light website palette, shared sticky header and closing photo before the footer. The header switches at 920 px. Check the content either side of 760 px and preserve the original source order. Also test at 1440, 820, 390 and 320 px.\n- The standalone HTML, template-page.css and template-page.js are generated references. The page viewer belongs to the guide. For implementation use the .sg examples with website.css and website.js. Never combine both sets of handlers or import template-page.css into the app. Preserve reviewed destinations, replace simulated actions with approved routing and confirm legal copy before release. Leave the sample records and scripted answers in the examples.\n\n### Website layouts\n\nUse [Layouts](../brand/index.html#layouts) alongside the [16-page prototype](../brand/prototype.html). Match the relevant page at the same viewport width. The prototype is a visual reference. Use the current guide for the revision, tokens and class names. Keep the .sg parent full width. Use semantic headings with the example classes.\n\n- [Text and photo](../brand/prototype.html#/office) uses .sg-feature with two equal columns. The image covers its half at 55% 50%. At 760 px and below it sits under the copy with a 1.27:1 crop.\n- [Page title](../brand/prototype.html#/how-it-works) uses .sg-wrap.sg-pad.sg-duo.sg-title. Centre the two columns vertically. The gap is 7%, then 5% at 761–1,100 px and 24 px when stacked.\n- [Two columns](../brand/prototype.html#/security) uses .sg-wrap.sg-pad.sg-duo.sg-narrative with .sg-parts. Align the columns at the top. The stacked gap is 38 px.\n- [Films](../brand/prototype.html#/resources) uses .sg-triptych inside .sg-wrap.sg-pad. Use three columns, 32 px gaps and 16:9 thumbnails. Stacked films have a 36 px gap.\n- [Closing](../brand/prototype.html) uses .sg-closing with a full-width photo and .sg-wrap for the content. The shading changes from the left to the top at 760 px. Use .sg-key.sg-inverse.\n\n### Freya on the At Home website\n\nFollow [Freya](../brand/index.html#freya) and the [dedicated prototype page](../brand/prototype.html#/freya). The [Sea Glass portrait](../Assets/freya-sea-glass.webp) is a 672 × 672 transparent WebP. Preserve its proportions and shadow. Use [the small image](../Assets/freya-small.webp) only in the film control.\n\n- Use .sg.sg-ui around .sg-freya with website.css and website.js. Use --primary-12 for the introduction, white for .sg-ask, --primary-24 for the border and --primary-6 for .sg-source. Keep the sample light in both guide themes.\n- On the homepage use the section heading and the link “Your first weekly briefing”. On the Freya page use the page heading, omit the link and put the three briefing topics below. Keep “She prepares. You decide.” on its own line. The prototype supplies the text.\n- On desktop, align the columns at the top. Set portrait width to clamp(128px, 11.1vw, 180px) and shift it left 15%. At 760 px and below stack the introduction above the card, centre the portrait at clamp(88px, 26vw, 128px) and remove the shift. Tighten record padding at 390 px and below.\n- Keep “Sample household · Scripted preview” visible. Group the three .sg-exchange details by a unique name per instance, with just the first one open initially. Click, tap, Enter or Space opens or closes the focused question. A nested .sg-source opens independently and links to the relevant desk. Keep focus visible.\n- Opening a question triggers a single 1.44-second listening gesture when the portrait is visible. Opening a source or closing a question leaves it still. Use a same-origin or embedded image. With reduced motion or unavailable canvas, show the original static image.\n- These examples contain fixed answers. Never use them as household data, connect them to a live assistant or imply that Freya moves money.\n\n### Website visual identity\n\nUse [Visual identity](../brand/index.html#identity) and the [website artwork map](website-identity.json). Asset paths in the map resolve from brand-v4/. The website uses its own ten SVGs.\n\n- Use [the complete black wordmark](../Assets/at-home-wordmark.svg) on white with alt text “Finna”. Keep its aspect ratio. Header and footer widths are 128 px above 760 px and 102 px at 760 px and below. Only the header drops to 84 px below 320 px. The orange [tab icon](../Assets/at-home-favicon.svg) is a prototype reference. Confirm before using it on a public site.\n- Use the supplied SVG paths with a 24 × 24 viewBox, currentColor, 1.75 stroke, round caps and joins. Name the control and hide its decorative SVG from assistive technology. Chevrons are 16 px in navigation and 19 px in disclosures. Rotate 180° when open. Menu and close are 28 px in the mobile header. Film close is 24 px.\n- Use 24 px plus signs that rotate 45° on expansion. Use forest for 24 px FAQ symbols and the 19 px statement. Play is a 17 px filled white glyph with a 1-unit stroke in a forest circle. Circle diameters are 40 px above 1100 px, 34 px at 761–1100 px and 36 px at 760 px and below.\n- Use the original photographs. In the opening picture select at-home-mobile.webp at 760 px and below and at-home-wide.webp above. Keep the responsive .sg-hero positioning. Match keys to Office, kitchen to About, album to Learn and Plans, and dusk to .sg-closing with its responsive gradient. Follow the prototype for other placements. Keep alt text for meaningful images and empty alt text on decorative crops.\n- In .sg-people use three 4:5 portraits with captions below. Crop with object-fit cover and object-position 50% 30%. At 760 px and below, stack the rows with a square photo in the first 38% and the caption 20 px alongside. The examples reproduce the prototype’s names and roles.\n\n### Website components\n\nUse [Components](../brand/index.html#components) to inspect default and interactive states. Load [website.js](website.js) with defer after the website styles. Put .sg and .sg-ui on the same full-width parent. Use semantic headings with the example classes. Keep the website light when the guide changes theme. The guide-only .fd-* tabs and data-sg-preview simulate navigation. Omit these from real pages.\n\n- Statement (.sg-ledger). Use native .sg-evidence details. The mortgage starts open. The home and total start closed. Each row opens independently. Right-align tabular figures and keep the original source visible inside its row.\n- Five desks (.sg-desks). Use buttons with unique aria-controls and matching labelled regions. At 761 px and above keep one selection open beside the list. At 760 px and below insert the selected record directly under its button and allow all rows to close. Reopen the first desk when widening from an empty selection. Use the same values for the chart and its text.\n- Desk navigation (.sg-tabs). Keep ordinary links with aria-current=\"page\" on one destination. Wrap them on phones. Only the guide changes the sample sheet in place.\n- Steps (.sg-how). Use native details with a shared name unique to the group. Start with step 01 open and show at most one answer.\n- FAQs (.sg-trust .sg-faqs). Leave the details ungrouped. Keep the topic icon still. Rotate the trailing plus 45 degrees when open.\n- Learn (.sg-paper). A single aria-pressed option updates .sg-result with polite feedback. The local demo uses data-feedback. Never copy sample answers or scoring into product logic.\n- Plans (.sg-table-wrap). Keep real table headers with scope, then repeat the matching plan name using data-plan on every cell. Stack by feature at 760 px and below.\n- Film (.sg-watch). Use aria-controls to open the labelled .sg-film dialog. Load the movie and captions on demand. Provide native controls, close on Escape, backdrop or close button, stop playback, rewind and restore focus.\n\nSupport Tab, Enter or Space on buttons and disclosures, visible focus and reduced motion. Check the original page at 1440, 820, 390 and 320 px. Sample records, links, plan descriptions and sample answers are design references only.\n\n### At Home header, navigation and footer\n\nSee the [header and footer preview](../brand/at-home.html), [header](../brand/index.html#site-header) and [footer](../brand/index.html#site-footer). The example shortens the page to the header, hero and footer. Load [website.js](website.js) with defer. Use [the supplied wordmark](../Assets/at-home-wordmark.svg). Reuse the markup inside .sg with the corresponding website styles.\n\n- Use a sticky white header with .sg-bar and .sg-word. The wordmark is 128 px wide and the desktop action uses .sg-key.sg-compact. At 920 px and below hide desktop navigation, put Log in in the mobile menu and keep Start for free visible. At 760 px and below the header is 66 px high and the wordmark 102 px wide. Below 320 px the header mark shrinks to 84 px.\n- Use native details and summary with the supplied chevrons. Hover changes styling. Click, tap, Enter or Space toggles a menu. Open one at a time. Tab follows document order. Escape restores focus to the trigger. Close on selection, outside click, focus leaving or switching layouts. Keep the mobile menu scrollable.\n- Use .sg-columns with the wordmark, Product, Resources and Finna in that order. At 760 px and below place the wordmark above two columns and split Finna links into two columns on the next row. Keep the notice and copyright last.\n- Only previews use data-sg-preview and .sg-feedback. For a real site remove those and confirm routing and legal copy. The prototype explicitly marks its footer as awaiting clearance.\n\n### Motion and interactions\n\nTry [Motion](../brand/index.html#motion). Use the existing transitions in [website.css](website.css).\n\n- Use --t-state (140 ms) for button feedback and --t-move (240 ms) for entrances. Buttons use CSS ease. Panel entrances use --ease, cubic-bezier(.2,.8,.2,1). Press scales to 98%. Focus is immediate.\n- A newly opened answer fades in from 5 px below. Its plus turns 45°. A chevron turns 180°. Let native details and summary handle keyboard and pointer input.\n- The [Freya](../brand/index.html#freya) gesture runs once for 1,440 ms when a question opens.\n- For busy form actions, disable repeat submission, keep the label in the layout, set aria-busy and announce progress. The spinner turns once every 720 ms. End only when the real operation settles. The guide timer is a simulation.\n- Under prefers-reduced-motion, skip transitions, movement and rotation animations. Keep the final state, visible focus, progress text and result.",
+      "prototype": "../brand/prototype.html",
+      "layouts": "../brand/index.html#layouts",
+      "components": "../brand/index.html#components",
+      "forms": {
+        "example": "../brand/index.html#forms",
+        "actions": "../brand/index.html#buttons",
+        "status": "4.0 extension",
+        "scope": "At Home website only",
+        "demoOnly": [
+          "forms-demo.js",
+          "data-demo-state",
+          "sample waitlist"
+        ],
+        "selector": ".sg .sg-form",
+        "field": ".sg-field .sg-control",
+        "minHeightPx": {
+          "desktop": 52,
+          "mobile": 48
+        },
+        "stackMaxWidthPx": 760,
+        "fieldStates": [
+          "empty",
+          "hover",
+          "pressed",
+          "focus",
+          "filled",
+          "autofill",
+          "valid",
+          "invalid",
+          "read-only",
+          "disabled"
+        ],
+        "select": {
+          "selector": "select.sg-control",
+          "native": true,
+          "picker": "base-select where supported",
+          "minOptionHeightPx": 44,
+          "hover": "--primary-6",
+          "selected": "--primary-12 and checkmark"
+        },
+        "range": {
+          "selector": ".sg-range",
+          "inputHeightPx": 44,
+          "thumbPx": 20,
+          "trackPx": 6,
+          "progress": "Set --sg-progress as a percentage on initial render and on input. Keep the output in sync."
+        },
+        "date": {
+          "native": true,
+          "calendarTargetPx": 44
+        },
+        "selectionStates": [
+          "checked",
+          "unchecked",
+          "indeterminate",
+          "selected",
+          "unavailable"
+        ],
+        "actionStates": [
+          "rest",
+          "hover",
+          "pressed",
+          "focus-visible",
+          "disabled",
+          "loading"
+        ],
+        "submission": [
+          "validate",
+          "first invalid focus",
+          "single pending request",
+          "retain entries on failure",
+          "retry",
+          "confirmed success",
+          "reset"
+        ]
+      },
+      "freya": {
+        "example": "../brand/index.html#freya",
+        "prototype": "../brand/prototype.html#/freya",
+        "portrait": "../Assets/freya-sea-glass.webp",
+        "filmThumbnail": "../Assets/freya-small.webp",
+        "variant": "Sea Glass",
+        "scope": "At Home website only",
+        "scripted": true,
+        "initialQuestion": 1,
+        "maxOpenQuestions": 1,
+        "independentSource": true,
+        "gesture": {
+          "on": "question open",
+          "durationMs": 1440,
+          "repeat": false,
+          "reducedMotion": "static"
+        },
+        "stackMaxWidthPx": 760,
+        "compactRecordMaxWidthPx": 390
+      },
+      "identity": {
+        "example": "../brand/index.html#identity",
+        "wordmark": {
+          "src": "../Assets/at-home-wordmark.svg",
+          "widthPx": {
+            "default": 128,
+            "max760": 102,
+            "headerMax319": 84
+          },
+          "colour": "#000000",
+          "background": "#FFFFFF"
+        },
+        "prototypeTabIcon": {
+          "src": "../Assets/at-home-favicon.svg",
+          "sizesPx": [
+            16,
+            32
+          ],
+          "scope": "Prototype only. Confirm before public use."
+        },
+        "icons": {
+          "chevron": {
+            "sizesPx": [
+              16,
+              19
+            ],
+            "svg": "<svg class=\"sg-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" data-sg-icon=\"chevron\"><path d=\"m6 9 6 6 6-6\"/></svg>"
+          },
+          "menu": {
+            "sizesPx": [
+              28
+            ],
+            "svg": "<svg class=\"sg-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" data-sg-icon=\"menu\"><path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/></svg>"
+          },
+          "close": {
+            "sizesPx": [
+              28,
+              24
+            ],
+            "svg": "<svg class=\"sg-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" data-sg-icon=\"close\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg>"
+          },
+          "plus": {
+            "sizesPx": [
+              24
+            ],
+            "svg": "<svg class=\"sg-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" data-sg-icon=\"plus\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>"
+          },
+          "play": {
+            "sizesPx": [
+              17
+            ],
+            "svg": "<svg class=\"sg-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/></svg>"
+          },
+          "statement": {
+            "sizesPx": [
+              19
+            ],
+            "svg": "<svg class=\"sg-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" data-sg-icon=\"statement\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/></svg>"
+          },
+          "lock": {
+            "sizesPx": [
+              24
+            ],
+            "svg": "<svg class=\"sg-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" data-sg-icon=\"lock\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>"
+          },
+          "shield": {
+            "sizesPx": [
+              24
+            ],
+            "svg": "<svg class=\"sg-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" data-sg-icon=\"shield\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/></svg>"
+          },
+          "eye": {
+            "sizesPx": [
+              24
+            ],
+            "svg": "<svg class=\"sg-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" data-sg-icon=\"eye\"><path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>"
+          },
+          "download": {
+            "sizesPx": [
+              24
+            ],
+            "svg": "<svg class=\"sg-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" data-sg-icon=\"download\"><path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/></svg>"
+          }
+        },
+        "photography": {
+          "album": {
+            "src": "../Assets/at-home-album.webp",
+            "example": "../brand/prototype.html#/learn"
+          },
+          "wide": {
+            "src": "../Assets/at-home-wide.webp",
+            "example": "../brand/prototype.html",
+            "mobileSrc": "../Assets/at-home-mobile.webp",
+            "mobileMaxWidthPx": 760
+          },
+          "keys": {
+            "src": "../Assets/at-home-keys.webp",
+            "example": "../brand/prototype.html#/office"
+          },
+          "kitchen": {
+            "src": "../Assets/at-home-kitchen.webp",
+            "example": "../brand/prototype.html#/about"
+          },
+          "dusk": {
+            "src": "../Assets/at-home-dusk.webp",
+            "example": "../brand/prototype.html"
+          }
+        },
+        "team": {
+          "example": "../brand/prototype.html#/about",
+          "images": {
+            "Christian Lindekilde, PhD": "../Assets/at-home-christian-lindekilde.jpg",
+            "Tanushree Mukherjee": "../Assets/at-home-tanushree-mukherjee.jpg",
+            "Krishna Pinnamaneni": "../Assets/at-home-krishna-pinnamaneni.jpg"
+          },
+          "objectFit": "cover",
+          "objectPosition": "50% 30%",
+          "aspectRatio": "4/5",
+          "mobileMaxWidthPx": 760,
+          "mobileAspectRatio": "1/1"
+        }
+      },
+      "behaviour": "../brand-v4/website.js",
+      "wordmark": "../Assets/at-home-wordmark.svg"
+    }
+  }
+}

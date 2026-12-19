@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Finna">
+  <!-- PLACEHOLDER (5 Sep). Gran #246853, and the white shape is the REAL EXTRACT from the
+       Logo 2.0 candidate (Lab bench 11 · The diamond), as a ring.
+         · outer  = what all four rings share, fitted to this tile: r=30.48 about centres
+                    at 16±15.903, giving 20.2 of 32 across, points 62.9°
+         · hole   = the SAME four circles at radius 26.708 — not a scaled copy — so both
+                    edges are arcs struck from the same four centres and the wall is the band
+                    between two ring radii. 55% of the outer: hole 11.11, wall 4.545,
+                    its own points 73.1°. At 16px that is 2.3px of wall and
+                    5.6px of hole, which is why 55 and not less.
+       One path, fill-rule evenodd. Points are sharp — the extract has no rounding.
+       Standing in until the mark is settled. Not a brand asset yet. -->
+  <rect width="32" height="32" rx="7" fill="#246853"/>
+  <path d="M16 5.9 A30.48 30.48 0 0 1 26.1 16 A30.48 30.48 0 0 1 16 26.1 A30.48 30.48 0 0 1 5.9 16 A30.48 30.48 0 0 1 16 5.9 Z M16 10.445 A26.708 26.708 0 0 1 21.555 16 A26.708 26.708 0 0 1 16 21.555 A26.708 26.708 0 0 1 10.445 16 A26.708 26.708 0 0 1 16 10.445 Z" fill="#FFFFFF" fill-rule="evenodd"/>
+</svg>
