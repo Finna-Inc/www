@@ -1,0 +1,26 @@
+/* The country waitlist keeps its own dark stage and form (the styles sit in the page); this file
+   gives it the pieces it shared with the old website, drawn in the new design. */
+.xb-page{--font-sans:var(--finna-sans);--gold-light:#A7C7F8}
+.xb-page .xb-hero{background:var(--ink);color:white;position:relative;overflow:hidden;min-height:calc(100svh - var(--bar))}
+.xb-page .xb-hero .inner{width:var(--finna-shell);margin-inline:auto;position:relative;z-index:1}
+.xb-page .xb-hero p,.xb-page .xb-hero h1,.xb-page .xb-hero h2{color:inherit}
+.xb-page .xb-hero h1{font-size:clamp(40px,4.6vw,76px);line-height:var(--finna-title-leading);letter-spacing:var(--finna-title-tracking);font-weight:700;text-wrap:balance}
+.xb-page .xb-hero .lede{font-size:var(--finna-intro-size);line-height:1.5;color:rgba(255,255,255,.82)}
+.xb-page .xb-hero .xb-live{color:var(--ink)}
+.xb-page .xb-hero a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.xb-page .xb-hero :focus-visible{outline:3px solid #A7C7F8;outline-offset:3px}
+.xb-page .wl-input{min-height:52px;border-radius:12px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.08);color:white;font:inherit;font-size:16px;padding:12px 16px}
+.xb-page .wl-input:hover{border-color:rgba(255,255,255,.55)}
+.xb-page .wl-input::placeholder{color:rgba(255,255,255,.55)}
+.xb-page .wl-bot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.xb-page .wl-msg{margin-top:12px;font-weight:550;min-height:1.5em}
+.xb-page .wl-note{font-size:var(--finna-fine-size);line-height:1.5;color:rgba(255,255,255,.66);margin-top:12px}
+.xb-page .wl-done{text-align:center}
+.xb-page .wl-done>svg{width:88px;height:88px;margin:0 auto var(--space-5);display:block}
+.xb-page .wl-done .jn-acts{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;margin-top:var(--space-6)}
+.xb-page .key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--finna-button-medium);padding:0 var(--finna-button-medium-inset);border-radius:var(--finna-pill-radius);font-weight:700;font-size:var(--finna-action-size);letter-spacing:var(--finna-action-tracking);cursor:pointer;background:white;color:var(--ink);border:1px solid white;transition:background var(--finna-pill-time),color var(--finna-pill-time)}
+.xb-page .key-l{min-height:var(--finna-button-large)}
+.xb-page .key-white:hover{background:var(--finna-blue);border-color:var(--finna-blue);color:white}
+.xb-page .key-2{background:transparent;color:white;border-color:rgba(255,255,255,.5)}
+.xb-page .key-2:hover{border-color:white;background:rgba(255,255,255,.08)}
+.xb-page .key:disabled{opacity:.6;cursor:default}

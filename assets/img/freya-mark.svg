@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 480 480">
+  <title>Freya</title>
+  <defs>
+    <linearGradient id="hood" x1="33%" y1="29%" x2="109%" y2="74%">
+      <stop stop-color="#007A74"/>
+      <stop offset="1" stop-color="#073F47"/>
+    </linearGradient>
+    <linearGradient id="shadow" x1="6%" y1="6%" x2="140%" y2="174%">
+      <stop stop-color="#073F47"/>
+      <stop offset="1" stop-color="#007A74"/>
+    </linearGradient>
+    <linearGradient id="inside" x1="28%" y1="8%" x2="87%" y2="55%">
+      <stop stop-color="#073F47"/>
+      <stop offset="1" stop-color="#87B5AE"/>
+    </linearGradient>
+    <radialGradient id="paper" cx="55%" cy="58%" r="62%">
+      <stop stop-color="#fffaf4"/>
+      <stop offset=".73" stop-color="#f8f2ed"/>
+      <stop offset="1" stop-color="#d8cec7"/>
+    </radialGradient>
+    <linearGradient id="wrap" x1="24%" y1="37%" x2="76%" y2="169%">
+      <stop stop-color="#007A74"/>
+      <stop offset="1" stop-color="#073F47"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#shadow)" d="M197 104Q316-34 365 65Q396 119 390 216Z"/>
+  <path fill="#87B5AE" d="M95 231L212 95C311 85 406 172 410 282C415 390 324 478 227 478L88 338L66 268Z"/>
+  <path fill="url(#inside)" d="M214 120C378 115 436 361 231 478L111 353L76 247Z"/>
+  <path fill="url(#paper)" d="M220 125C273 122 329 163 350 218C354 287 261 316 192 311C133 307 105 273 111 226Z"/>
+  <path fill="url(#wrap)" d="M82 236Q132 292 317 414Q278 467 229 478C128 477 52 364 69 268Z"/>
+  <path fill="#073F47" opacity=".6" d="M66 267L94 248L110 263Q60 320 99 399Q62 342 66 267Z"/>
+  <path fill="#fff" opacity=".23" d="M350 218Q395 314 317 414Q391 314 350 218Z"/>
+  <path fill="url(#hood)" d="M99 399C22 277 56 160 158 77C230 9 316-16 363 62C315-7 244 111 123 227Q40 308 99 399Z"/>
+  <g data-face="" fill="#161412">
+    <g transform="translate(184 230) rotate(-10.6)">
+      <g data-eye="">
+        <path data-crescent="" d="M-38 12C-42-9-26-29-4-26Q7-25 14-16L8-10C-10-21-26-14-32 12Q-35 18-38 12Z"/>
+        <ellipse cx="5" rx="19" ry="21"/>
+      </g>
+    </g>
+    <g transform="translate(297 208) rotate(-10.6)">
+      <g data-eye=""><ellipse rx="19" ry="21"/></g>
+    </g>
+    <path d="M235 248Q248 259 263 242" fill="none" stroke="#241e1b" stroke-width="9" stroke-linecap="round"/>
+  </g>
+</svg>

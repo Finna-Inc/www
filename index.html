@@ -2,742 +2,105 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Finna · Your own family office. More than investing.</title>
-<meta name="description" content="Wealthy families have two things you don’t: a team running everything they own, and someone to explain it all. Finna gives you both.">
-<!-- THE WHOLE SITE IS ON BRAND SYSTEM 2.0 since 21 Oct 2026 (site-v2.css, after Christian's
-     review of the colour proposal). HOMEPAGE COLOURS first migrated to brand-v2 on 20 Oct 2026. Previous homepage and assets:
-     ../_archive/landing-2026-10-20-pre-v2/source/index.html.
-     THE PUBLIC SITE, rebuilt 12 Sep 2026 on the ratified brand system (REV 31). The words
-     are the ones the 2026-09 site shipped with, kept in source/copy.md; everything
-     visual is taken from brand/tokens.css. The previous build is in
-     _archive/landing-2026-09-11/ and is not referenced from here. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finna · Your own family office. Pass on what you know.</title>
+<meta name="description" content="Finna keeps your family’s accounts, property, policies and plans in one record. Explore a sample family office and ask Freya a question.">
 <link rel="canonical" href="https://finnafamilyoffice.com/">
-
-<!-- HOW THE SITE LOOKS WHEN SOMEONE PASTES THE LINK (13 Sep 2026). Every value here is the
-     page's own title and description, so there is one place to change the words. The card is
-     source/media/finna-share.jpg, 1200x630, built from the mark and the hero wash by
-     build/share-card.py. The absolute URLs only resolve once the site is on the domain.
-     The robots tag above keeps this SOURCE copy out of search — the design repo is itself
-     published at finna-inc.github.io/design/ — and build/site.py strips it from the copy
-     that goes on the domain, which is fully indexable. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Finna">
-<meta property="og:locale" content="en">
 <meta property="og:url" content="https://finnafamilyoffice.com/">
-<meta property="og:title" content="Finna · Your own family office. More than investing.">
-<meta property="og:description" content="Wealthy families have two things you don’t: a team running everything they own, and someone to explain it all. Finna gives you both.">
+<meta property="og:title" content="Finna · Your own family office. Pass on what you know.">
+<meta property="og:description" content="Finna keeps your family’s accounts, property, policies and plans in one record. Explore a sample family office and ask Freya a question.">
 <meta property="og:image" content="https://finnafamilyoffice.com/media/finna-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Finna, your own family office">
+<meta property="og:image:alt" content="Finna">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Finna · Your own family office. More than investing.">
-<meta name="twitter:description" content="Wealthy families have two things you don’t: a team running everything they own, and someone to explain it all. Finna gives you both.">
+<meta name="twitter:title" content="Finna · Your own family office. Pass on what you know.">
+<meta name="twitter:description" content="Finna keeps your family’s accounts, property, policies and plans in one record. Explore a sample family office and ask Freya a question.">
 <meta name="twitter:image" content="https://finnafamilyoffice.com/media/finna-share.jpg">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#161616">
-<!-- LIGHT AND DARK, as in the app (Rose, 1 Oct 2026: "site is light by default no matter what. user can
-     switch to dark if they want"). Light unless the visitor picked dark with the mode key; the choice is
-     kept under the app's own name. Runs before the page paints, so it never shows the wrong mode. -->
-<script>(function(){var r=document.documentElement,s=null;try{s=localStorage.getItem('finna-mode-choice')}catch(e){}
-if(s==='dark')r.setAttribute('data-mode','dark');
-window.FinnaMode={set:function(m){r.setAttribute('data-mode',m);try{localStorage.setItem('finna-mode-choice',m)}catch(e){}}}})();</script>
-<link rel="stylesheet" href="chrome/fonts.css?v=0c6cbb49">
-<link rel="stylesheet" href="brand-v2/tokens.css?v=a082a134">
-<link rel="stylesheet" href="site.css?v=66774536">
-<link rel="stylesheet" href="nav-site.css?v=d8d24f03">
-<link rel="stylesheet" href="vendor/lenis.css?v=599bcc02">
-<link rel="stylesheet" href="hero-home.css?v=13c51497">
-<link rel="stylesheet" href="hero-tones.css?v=b4cfb91a">
-<link rel="stylesheet" href="desks-home.css?v=efb86893">
-<link rel="stylesheet" href="home-v2.css?v=bbafc3e9">
-<link rel="stylesheet" href="site-v2.css?v=6064032a">
-<!-- A DIFFERENT HERO EACH VISIT (Rose, 13 Sep 2026). In the <head> on purpose: it sets
-     the custom property before the hero has painted, so there is no flash of one picture
-     being replaced by another, and only the chosen file is ever fetched. N is the count
-     in media/hero/ — add hero-10.webp and change 9 to 10.
-     ONE WAS REMOVED (Rose, 13 Sep 2026): the wide fjord with the boat had no dark left
-     side, so the headline had nothing to sit on. A hero has to carry white text on its
-     left third — that is the test for any picture added here. -->
-<script>(function(){var N=9,i=1+Math.floor(Math.random()*N),r=document.documentElement;
-r.style.setProperty('--hero-img',"url('media/hero/hero-"+(i<10?"0":"")+i+".webp')");
-/* THE PULL BAND IS THIS PICTURE'S OWN COLOUR (Rose, 15 Sep 2026). hero-tones.css carries one
-   rule per hero, generated by build/hero-tones.py from the photograph itself; the attribute
-   is what selects the pair. Set here, in the same breath as the picture, so the two can
-   never disagree. */
-r.dataset.hero=i;})();</script>
+<link rel="preload" href="assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=ba9efc4d">
 <script src="analytics.js?v=a0795425" async></script>
+<script src="assets/site.js?v=602d3f7c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<!-- THE SITE'S NAVIGATION, 1:1 from the 2026-09 build. The desks menu opens on hover
-     with a pointer and on click or Enter without one; the rows carry the ratified icons. -->
-<div class="nav-outer">
-  <nav class="nav">
-    <a class="brand" href="./" aria-label="Finna, home">
-      <svg class="mark" viewBox="38.75 38.75 50.5 50.5" fill="none" aria-hidden="true"><circle cx="57" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5"/><circle cx="71" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5"/><circle cx="71" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5"/><circle cx="57" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5"/><path d="M64 56.06 A16.5 16.5 0 0 1 71.94 64 A16.5 16.5 0 0 1 64 71.94 A16.5 16.5 0 0 1 56.06 64 A16.5 16.5 0 0 1 64 56.06 Z" fill="currentColor"/></svg>
-      <b>Finna</b>
-    </a>
-    <div class="nav-links" id="navLinks">
-      <a href="how-it-works.html">How it works</a>
-      <div class="nav-has-dd" data-dd>
-        <a href="your-family-office.html" class="nav-dd-t" aria-expanded="false" aria-haspopup="true">Your family office<svg width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true" class="nav-chev"><path d="M1 1.2 4.5 4.8 8 1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav-ddw">
-          <div class="nav-dd">
-            <a class="nav-ddl" href="records.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.6" cy="12.4" r="2.3"/> <circle cx="16.4" cy="12.4" r="2.3"/> <path d="M3.9 20v-.5a3.7 3.7 0 0 1 7.4 0V20"/> <path d="M12.7 20v-.5a3.7 3.7 0 0 1 7.4 0V20"/> <path d="M12 3.1A5.734 5.734 0 0 1 13.9 5A5.734 5.734 0 0 1 12 6.9A5.734 5.734 0 0 1 10.1 5A5.734 5.734 0 0 1 12 3.1Z" fill="currentColor" stroke="none"/></svg>Records</a>
-            <a class="nav-ddl" href="governance.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="12.6" height="12.6" rx="4"/> <path d="M6.5 14.4 9 16.9 13.5 11.6"/> <path d="M8 8V6.6A2.6 2.6 0 0 1 10.6 4h7.8A2.6 2.6 0 0 1 21 6.6V15a2.6 2.6 0 0 1-2.6 2.6h-2.8"/></svg>Governance</a>
-            <a class="nav-ddl" href="investment.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="13.6" width="3.8" height="6.8" rx="1.9"/> <rect x="9.1" y="10.4" width="3.8" height="10" rx="1.9"/> <rect x="14.6" y="7" width="3.8" height="13.4" rx="1.9"/> <path d="M16.5 1.6A5.734 5.734 0 0 1 18.4 3.5A5.734 5.734 0 0 1 16.5 5.4A5.734 5.734 0 0 1 14.6 3.5A5.734 5.734 0 0 1 16.5 1.6Z" fill="currentColor" stroke="none"/></svg>Investment</a>
-            <a class="nav-ddl" href="protection.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 4.8 6v5.6c0 4.4 3 7.1 7.2 8.6 4.2-1.5 7.2-4.2 7.2-8.6V6Z"/> <path d="M12 9.1A6.941 6.941 0 0 1 14.3 11.4A6.941 6.941 0 0 1 12 13.7A6.941 6.941 0 0 1 9.7 11.4A6.941 6.941 0 0 1 12 9.1Z" fill="currentColor" stroke="none"/></svg>Protection</a>
-            <a class="nav-ddl" href="succession.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 12h5.8"/> <path d="M16.7 9.3 19.4 12 16.7 14.7"/> <path d="M8 9A9.054 9.054 0 0 1 11 12A9.054 9.054 0 0 1 8 15A9.054 9.054 0 0 1 5 12A9.054 9.054 0 0 1 8 9Z" fill="currentColor" stroke="none"/></svg>Succession</a>
-            <span class="nav-dd-rule"></span>
-            <a class="nav-ddl is-sub" href="what-is-a-family-office.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.8"/> <circle cx="12" cy="4.6" r="1.9"/> <circle cx="4.8" cy="17.4" r="1.9"/> <circle cx="19.2" cy="17.4" r="1.9"/> <path d="M12 9.2V6.5"/> <path d="M9.8 13.8 6.4 16.2"/> <path d="M14.2 13.8 17.6 16.2"/> <path d="M12 10.5A4.527 4.527 0 0 1 13.5 12A4.527 4.527 0 0 1 12 13.5A4.527 4.527 0 0 1 10.5 12A4.527 4.527 0 0 1 12 10.5Z" fill="currentColor" stroke="none"/></svg>What is a family office?</a>
-          </div>
-        </div>
-      </div>
-      <a href="learn.html">Learn</a>
-      <a href="watch.html">Watch</a>
-      <a href="pricing.html">Pricing</a>
-      <div class="nav-has-dd" data-dd>
-        <a href="about.html" class="nav-dd-t" aria-expanded="false" aria-haspopup="true">About<svg width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true" class="nav-chev"><path d="M1 1.2 4.5 4.8 8 1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav-ddw">
-          <div class="nav-dd nav-dd-s">
-            <a class="nav-ddl" href="about.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.6" width="18" height="12.4" rx="3.6"/> <path d="M8.9 7.6V6.2A2.2 2.2 0 0 1 11.1 4h1.8a2.2 2.2 0 0 1 2.2 2.2v1.4"/> <path d="M3 12.6h6.2"/> <path d="M14.8 12.6H21"/> <rect x="9.2" y="11.1" width="5.6" height="3" rx="1.5"/></svg>About Finna</a>
-            <a class="nav-ddl" href="news.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.9 3.6H8.2A2.6 2.6 0 0 0 5.6 6.2v11.6a2.6 2.6 0 0 0 2.6 2.6h7.6a2.6 2.6 0 0 0 2.6-2.6V8.1z"/> <path d="M13.9 3.6v4.5h4.5"/> <path d="M9 12.8h6"/> <path d="M9 16.2h3.6"/></svg>News</a>
-            <a class="nav-ddl" href="investors.html"><svg class="nav-ddi" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.6 9 11.9l3.4 3.2 8.1-8.5"/> <path d="M15.6 6.6h5v5"/></svg>Investors</a>
-          </div>
-        </div>
-      </div>
-      <a class="key key-s nav-cta-m" href="https://app.finnafamilyoffice.com/">Explore your family office<svg width="18" height="18" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-    </div>
-    <button class="nav-mode" id="navMode" type="button" aria-label="Dark mode" title="Dark mode"><svg width="20" height="20" class="ic to-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg width="20" height="20" class="ic to-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
-    <a class="key key-s" href="https://app.finnafamilyoffice.com/">Explore your family office<svg width="18" height="18" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-  </nav>
-</div>
-
-<header class="dark-grad hero-home" id="top">
-  <!-- the wave, from the Claude Design file (Rose, 3 Sep). Its colour was #B9DFCB, a
-       hand-picked mint 21 away from --primary-24 and in no palette; it takes the token now
-       (13 Sep 2026). Forty noise-displaced lines
-       drawn on the GPU by vendor/finna-threads.js, faded out at both edges by a mask so
-       it never meets the page border. Purely decorative: aria-hidden, behind the words,
-       and it stops moving for anyone who asks for less motion. -->
-  <div class="hero-wave" aria-hidden="true">
-    <finna-threads amplitude="0.62" distance="0.46" count="40" linewidth="6.0"
-                   lineblur="11.0" speed="0.26" color="#FFFFFF"
-                   max-dim="1500" fps="30"></finna-threads>
-  </div>
-  <div class="wrap">
-    <h1>Your own family office.<span class="quiet">More than investing.</span></h1>
-    <p>Wealthy families have two things you don’t: a team running everything they own, and someone to explain it all. Finna gives you both.</p>
-    <div class="cta">
-      <a class="key key-l btn-paper btn-nudge" href="https://app.finnafamilyoffice.com/">Explore your family office<!--icon:arrow 18--><svg width="18" height="18" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><!--/icon--></a>
-      <a class="key key-l btn-ghost-light" href="how-it-works.html">See how it works</a>
-    </div>
-    <!-- THE PROOF LINE (Christian, 27 Sep 2026, from the website review): who built it, what it
-         costs and that connections are read-only, under the keys. The last one opens Security. -->
-    <p class="hero-proof"><span>Built by people who ran family offices at UBS</span><span>Free for your household</span></p>
-    <!-- THE ANIMATED FIGURE IS GONE (Rose, 12 Sep 2026). The hero is the words, the wave
-         and the two keys; the beams drawing and its five nodes were removed here and their
-         CSS with them. It is in the history if it is ever wanted back. -->
-
-
-  </div>
-</header>
-
-<main id="main">
-  <!-- ══ 01 · DARK, full bleed ═══ the investing desk you were sold, and the office you weren't ══
-       ONE TRANSITION, NOT TWO SECTIONS (Christian, 28 Sep 2026, after the walkthrough with the
-       team): "Nobody has the whole picture" and "Not a fund. A team." are merged into this one
-       section. Simple on purpose: the pain point (you were only sold the Investment desk), the
-       four other desks named, and the handoff that Finna gives you all five. The five desks are
-       presented in the next section. The layout, Freya's mark and the parallax are unchanged. -->
-  <!-- ══ 02 · MINT, full bleed ═══ what a family office actually is ═══════════ -->
-  <!-- PORTED FROM THE 2026-09 SITE (Rose, 12 Sep 2026), REORDERED 13 Sep.
-       THE HIERARCHY RAN 42 -> 21 -> 32: the heading, then the explanation small, then the
-       pull quote jumping back up. The eye went down and back. It descends now — heading,
-       the line that lands the point, then the explanation underneath it — which is also
-       the better argument: say the thing, then explain it.
-       Freya sits beside it, very large and in Fiery, the one accent that is not the green.
-       The ground is the dark surface (Rose, 13 Sep 2026: "you forgot to make the bg dark
-       green"). It was Midnight Violet for a day. .band-violet keeps its name so nothing
-       that refers to it has to be renamed; site.css is where the ground is set. -->
-  <section class="band band-violet">
-    <div class="wrap idea-row">
-      <div>
-        <h2>You&rsquo;ve been sold the investing desk.</h2>
-        <p class="pull">You&rsquo;ve never been offered the office.</p>
-        <hr class="rule">
-        <p class="lede">Your bank or adviser looks after your investments. That is one desk. A
-          family office runs four more: Records, Governance, Protection and Succession. For most
-          families, nobody runs those at all.</p>
-        <!-- THE HANDOFF into "Five desks, one office.", in the gold the dark ground keeps for its
-             one emphasis. The desks themselves are shown in the next section, not here. -->
-        <p class="lede idea-key">Finna gives you all five desks.</p>
-      </div>
-
-      <!-- Freya at plate scale: the four rings with the shape they share left open, and a
-           light riding each one. SETTLED ON BENCH 15 (Rose, 13 Sep 2026) — the values below
-           are the ones he dialled in there, and the bench prints the CSS so they were lifted
-           rather than retyped.
-
-           Two light layers, not three: the bloom came back at opacity 0, so it is not drawn
-           at all rather than drawn invisibly. Each layer is the same arc five times over at
-           decreasing lengths, centred inside one another, so the light tapers off BOTH ends
-           and reads as a shine travelling an edge rather than a dash with cut ends. -->
-      <div class="idea-mark" aria-hidden="true">
-        <!-- THE BLUR IS AN SVG FILTER, NOT A CSS ONE (Rose, 14 Sep 2026: "it's as the
-             blending mode did not come through" — on iOS). Safari does not reliably apply
-             CSS filter:blur() to elements INSIDE an svg: the arcs drew, their blur did
-             not, so the light came out as bare bright segments on the rings. feGaussianBlur
-             is the same effect done the way every engine supports, and stdDeviation is in
-             user units, so it scales with the mark exactly as the stroke widths do.
-             The region is opened to 300% because a blur clipped to the shape's own box
-             is a blur with square corners. -->
-        <svg viewBox="39 39 50 50" fill="none">
-          <defs>
-            <filter id="fm-blur-core" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="0.5"/>
-            </filter>
-            <filter id="fm-blur-halo" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="4"/>
-            </filter>
-          </defs>
-          <g class="fm-base"><circle cx="57" cy="57" r="16.5"/><circle cx="71" cy="57" r="16.5"/><circle cx="71" cy="71" r="16.5"/><circle cx="57" cy="71" r="16.5"/></g>
-          <g class="fm-l fm-core">
-            <g class="fm-f" filter="url(#fm-blur-core)" style="--f:0.2"><circle cx="57" cy="57" r="16.5"/><circle cx="71" cy="57" r="16.5"/><circle cx="71" cy="71" r="16.5"/><circle cx="57" cy="71" r="16.5"/></g>
-            <g class="fm-f" filter="url(#fm-blur-core)" style="--f:0.4"><circle cx="57" cy="57" r="16.5"/><circle cx="71" cy="57" r="16.5"/><circle cx="71" cy="71" r="16.5"/><circle cx="57" cy="71" r="16.5"/></g>
-            <g class="fm-f" filter="url(#fm-blur-core)" style="--f:0.6"><circle cx="57" cy="57" r="16.5"/><circle cx="71" cy="57" r="16.5"/><circle cx="71" cy="71" r="16.5"/><circle cx="57" cy="71" r="16.5"/></g>
-            <g class="fm-f" filter="url(#fm-blur-core)" style="--f:0.8"><circle cx="57" cy="57" r="16.5"/><circle cx="71" cy="57" r="16.5"/><circle cx="71" cy="71" r="16.5"/><circle cx="57" cy="71" r="16.5"/></g>
-            <g class="fm-f" filter="url(#fm-blur-core)" style="--f:1.0"><circle cx="57" cy="57" r="16.5"/><circle cx="71" cy="57" r="16.5"/><circle cx="71" cy="71" r="16.5"/><circle cx="57" cy="71" r="16.5"/></g>
-          </g>
-          <!-- A BLUR PER ARC, AS RATIFIED (Rose, 29 Sep 2026). One shared blur for the halo was tried the
-               same morning for speed and looked wrong on the iPhone; the reason is over .fm-halo in
-               site.css. -->
-          <g class="fm-l fm-halo">
-            <g class="fm-f" filter="url(#fm-blur-halo)" style="--f:0.2"><circle cx="57" cy="57" r="16.5"/><circle cx="71" cy="57" r="16.5"/><circle cx="71" cy="71" r="16.5"/><circle cx="57" cy="71" r="16.5"/></g>
-            <g class="fm-f" filter="url(#fm-blur-halo)" style="--f:0.4"><circle cx="57" cy="57" r="16.5"/><circle cx="71" cy="57" r="16.5"/><circle cx="71" cy="71" r="16.5"/><circle cx="57" cy="71" r="16.5"/></g>
-            <g class="fm-f" filter="url(#fm-blur-halo)" style="--f:0.6"><circle cx="57" cy="57" r="16.5"/><circle cx="71" cy="57" r="16.5"/><circle cx="71" cy="71" r="16.5"/><circle cx="57" cy="71" r="16.5"/></g>
-            <g class="fm-f" filter="url(#fm-blur-halo)" style="--f:0.8"><circle cx="57" cy="57" r="16.5"/><circle cx="71" cy="57" r="16.5"/><circle cx="71" cy="71" r="16.5"/><circle cx="57" cy="71" r="16.5"/></g>
-            <g class="fm-f" filter="url(#fm-blur-halo)" style="--f:1.0"><circle cx="57" cy="57" r="16.5"/><circle cx="71" cy="57" r="16.5"/><circle cx="71" cy="71" r="16.5"/><circle cx="57" cy="71" r="16.5"/></g>
-          </g>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ 03 · WHITE ═══ five desks, one office: the desks arrive one by one as you scroll ═══════
-       ONE BY ONE, ON THE SCROLL (Christian, 29 Sep 2026: "we want the five desks to emerge when you
-       scroll. We have a user problem with people having to click ... for each of them to continue").
-       No keys to press: every desk comes to you in turn. The words and the desk as the app shows it
-       are the same as the tabbed version of the same day (mockups/five-desks-sandbox.html), CUT TO A
-       GLANCE the same day (Christian: "too much text in and outside the visuals ... it needs to be a
-       quick scroll and understanding so that the user want to know more"): beside each window, the
-       desk, its question, one line and the way inside; in the window, the desk and its state, Freya's
-       answer and the picture, and nothing else. The detail lives on the desk pages.
-       The Johnsens, the sample household of the app screenshots, with the app's own figures.
-       MONEY IS SHOWN ON THE MAP (Christian, 29 Sep 2026: "the core approach to show investments for
-       finna is the treemap"): Records and Investment carry the app's treemap, live, a block opening
-       into what it is made of. It rises block by block as its desk arrives, like the other pictures.
-       Investment's blocks wear the asset-class colours, and what is inside a class its shades; its
-       example is a more diversified household than the Johnsens (six classes, fourteen accounts),
-       so every class colour shows.
-       Records' ground is a pale green. Nothing about fees is shown before the fee feature is linked
-       to Plaid.
-       A desktop with the height for it: ONE APP WINDOW HELD STILL on the right while the five
-       questions pass on the left; as each question reaches the middle of the screen the window
-       changes desk (its ground, Freya thinking then answering, the picture playing), and the rail
-       over it fills as you go. Anything narrower or shorter: the desks come in one after another,
-       each window rising and its ground spreading out from Freya's mark as it scrolls in, with the
-       rail held under the bar. The rail is also a way to jump. Reduced motion: the same order, no
-       movement. Without the script: every desk in turn, as written below.
-       Styles desks-home.css, script desks-home.js. -->
-  <section class="fd on-desk" id="desks" aria-labelledby="fd-h">
-    <div class="wrap">
-      <div class="section-head fd-head">
-        <p class="eyebrow">The platform</p>
-        <h2 id="fd-h">Five desks, one office.</h2>
-        <p class="lede hw-head-lede">Every family office runs the same five desks. Finna runs all five from one
-          household record.</p>
-      </div>
-
-      <div class="fd-x" data-fd>
-        <!-- the rail: where you are among the five, filling as you scroll; each one jumps to its desk -->
-        <nav class="fd-rail" aria-label="The five desks">
-          <ol>
-            <li><a href="#fd-records" data-k="0"><svg class="plate" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.6" cy="12.4" r="2.3"/><circle cx="16.4" cy="12.4" r="2.3"/><path d="M3.9 20v-.5a3.7 3.7 0 0 1 7.4 0V20"/><path d="M12.7 20v-.5a3.7 3.7 0 0 1 7.4 0V20"/><path d="M12 3.1A5.734 5.734 0 0 1 13.9 5A5.734 5.734 0 0 1 12 6.9A5.734 5.734 0 0 1 10.1 5A5.734 5.734 0 0 1 12 3.1Z" fill="currentColor" stroke="none"/></svg><b>Records</b><i class="fd-bar" aria-hidden="true"><i></i></i></a></li>
-            <li><a href="#fd-policy" data-k="1"><svg class="plate" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="12.6" height="12.6" rx="4"/><path d="M6.5 14.4 9 16.9 13.5 11.6"/><path d="M8 8V6.6A2.6 2.6 0 0 1 10.6 4h7.8A2.6 2.6 0 0 1 21 6.6V15a2.6 2.6 0 0 1-2.6 2.6h-2.8"/></svg><b>Governance</b><i class="fd-bar" aria-hidden="true"><i></i></i></a></li>
-            <li><a href="#fd-investment" data-k="2"><svg class="plate" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="13.6" width="3.8" height="6.8" rx="1.9"/><rect x="9.1" y="10.4" width="3.8" height="10" rx="1.9"/><rect x="14.6" y="7" width="3.8" height="13.4" rx="1.9"/><path d="M16.5 1.6A5.734 5.734 0 0 1 18.4 3.5A5.734 5.734 0 0 1 16.5 5.4A5.734 5.734 0 0 1 14.6 3.5A5.734 5.734 0 0 1 16.5 1.6Z" fill="currentColor" stroke="none"/></svg><b>Investment</b><i class="fd-bar" aria-hidden="true"><i></i></i></a></li>
-            <li><a href="#fd-protection" data-k="3"><svg class="plate" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 4.8 6v5.6c0 4.4 3 7.1 7.2 8.6 4.2-1.5 7.2-4.2 7.2-8.6V6Z"/><path d="M12 9.1A6.941 6.941 0 0 1 14.3 11.4A6.941 6.941 0 0 1 12 13.7A6.941 6.941 0 0 1 9.7 11.4A6.941 6.941 0 0 1 12 9.1Z" fill="currentColor" stroke="none"/></svg><b>Protection</b><i class="fd-bar" aria-hidden="true"><i></i></i></a></li>
-            <li><a href="#fd-succession" data-k="4"><svg class="plate" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="7.9" r="3"/><path d="M3.2 19.4a5.3 5.3 0 0 1 10.6 0"/><circle cx="17.6" cy="12.6" r="1.9"/><path d="M14.4 19.4a3.2 3.2 0 0 1 6.4 0"/><path d="M17.6 6.9A4.225 4.225 0 0 1 19.0 8.3A4.225 4.225 0 0 1 17.6 9.7A4.225 4.225 0 0 1 16.2 8.3A4.225 4.225 0 0 1 17.6 6.9Z" fill="currentColor" stroke="none"/></svg><b>Succession</b><i class="fd-bar" aria-hidden="true"><i></i></i></a></li>
-          </ol>
-        </nav>
-
-        <div class="fd-flow">
-
-          <!-- ── a · RECORDS ── -->
-          <article class="fd-c" id="fd-records" data-k="0" aria-labelledby="fd-q-records">
-            <div class="fd-words">
-              <span class="fd-w-plate"><svg class="plate" width="40" height="40" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.6" cy="12.4" r="2.3"/><circle cx="16.4" cy="12.4" r="2.3"/><path d="M3.9 20v-.5a3.7 3.7 0 0 1 7.4 0V20"/><path d="M12.7 20v-.5a3.7 3.7 0 0 1 7.4 0V20"/><path d="M12 3.1A5.734 5.734 0 0 1 13.9 5A5.734 5.734 0 0 1 12 6.9A5.734 5.734 0 0 1 10.1 5A5.734 5.734 0 0 1 12 3.1Z" fill="currentColor" stroke="none"/></svg><span>01</span></span>
-              <p class="eyebrow">Records &middot; Gather it</p>
-              <h3 id="fd-q-records">What do we have, and where is it?</h3>
-              <p>Everything the family owns and owes, entered once.</p>
-              <a class="link" href="records.html">Inside Records<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            </div>
-            <figure class="fd-screen is-records" data-k="0">
-              <div class="fd-app">
-                <div class="fd-app-h"><b>Records</b><span class="fd-st att">2 to check</span></div>
-                <div class="fd-scene">
-                  <div class="fd-fy"><svg class="fd-mk" viewBox="39 39 50 50" aria-hidden="true" data-state="ready"><path class="core" d="M64 56.06 A16.5 16.5 0 0 1 71.94 64 A16.5 16.5 0 0 1 64 71.94 A16.5 16.5 0 0 1 56.06 64 A16.5 16.5 0 0 1 64 56.06 Z"/><circle class="r r1" cx="57" cy="57" r="16.5"/><circle class="r r2" cx="71" cy="57" r="16.5"/><circle class="r r3" cx="71" cy="71" r="16.5"/><circle class="r r4" cx="57" cy="71" r="16.5"/></svg><span class="eyebrow">Freya &middot; your AI chief of staff</span></div>
-                  <p class="fd-ans">$3.19M is yours, and two figures need checking.</p>
-                  <div class="fd-map" data-fd-map data-root="All you own" data-of="what you own" data-leaf="In the app, each opens its source">
-                    <div class="fd-map-h"><nav class="fd-crumbs" aria-label="Where you are on the map"><span aria-current="page">All you own</span></nav><span class="fd-map-sum">$4,098,500</span><span class="fd-map-hint"></span></div>
-                    <div class="fd-tv" role="group" aria-label="What you own, as blocks sized by value. Select a block to open it"><ol class="fd-tv-flat"><li style="--v:48.1;--c:var(--map-1);--ink:var(--map-ink-1)"><b>Property</b><span>$1.97M</span></li><li style="--v:27.5;--c:var(--map-2);--ink:var(--map-ink-2)"><b>Listed shares</b><span>$1.13M</span></li><li style="--v:13.0;--c:var(--map-3);--ink:var(--map-ink-3)"><b>Bonds</b><span>$532K</span></li><li style="--v:6.6;--c:var(--map-4);--ink:var(--map-ink-4)"><b>Private markets</b><span>$270K</span></li><li style="--v:3.3;--c:var(--map-5);--ink:var(--map-ink-5)"><b>Cash</b><span>$136K</span></li><li style="--v:1.6;--c:var(--map-6);--ink:var(--map-ink-6)"><b>Valuables and vehicles</b><span>$65K</span></li></ol></div>
-                    <p class="fd-map-more" hidden></p>
-                    <script type="application/json">{"total":4098500,"nodes":[{"k":"pp","l":"Property","v":1970000,"kids":[{"k":"a1","l":"Home, Edina","s":"Held jointly","v":1450000},{"k":"a2","l":"Lake cabin, Gull Lake","s":"Held jointly","v":520000}],"s":"2 properties"},{"k":"eq","l":"Listed shares","v":1125200,"kids":[{"k":"a5","l":"Brokerage account","s":"Michael","v":380000},{"k":"a7-eq","l":"SEP IRA · stock funds","s":"Michael","v":328800},{"k":"a8-eq","l":"401(k) · stock funds","s":"Lauren","v":241800},{"k":"a6","l":"Employer stock (RSUs), vested","s":"Lauren","v":134000},{"k":"a14-eq","l":"529 plan for Oscar · stock funds","s":"Michael","v":40600}],"s":"5 accounts"},{"k":"fx","l":"Bonds","v":531800,"kids":[{"k":"a7-fx","l":"SEP IRA · bond funds","s":"Michael","v":219200},{"k":"a9","l":"Treasury ladder","s":"Michael","v":165000},{"k":"a8-fx","l":"401(k) · bond funds","s":"Lauren","v":130200},{"k":"a14-fx","l":"529 plan for Oscar · bond funds","s":"Michael","v":17400}],"s":"4 accounts"},{"k":"pr","l":"Private markets","v":270000,"kids":[{"k":"a10","l":"Johnsen Advisory LLC","s":"Michael’s company","v":225000},{"k":"a11","l":"Lakes Seed Fund II","s":"Held jointly","v":45000}],"s":"2 accounts"},{"k":"ca","l":"Cash","v":136500,"kids":[{"k":"a4","l":"Emergency savings","s":"Held jointly","v":95000},{"k":"a3","l":"Joint checking","s":"Held jointly","v":41500}],"s":"2 accounts"},{"k":"vv","l":"Valuables and vehicles","v":65000,"kids":[{"k":"a13","l":"Car, Toyota Highlander","s":"Held jointly","v":38000},{"k":"a12","l":"Art and prints","s":"Lauren","v":27000}],"s":"2 items"}]}</script>
-                  </div>
-                </div>
-              </div>
-            </figure>
-          </article>
-
-          <!-- ── b · POLICY ── -->
-          <article class="fd-c" id="fd-policy" data-k="1" aria-labelledby="fd-q-policy">
-            <div class="fd-words">
-              <span class="fd-w-plate"><svg class="plate" width="40" height="40" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="12.6" height="12.6" rx="4"/><path d="M6.5 14.4 9 16.9 13.5 11.6"/><path d="M8 8V6.6A2.6 2.6 0 0 1 10.6 4h7.8A2.6 2.6 0 0 1 21 6.6V15a2.6 2.6 0 0 1-2.6 2.6h-2.8"/></svg><span>02</span></span>
-              <p class="eyebrow">Governance &middot; Govern it</p>
-              <h3 id="fd-q-policy">Are we keeping to our own rules?</h3>
-              <p>Your family&rsquo;s own rules for its money, checked every day.</p>
-              <a class="link" href="governance.html">Inside Governance<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            </div>
-            <figure class="fd-screen is-policy" data-k="1">
-              <div class="fd-app">
-                <div class="fd-app-h"><b>Governance</b><span class="fd-st att">Outside a range</span></div>
-                <div class="fd-scene">
-                  <div class="fd-fy"><svg class="fd-mk" viewBox="39 39 50 50" aria-hidden="true" data-state="ready"><path class="core" d="M64 56.06 A16.5 16.5 0 0 1 71.94 64 A16.5 16.5 0 0 1 64 71.94 A16.5 16.5 0 0 1 56.06 64 A16.5 16.5 0 0 1 64 56.06 Z"/><circle class="r r1" cx="57" cy="57" r="16.5"/><circle class="r r2" cx="71" cy="57" r="16.5"/><circle class="r r3" cx="71" cy="71" r="16.5"/><circle class="r r4" cx="57" cy="71" r="16.5"/></svg><span class="eyebrow">Freya &middot; your AI chief of staff</span></div>
-                  <p class="fd-ans">Listed shares are 1.2 points over your ceiling.</p>
-                  <div class="fd-rg" role="img" aria-label="What the household invests, against its own ranges: listed shares 61.2 percent, over the 45 to 60 percent range; bonds 28.9 percent, inside 15 to 35; cash 7.4 percent, inside 5 to 15; private markets 2.4 percent, inside 0 to 15">
-                    <div class="r is-out" style="--lo:45;--hi:60;--t:55;--v:61.2"><span class="rn">Listed shares</span><span class="rt"><i class="band"></i><i class="tgt"></i><i class="now"></i></span><span class="rv"><b>61.2%</b></span></div>
-                    <div class="r" style="--lo:15;--hi:35;--t:25;--v:28.9"><span class="rn">Bonds</span><span class="rt"><i class="band"></i><i class="tgt"></i><i class="now"></i></span><span class="rv"><b>28.9%</b></span></div>
-                    <div class="r" style="--lo:5;--hi:15;--t:10;--v:7.4"><span class="rn">Cash</span><span class="rt"><i class="band"></i><i class="tgt"></i><i class="now"></i></span><span class="rv"><b>7.4%</b></span></div>
-                    <div class="r" style="--lo:0;--hi:15;--t:10;--v:2.4"><span class="rn">Private markets</span><span class="rt"><i class="band"></i><i class="tgt"></i><i class="now"></i></span><span class="rv"><b>2.4%</b></span></div>
-                  </div>
-                </div>
-              </div>
-            </figure>
-          </article>
-
-          <!-- ── c · INVESTMENT ── -->
-          <article class="fd-c" id="fd-investment" data-k="2" aria-labelledby="fd-q-investment">
-            <div class="fd-words">
-              <span class="fd-w-plate"><svg class="plate" width="40" height="40" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="13.6" width="3.8" height="6.8" rx="1.9"/><rect x="9.1" y="10.4" width="3.8" height="10" rx="1.9"/><rect x="14.6" y="7" width="3.8" height="13.4" rx="1.9"/><path d="M16.5 1.6A5.734 5.734 0 0 1 18.4 3.5A5.734 5.734 0 0 1 16.5 5.4A5.734 5.734 0 0 1 14.6 3.5A5.734 5.734 0 0 1 16.5 1.6Z" fill="currentColor" stroke="none"/></svg><span>03</span></span>
-              <p class="eyebrow">Investment &middot; Grow it</p>
-              <h3 id="fd-q-investment">What do we hold, and does it match our policy?</h3>
-              <p>Every account and every fund, on one map.</p>
-              <a class="link" href="investment.html">Inside Investment<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            </div>
-            <figure class="fd-screen is-investment" data-k="2">
-              <div class="fd-app">
-                <div class="fd-app-h"><b>Investment</b><span class="fd-st ok">Up to date</span></div>
-                <div class="fd-scene">
-                  <div class="fd-fy"><svg class="fd-mk" viewBox="39 39 50 50" aria-hidden="true" data-state="ready"><path class="core" d="M64 56.06 A16.5 16.5 0 0 1 71.94 64 A16.5 16.5 0 0 1 64 71.94 A16.5 16.5 0 0 1 56.06 64 A16.5 16.5 0 0 1 64 56.06 Z"/><circle class="r r1" cx="57" cy="57" r="16.5"/><circle class="r r2" cx="71" cy="57" r="16.5"/><circle class="r r3" cx="71" cy="71" r="16.5"/><circle class="r r4" cx="57" cy="71" r="16.5"/></svg><span class="eyebrow">Freya &middot; your AI chief of staff</span></div>
-                  <p class="fd-ans">$4.26M invested, across six asset classes.</p>
-                  <div class="fd-map" data-fd-map data-root="All investments" data-of="your investments" data-leaf="Each is its share of the latest statement" data-colors="class">
-                    <div class="fd-map-h"><nav class="fd-crumbs" aria-label="Where you are on the map"><span aria-current="page">All investments</span></nav><span class="fd-map-sum">$4,260,000</span><span class="fd-map-hint"></span></div>
-                    <div class="fd-tv" role="group" aria-label="Your investments, as blocks sized by value. Select a block to open it"><ol class="fd-tv-flat"><li style="--v:44.1;--c:var(--c-eq);--ink:var(--c-eq-ink)"><b>Shares</b><span>$1.88M</span></li><li style="--v:21.8;--c:var(--c-bonds);--ink:var(--c-bonds-ink)"><b>Bonds</b><span>$930K</span></li><li style="--v:14.1;--c:var(--c-pe);--ink:var(--c-pe-ink)"><b>Private markets</b><span>$600K</span></li><li style="--v:8.9;--c:var(--c-re);--ink:var(--c-re-ink)"><b>Real estate</b><span>$380K</span></li><li style="--v:6.1;--c:var(--c-cash);--ink:var(--c-cash-ink)"><b>Cash</b><span>$260K</span></li><li style="--v:4.9;--c:var(--c-pc);--ink:var(--c-pc-ink)"><b>Infrastructure</b><span>$210K</span></li></ol></div>
-                    <p class="fd-map-more" hidden></p>
-                    <script type="application/json">{"total":4260000,"nodes":[{"k":"eq","l":"Shares","s":"4 accounts","v":1880000,"kids":[{"k":"d-brk","l":"Brokerage account","s":"Daniel · taxable brokerage","v":720000,"kids":[{"k":"d-brk-p0","l":"US total market index fund","s":"Shares","v":331200},{"k":"d-brk-p1","l":"International developed index fund","s":"Shares","v":172800},{"k":"d-brk-p2","l":"Individual shares · 9 companies","s":"Shares","v":144000},{"k":"d-brk-p3","l":"Emerging markets index fund","s":"Shares","v":72000}]},{"k":"s-401k-eq","l":"401(k) · stock funds","s":"Sofia · 401(k)","v":540000,"kids":[{"k":"s-401k-eq-p0","l":"US large-company index fund","s":"Shares","v":324000},{"k":"s-401k-eq-p1","l":"International index fund","s":"Shares","v":135000},{"k":"s-401k-eq-p2","l":"US small-company fund","s":"Shares","v":81000}]},{"k":"d-ira-eq","l":"IRA · stock funds","s":"Daniel · IRA","v":380000,"kids":[{"k":"d-ira-eq-p0","l":"Global shares index fund","s":"Shares","v":266000},{"k":"d-ira-eq-p1","l":"US dividend fund","s":"Shares","v":114000}]},{"k":"t-eq","l":"Family trust · shares","s":"Family trust · trust account","v":240000,"kids":[{"k":"t-eq-p0","l":"Global shares index fund","s":"Shares","v":240000}]}]},{"k":"fx","l":"Bonds","s":"4 accounts","v":930000,"kids":[{"k":"j-tsy","l":"Treasury ladder","s":"Joint · taxable brokerage","v":360000,"kids":[{"k":"j-tsy-p0","l":"US Treasury note · 2027","s":"Bonds","v":90000},{"k":"j-tsy-p1","l":"US Treasury note · 2028","s":"Bonds","v":90000},{"k":"j-tsy-p2","l":"US Treasury note · 2029","s":"Bonds","v":90000},{"k":"j-tsy-p3","l":"US Treasury note · 2030","s":"Bonds","v":90000}]},{"k":"j-muni","l":"Municipal bonds","s":"Joint · taxable brokerage","v":250000,"kids":[{"k":"j-muni-p0","l":"State general obligation bonds","s":"Bonds","v":150000},{"k":"j-muni-p1","l":"City water revenue bonds","s":"Bonds","v":100000}]},{"k":"s-401k-fx","l":"401(k) · bond funds","s":"Sofia · 401(k)","v":180000,"kids":[{"k":"s-401k-fx-p0","l":"Core bond fund","s":"Bonds","v":180000}]},{"k":"d-ira-fx","l":"IRA · bond funds","s":"Daniel · IRA","v":140000,"kids":[{"k":"d-ira-fx-p0","l":"Aggregate bond index fund","s":"Bonds","v":98000},{"k":"d-ira-fx-p1","l":"Inflation-protected bond fund","s":"Bonds","v":42000}]}]},{"k":"pr","l":"Private markets","s":"4 funds","v":600000,"kids":[{"k":"j-pe","l":"Private equity funds","s":"Joint · two limited partnerships","v":330000,"kids":[{"k":"j-pe-p0","l":"Buyout fund","s":"Private markets","v":210000},{"k":"j-pe-p1","l":"Growth equity fund","s":"Private markets","v":120000}]},{"k":"t-pc","l":"Private credit fund","s":"Family trust · limited partnership","v":170000,"kids":[{"k":"t-pc-p0","l":"Direct lending fund","s":"Private markets","v":170000}]},{"k":"d-vc","l":"Venture fund","s":"Daniel · limited partnership","v":100000,"kids":[{"k":"d-vc-p0","l":"Early-stage venture fund","s":"Private markets","v":100000}]}]},{"k":"re","l":"Real estate","s":"4 funds","v":380000,"kids":[{"k":"j-pre","l":"Private real estate fund","s":"Joint · limited partnership","v":230000,"kids":[{"k":"j-pre-p0","l":"Residential property fund","s":"Real estate","v":130000},{"k":"j-pre-p1","l":"Logistics property fund","s":"Real estate","v":100000}]},{"k":"d-reit","l":"Real estate index funds","s":"Daniel · IRA","v":150000,"kids":[{"k":"d-reit-p0","l":"US real estate index fund","s":"Real estate","v":100000},{"k":"d-reit-p1","l":"Global real estate index fund","s":"Real estate","v":50000}]}]},{"k":"ca","l":"Cash","s":"3 accounts","v":260000,"kids":[{"k":"j-mmf","l":"Money market fund","s":"Joint · brokerage cash","v":140000,"kids":[{"k":"j-mmf-p0","l":"Treasury money market fund","s":"Cash","v":140000}]},{"k":"j-sav","l":"High-yield savings","s":"Joint · bank deposits","v":80000,"kids":[{"k":"j-sav-p0","l":"Savings balance","s":"Cash","v":80000}]},{"k":"j-chk","l":"Checking","s":"Joint · bank deposits","v":40000,"kids":[{"k":"j-chk-p0","l":"Checking balance","s":"Cash","v":40000}]}]},{"k":"inf","l":"Infrastructure","s":"2 funds","v":210000,"kids":[{"k":"t-infra","l":"Private infrastructure fund","s":"Family trust · limited partnership","v":120000,"kids":[{"k":"t-infra-p0","l":"Core infrastructure fund","s":"Infrastructure","v":120000}]},{"k":"s-infra","l":"Infrastructure index fund","s":"Sofia · taxable brokerage","v":90000,"kids":[{"k":"s-infra-p0","l":"Global infrastructure index fund","s":"Infrastructure","v":90000}]}]}]}</script>
-                  </div>
-                </div>
-              </div>
-            </figure>
-          </article>
-
-          <!-- ── d · PROTECTION ── -->
-          <article class="fd-c" id="fd-protection" data-k="3" aria-labelledby="fd-q-protection">
-            <div class="fd-words">
-              <span class="fd-w-plate"><svg class="plate" width="40" height="40" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 4.8 6v5.6c0 4.4 3 7.1 7.2 8.6 4.2-1.5 7.2-4.2 7.2-8.6V6Z"/><path d="M12 9.1A6.941 6.941 0 0 1 14.3 11.4A6.941 6.941 0 0 1 12 13.7A6.941 6.941 0 0 1 9.7 11.4A6.941 6.941 0 0 1 12 9.1Z" fill="currentColor" stroke="none"/></svg><span>04</span></span>
-              <p class="eyebrow">Protection &middot; Protect it</p>
-              <h3 id="fd-q-protection">What if something goes wrong?</h3>
-              <p>Every policy, what it covers and when it renews.</p>
-              <a class="link" href="protection.html">Inside Protection<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            </div>
-            <figure class="fd-screen is-protection" data-k="3">
-              <div class="fd-app">
-                <div class="fd-app-h"><b>Protection</b><span class="fd-st att">Renews in 21 days</span></div>
-                <div class="fd-scene">
-                  <div class="fd-fy"><svg class="fd-mk" viewBox="39 39 50 50" aria-hidden="true" data-state="ready"><path class="core" d="M64 56.06 A16.5 16.5 0 0 1 71.94 64 A16.5 16.5 0 0 1 64 71.94 A16.5 16.5 0 0 1 56.06 64 A16.5 16.5 0 0 1 64 56.06 Z"/><circle class="r r1" cx="57" cy="57" r="16.5"/><circle class="r r2" cx="71" cy="57" r="16.5"/><circle class="r r3" cx="71" cy="71" r="16.5"/><circle class="r r4" cx="57" cy="71" r="16.5"/></svg><span class="eyebrow">Freya &middot; your AI chief of staff</span></div>
-                  <p class="fd-ans">$3.26M insured, across six policies.</p>
-                  <div class="fd-ln-w">
-                    <ol class="fd-ln" aria-label="Cover renewing in the next twelve months">
-                      <li class="is-today" style="--x:0;--i:0"><b>Today</b><span>Sep 24</span></li>
-                      <li class="is-att below" style="--x:5.8;--i:1"><b>Oct 15</b><span>The home</span><em>in 21 days</em></li>
-                      <li style="--x:27.1;--i:2"><b>Jan 1 to 10</b><span>Life, health, car</span></li>
-                      <li class="below" style="--x:43.3;--i:3"><b>Mar 1</b><span>The lake cabin</span></li>
-                    </ol>
-                    <div class="fd-ln-ax" aria-hidden="true"><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span></div>
-                  </div>
-                </div>
-              </div>
-            </figure>
-          </article>
-
-          <!-- ── e · SUCCESSION ── -->
-          <article class="fd-c" id="fd-succession" data-k="4" aria-labelledby="fd-q-succession">
-            <div class="fd-words">
-              <span class="fd-w-plate"><svg class="plate" width="40" height="40" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="7.9" r="3"/><path d="M3.2 19.4a5.3 5.3 0 0 1 10.6 0"/><circle cx="17.6" cy="12.6" r="1.9"/><path d="M14.4 19.4a3.2 3.2 0 0 1 6.4 0"/><path d="M17.6 6.9A4.225 4.225 0 0 1 19.0 8.3A4.225 4.225 0 0 1 17.6 9.7A4.225 4.225 0 0 1 16.2 8.3A4.225 4.225 0 0 1 17.6 6.9Z" fill="currentColor" stroke="none"/></svg><span>05</span></span>
-              <p class="eyebrow">Succession &middot; Pass it on</p>
-              <h3 id="fd-q-succession">What happens next, and does the family know?</h3>
-              <p>The will and the people it names, read again on time.</p>
-              <a class="link" href="succession.html">Inside Succession<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            </div>
-            <figure class="fd-screen is-succession" data-k="4">
-              <div class="fd-app">
-                <div class="fd-app-h"><b>Succession</b><span class="fd-st">Due Dec 31</span></div>
-                <div class="fd-scene">
-                  <div class="fd-fy"><svg class="fd-mk" viewBox="39 39 50 50" aria-hidden="true" data-state="ready"><path class="core" d="M64 56.06 A16.5 16.5 0 0 1 71.94 64 A16.5 16.5 0 0 1 64 71.94 A16.5 16.5 0 0 1 56.06 64 A16.5 16.5 0 0 1 64 56.06 Z"/><circle class="r r1" cx="57" cy="57" r="16.5"/><circle class="r r2" cx="71" cy="57" r="16.5"/><circle class="r r3" cx="71" cy="71" r="16.5"/><circle class="r r4" cx="57" cy="71" r="16.5"/></svg><span class="eyebrow">Freya &middot; your AI chief of staff</span></div>
-                  <p class="fd-ans">The will is on file, last read 10 years ago.</p>
-                  <div class="fd-wl">
-                    <ol class="fd-wl-l" aria-label="The will, from signing to the next reading">
-                      <li class="done" style="--i:0"><b>2016</b><span>Signed</span></li>
-                      <li class="done" style="--i:1"><b>2024</b><span>Emma turned 18</span></li>
-                      <li class="today" style="--i:2"><b>Today</b><span>10 years on</span></li>
-                      <li class="ahead" style="--i:3"><b>Dec 31</b><span>Read it again</span></li>
-                    </ol>
-                  </div>
-                </div>
-              </div>
-            </figure>
-          </article>
-
-          <!-- a desktop: the one window the desks pass through (desks-home.js moves the five into it) -->
-          <div class="fd-stage"><div class="fd-deck"></div></div>
-        </div>
-
-        <p class="fd-cap">Sample households. The figures are examples, not advice.</p>
-      </div>
-
-      <!-- what holds for every desk, in three words each, and the one key -->
-      <ul class="hw-facts fd-facts">
-        <li><b>One record.</b></li>
-        <li><b>Checked every day.</b></li>
-        <li><b>Yours to decide.</b></li>
-      </ul>
-      <div class="center-cta"><a class="key" href="https://app.finnafamilyoffice.com/">See all five inside your own office</a></div>
-    </div>
-  </section>
-
-  <!-- ══ 04 · DARK, full bleed ═══ Freya. The site raises its voice here ══════ -->
-  <!-- FREYA IS INTRODUCED, AND SHE IS AN AI (Christian and Shelley, 28 Sep 2026, the website
-       walkthrough). The heading was "Your family office doesn't keep office hours", which named
-       the office instead of her; Shelley: say plainly that Freya is an AI, so nobody takes her
-       for a person. "Your AI chief of staff" is her label everywhere on the site and in the app. -->
-  <section class="band">
-    <div class="wrap two clip">
-      <div>
-        <h2>Meet Freya, your AI chief of staff.</h2>
-        <h3 style="margin-top:26px;color:rgba(255,255,255,.94)">Open at eleven on a<br>Sunday night.</h3>
-        <div class="stack" style="margin-top:30px">
-          <p class="lede">She reads everything in your record, does the arithmetic and puts the work on your desk before you ask for it.</p>
-          <p class="lede">When a question needs a specialist in investment, protection, law or tax, she brings one in and keeps the record of what was decided.</p>
-        </div>
-        <!-- NO KEYS IN THIS SECTION (Esben, 21 Sep 2026). The white key and the
-             how-it-works link are gone; the clip is what this section is for. -->
-      </div>
-
-      <!-- THE FREYA CLIP (Rose, 17 Sep 2026, "do B"). The 9:16 clip replaces the drawn
-           briefing note; the section is rebuilt around it — the words keep the flexible
-           column and the clip takes a fixed phone-width one, so a tall clip anchors the
-           section rather than stretching it.
-           21 Sep 2026, SIGNED OFF: the clip is the CODED SCENE itself —
-           <finna-chat-clip> (vendor/finna-chat-clip.js), packaged from lab/chat-clip.html,
-           the scene of record: razor-sharp at any width, a few KB, tokens throughout, loops
-           at 23s, holds its poster under reduced motion. The retired mp4/webm/poster are
-           deleted from media/. -->
-      <div class="freya-clip">
-        <finna-chat-clip aria-label="Freya answering a household question, at eleven on a Sunday night"></finna-chat-clip>
-      </div>
-    </div>
-  </section>
-
-  <!-- FINNA EXPLAINED (Christian, 5 Nov 2026): the newest films for this page, written by
-       build/watch.py from source/watch/_films.json. Nothing shows until there is a film for it. -->
-  <!-- WATCH:home -->
-  <section class="wt-sec" id="films" aria-labelledby="films-h">
-    <div class="wrap">
-      <div class="section-head wt-head"><div><p class="eyebrow">Finna Explained</p><h2 id="films-h">Watch it explained.</h2><p class="lede">Films of about ten minutes on how families look after their money: where an idea began, what the research says, and how it works in a family’s own office. Narrated by Freya.</p></div><a class="link" href="watch.html">All films<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
-      <div class="wt-row" data-n="3"><a class="wt-card" href="watch/one-family-one-rule.html"><span class="wt-thumb"><img src="watch/img/one-family-one-rule-640.jpg" srcset="watch/img/one-family-one-rule-640.jpg 640w, watch/img/one-family-one-rule.jpg 1280w" sizes="(max-width:700px) 78vw, (max-width:1100px) 31vw, 400px" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="wt-len">8:20</span></span><span class="wt-cb"><span class="wt-tags"><span class="eyebrow">Governance</span><span class="wt-new" data-new="2026-12-01T11:03:29Z" hidden>New</span></span><span class="wt-title">One family, one rule</span><span class="wt-meta">8 min · 1 Dec 2026</span></span></a><a class="wt-card" href="watch/the-biggest-family-office-in-the-world.html"><span class="wt-thumb"><img src="watch/img/the-biggest-family-office-in-the-world-640.jpg" srcset="watch/img/the-biggest-family-office-in-the-world-640.jpg 640w, watch/img/the-biggest-family-office-in-the-world.jpg 1280w" sizes="(max-width:700px) 78vw, (max-width:1100px) 31vw, 400px" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="wt-len">14:59</span></span><span class="wt-cb"><span class="wt-tags"><span class="eyebrow">The office</span><span class="wt-new" data-new="2026-11-26T12:16:20Z" hidden>New</span></span><span class="wt-title">The biggest family office in the world</span><span class="wt-meta">15 min · 26 Nov 2026</span></span></a><a class="wt-card" href="watch/what-a-will-does-and-what-it-does-not.html"><span class="wt-thumb"><img src="watch/img/what-a-will-does-and-what-it-does-not-640.jpg" srcset="watch/img/what-a-will-does-and-what-it-does-not-640.jpg 640w, watch/img/what-a-will-does-and-what-it-does-not.jpg 1280w" sizes="(max-width:700px) 78vw, (max-width:1100px) 31vw, 400px" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="wt-len">11:53</span></span><span class="wt-cb"><span class="wt-tags"><span class="eyebrow">Succession</span><span class="wt-new" data-new="2026-10-25T15:45:44Z" hidden>New</span></span><span class="wt-title">What a will does, and what it does not</span><span class="wt-meta">12 min · 25 Oct 2026</span></span></a></div>
-    </div>
-  </section>
-<!-- /WATCH:home -->
-
-  <!-- THE HOUSEHOLD FIGURE ("Wealth becomes family before it becomes legacy") moved to
-       succession.html (Christian, 27 Sep 2026, from the website review), to shorten this page. -->
-
-  <!-- ══ 06 · MINT, full bleed ═══ access, and the lesson that opens it ═══════
-       THE CLIP (19 Sep 2026). Words left, the clip right, as the household figure above it.
-       Two portfolios over thirty years on a white ground: 5.0% against 7.0% a year, 4.32×
-       against 7.61× the investment, every figure labelled illustrative in the frame. Built
-       frame by frame from mockups/clip-invest-like-a-family-office.html — the storyboard is
-       the spec. 4:3, 19.6 s, silent, loops. ════════════════════════════════════════════ -->
-  <section class="band-mint on-desk">
-    <div class="wrap two top invest">
-      <div>
-        <h2>Invest like a<br>family office.</h2>
-        <p class="lede" style="margin-top:30px">Large family wealth doesn&rsquo;t compound
-          differently because someone is picking better shares. It compounds differently because of
-          what it is allowed to own: private markets, real assets, positions held for decades
-          rather than quarters.</p>
-        <p class="pull" style="margin-top:34px">Most families are never shown how that works. Finna starts by explaining it.</p>
-      </div>
-
-      <!-- THE BACK-TEST FROM THE LEARN FILMS (Christian, 21 Oct 2026: "include the graph from the video
-           and the film production file attached, see the backtest Thirty years, two mixes"). It
-           replaces the 19 Sep clip (media/finna-invest-clip.svg, kept in media/ for sharing). This is
-           FIG.backtest from learn-films-production_6.html at the end of its four beats: the film's
-           own thirty yearly values for each mix and its geometry, the family office mix in --you
-           (the desk green) and listed shares and bonds in --ref-1 (copper), drawn without numbers. The two
-           series end at 7.615x and 4.322x, the 7.61x and 4.32x the clip printed. Drawn inline so it
-           takes the tokens in both modes; backtest.js plays the beats once when it comes into view. -->
-      <figure class="invest-fig">
-        <!-- the key and the footnote are HTML, so they wrap and hold their size on a phone, where
-             the drawing scales to about two thirds -->
-        <ul class="bt-key"><li class="you">Like a family office, private markets included</li><li class="ref1">Listed shares and bonds only</li></ul>
-        <svg class="fg" viewBox="0 46 440 222" role="img" aria-labelledby="bt-t bt-d">
-          <title id="bt-t">Thirty years, two mixes</title>
-          <desc id="bt-d">Back-tested over thirty years and shown without numbers: a family office's mix, private markets included, ends higher and falls less than listed shares and bonds only.</desc>
-          <g class="b0"><path class="axis" d="M20 236H330"/><path class="grid" d="M20 170.2H330"/><path class="grid" d="M20 104.4H330"/><text x="20" y="258">30 years ago</text><text x="330" y="258" text-anchor="end">Today</text></g>
-          <path class="ln ref1 b1" pathLength="1" d="M20.0 233.4L30.3 232.0L40.7 230.6L51.0 235.3L61.3 230.2L71.7 226.0L82.0 224.3L92.3 222.5L102.7 230.7L113.0 223.6L123.3 216.7L133.7 214.6L144.0 212.3L154.3 209.8L164.7 207.4L175.0 211.3L185.3 204.9L195.7 199.1L206.0 196.1L216.3 192.9L226.7 189.6L237.0 186.0L247.3 182.4L257.7 178.5L268.0 174.4L278.3 170.1L288.7 188.2L299.0 170.8L309.3 156.0L319.7 150.8L330.0 145.4"/>
-          <path class="ln you b2" pathLength="1" d="M20.0 233.4L30.3 231.5L40.7 229.5L51.0 229.7L61.3 226.1L71.7 222.7L82.0 220.1L92.3 217.3L102.7 223.4L113.0 215.0L123.3 207.7L133.7 204.0L144.0 200.2L154.3 196.0L164.7 191.5L175.0 191.1L185.3 183.2L195.7 176.2L206.0 170.3L216.3 164.0L226.7 157.4L237.0 150.2L247.3 142.5L257.7 134.2L268.0 125.5L278.3 116.1L288.7 127.5L299.0 103.5L309.3 83.7L319.7 71.4L330.0 58.2"/>
-          <g class="ends"><circle class="dot ring" cx="330.0" cy="58.2" r="5"/><circle class="dot" cx="330.0" cy="145.4" r="5"/></g>
-          <g class="b3"><path class="brk" d="M346.0 64.2V139.4"/><text class="tv" x="356.0" y="97.8">More, and<tspan x="356.0" dy="1.3em">steadier</tspan></text></g>
-        </svg>
-        <figcaption>Back-tested over thirty years, shown without numbers. Past returns are no promise of future ones.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ══ 07 · WHITE ═══ learn your way in. ITS OWN SECTION AGAIN (Christian, 27 Sep 2026): Learn is
-       a core part of Finna, so it does not share the invest band. White, between the mint above and
-       the plans' tint below. The heading no longer starts with "So". ═══════════════════════════════ -->
-  <section class="learn-sec on-learn">
-    <div class="wrap two top clip">
-      <div>
-        <h2>Learn your way in.</h2>
-        <p class="lede" style="margin-top:30px">Short quests in plain language, built around your
-          own numbers. Every answer grows your map, and every path ends in a badge or a
-          certificate.</p>
-        <p class="lede" style="margin-top:var(--space-5);color:var(--text)">What opens depends on what you have learned, not on what you own.</p>
-        <!-- NO KEYS IN THIS SECTION (Esben, 21 Sep 2026): the waitlist key and the service-levels
-             link that stood here pulled against the picture beside the words. ONE QUIET LINK came
-             back on 29 Sep 2026, because Learn now has its own page (Christian). -->
-        <div class="cta-row">
-          <a class="link" href="learn.html">Inside Learn<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        </div>
-      </div>
-
-      <!-- THE APP'S OWN LEARN (Christian, 29 Sep 2026: "look up the latest learn on the app"). The
-           Learn clip (<finna-learn-clip>) was a stand-in until the platform's Map was built, and its
-           lessons no longer matched it; the section now shows the app's Map on a phone, the
-           Investment branch with a certificate earned. The clip stays in vendor/ and lab/. -->
-      <figure class="app-shot learn-phone"><span class="frame"><picture><img src="media/app/app-learn-m.webp" width="600" height="1298" loading="lazy" decoding="async" alt="The Map in the Finna app on a phone: the trunk, the Investment Foundation certificate earned and the next two paths open"></picture></span><figcaption><b>The Map,</b> on a phone. Shown with a sample household.</figcaption></figure>
-    </div>
-  </section>
-
-    <!-- ══ 08 · TINT ═══ the plans ═════════════════════════════════════════════════ -->
-  <section class="band-tint" id="plans">
-    <div class="wrap">
-      <!-- THE HEADER IS THE 2026-09 ONE (Rose, 12 Sep 2026). Split across two columns the
-           heading sat low-left and the words high-right, reading as two loose pieces; they
-           are one stacked block again, on the page's left edge. -->
-      <div class="price-head">
-        <h2>Start where you are.</h2>
-        <p class="lede price-lede">Your own household is free. You pay only when your office reaches further.</p>
-      </div>
-      <!-- THE THREE PLANS (Christian, 27 Sep 2026): Family Office, free · Family Office Plus,
-           $15 a month · Family Office Pro, $249 a month, coming soon (its key joins the Pro waitlist).
-           The cards are the 2026-09 ones (Rose, 12 Sep 2026): badge, spec rows, price, key, the
-           featured middle card. The billing switch went with the annual prices, and pricing.js
-           and text-roll.js with it. What each plan holds follows the build spec's modules (§5):
-           Plus is the family, two advisers and the quarterly report; Pro is every module. The
-           full comparison is on pricing.html. -->
-      <div class="toggle-row"><span class="cancel">Prices in USD, per household. Cancel any time. Everything you entered always exports. Connections are <a href="security.html">read-only</a>.</span></div>
-      <div class="tiers">
-        <article class="tier">
-          <div class="tier-top">
-            <span class="badge badge-found">Family Office</span>
-          </div>
-          <h4>Your family office, free.</h4>
-          <div class="spec"><span class="k">For</span><span class="v">Your own household</span></div>
-          <div class="spec"><span class="k">People</span><span class="v">Two adults</span></div>
-          <div class="spec"><span class="k">Advisers</span><span class="v">Kept on record</span></div>
-          <div class="spec"><span class="k">Reporting</span><span class="v">Your live statement</span></div>
-          <div class="spec"><span class="k">Structures</span><span class="v">Not included</span></div>
-          <div class="price"><span class="num">$0</span><small>/ month</small></div>
-          <div class="billed">Free for your own household</div>
-          <a class="key" href="https://app.finnafamilyoffice.com/">Start for free</a>
-        </article>
-
-        <article class="tier feature">
-          <div class="tier-top">
-            <span class="badge badge-fo">Family Office Plus</span>
-          </div>
-          <h4>For the whole family.</h4>
-          <div class="spec"><span class="k">For</span><span class="v">The whole family</span></div>
-          <div class="spec"><span class="k">People</span><span class="v">Every generation</span></div>
-          <div class="spec"><span class="k">Advisers</span><span class="v">Invite two</span></div>
-          <div class="spec"><span class="k">Reporting</span><span class="v">Quarterly family report</span></div>
-          <div class="spec"><span class="k">Structures</span><span class="v">Not included</span></div>
-          <div class="price"><span class="num">$15</span><small>/ month</small></div>
-          <div class="billed">Billed monthly. Cancel any time.</div>
-          <a class="key key-white" href="https://app.finnafamilyoffice.com/">Choose Plus</a>
-        </article>
-
-        <article class="tier is-soon">
-          <div class="tier-top">
-            <span class="badge badge-pro">Family Office Pro</span>
-            <span class="tier-soon">Coming soon</span>
-          </div>
-          <h4>For more complex wealth.</h4>
-          <div class="spec"><span class="k">For</span><span class="v">Complex wealth</span></div>
-          <div class="spec"><span class="k">People</span><span class="v">Every generation</span></div>
-          <div class="spec"><span class="k">Advisers</span><span class="v">Unlimited, and the network</span></div>
-          <div class="spec"><span class="k">Reporting</span><span class="v">Trustee and bank packs</span></div>
-          <div class="spec"><span class="k">Structures</span><span class="v">Trusts and companies</span></div>
-          <div class="price"><span class="num">$249</span><small>/ month</small></div>
-          <div class="billed">When Pro opens</div>
-          <a class="key key-gold" href="waitlist.html">Join the Pro waitlist</a>
-        </article>
-      </div>
-      <p class="pro-note"><b>Pro opens in the next few months.</b> Until then, start with Family Office or Plus: everything you set up carries straight into Pro.</p>
-      <p class="tiers-more"><a class="link" href="pricing.html#compare">Compare every plan<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
-    </div>
-  </section>
-
-  <!-- ══ 09 · DARK ═══ the closing. The last key on the page ══════════════════ -->
-  <section class="band final">
-    <div class="wrap">
-      <h2>Open your family office.</h2>
-      <p>Everything you own in one place, an AI chief of staff who has already done the reading, and a
-        door that opens on what you understand.</p>
-      <a class="key key-l key-white" href="https://app.finnafamilyoffice.com/">Explore your family office</a>
-    </div>
-  </section>
+<header class="topbar"><div class="topinside"><a class="brand" href="./" aria-label="Finna, home"><img alt="Finna" src="assets/img/finna.svg" width="146" height="46"></a>
+<nav aria-label="Main navigation" id="mainmenu">
+<div class="navgroup"><a href="about.html">About</a><button class="subtoggle" type="button" aria-expanded="false" aria-controls="aboutmenu" aria-label="Show the About pages"><svg aria-hidden="true" class="ic" data-icon="chevron" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div class="submenu" id="aboutmenu"><a href="about.html">About Finna</a><a href="news.html">News</a><a href="investors.html">Investors</a></div></div>
+<a href="how-it-works.html">How it works</a><a href="freya.html">Meet Freya</a><a href="stories.html">Stories</a><a href="pricing.html">Pricing</a>
+<div class="mobonly"><a class="jump" href="watch.html">Watch</a><a class="jump" href="learn.html">Learn</a><a class="jump" href="iphone.html">iPhone preview</a><a class="jump" href="support.html">Support</a></div></nav>
+<div class="rightnav"><a aria-describedby="new-window-note" class="cta cobalt" href="https://app.finnafamilyoffice.com/" rel="noopener" target="_blank">Sign in</a><button aria-controls="mainmenu" aria-expanded="false" aria-label="Open menu" id="toggle" type="button"><svg aria-hidden="true" class="ic" data-icon="menu" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg><svg aria-hidden="true" class="ic" data-icon="close" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div></header>
+<main id="main" tabindex="-1">
+<section class="sitepage" data-route="" data-section-name=""><section aria-label="Finna Family Office" class="welcome">
+<div aria-label="Family portraits" aria-roledescription="carousel" class="album" role="group">
+<div aria-atomic="true" aria-live="polite"><figure class="coverphoto" data-face="0"><img alt="Ruth and her daughter Maya laughing together" decoding="async" fetchpriority="high" height="1672" loading="eager" src="assets/img/ruth-and-maya.webp" width="941"/><figcaption><b>I got Mom’s laugh. And her paperwork.</b><span>Ruth &amp; Maya · Portland, Oregon · Fictional family</span></figcaption></figure><figure aria-hidden="true" class="coverphoto" data-face="1"><img alt="Nora cradling her father’s face" decoding="async" height="1672" loading="lazy" src="assets/img/nora-and-her-father.webp" width="941"/><figcaption><b>Dad taught me to save. She taught me what for.</b><span>Jordan &amp; Nora · Tacoma, Washington · Fictional family</span></figcaption></figure><figure aria-hidden="true" class="coverphoto" data-face="2"><img alt="Tessa holding the keys to her first home" decoding="async" height="1672" loading="lazy" src="assets/img/tessa-new-home.webp" width="941"/><figcaption><b>We set the budget. She found the house.</b><span>The Brooks family · Oakland, California · Fictional family</span></figcaption></figure></div>
+<div class="slidearrows"><button aria-label="Previous family" data-pic="-1"><svg aria-hidden="true" class="ic" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button><button aria-label="Next family" data-pic="1"><svg aria-hidden="true" class="ic" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div>
+<div class="heroright"><div class="herocopy">
+<p class="over">Your own family office.</p>
+<h1 class="signature"><span>Pass on <svg aria-hidden="true" fill="none" id="flight" stroke="#174ed3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter color-interpolation-filters="sRGB" height="120%" id="flight-grain" width="108%" x="-4%" y="-10%">
+<feturbulence basefrequency=".57" numoctaves="3" result="tooth" seed="41" type="fractalNoise"></feturbulence>
+<fedisplacementmap in="SourceGraphic" in2="tooth" scale="2.45" xchannelselector="R" ychannelselector="B"></fedisplacementmap>
+</filter>
+</defs>
+<g filter="url(#flight-grain)">
+<path d="M-5 80C46 37 92 44 139 68 191 95 241 88 267 55 295 20 254 9 228 33 192 67 255 109 327 105 366 104 398 96 427 80" id="flightline" opacity=".85" stroke-dasharray="14 9 17 10 13 9 17 8 15 9 13 10" stroke-width="2.15"></path>
+<g fill="#fff" id="plane">
+<path d="M426 44Q499 29 569 11 548 51 523 92L488 71 473 89 466 60Q445 52 426 44Z" stroke-width="2.5"></path>
+<path d="M466 60Q510 38 569 11 528 36 482 67L473 89M482 67L489 71" stroke-width="2.35"></path>
+<g fill="none">
+<path d="M434 45L476 36M485 34L528 24M472 59L508 42M500 58L543 30M493 71L521 88M527 80L552 37" opacity=".85" stroke-width="1.25"></path>
+<path d="M470 63L473 80 479 67 475 72M483 71L478 80 485 73M476 60L474 66M482 57L480 63M488 54L486 60M494 51L492 56M500 49L499 52M506 46L505 48" stroke-width="1.45"></path>
+<path d="M426 68Q438 63 449 57M441 80L459 71" opacity=".85" stroke-width="1.8"></path>
+</g>
+</g>
+</g>
+</svg>
+</span> <span class="script">what you know.</span></h1>
+<p class="lead">Finna keeps your family’s accounts, property, policies and plans in one record. See what you have, and show the people you love where it all is.</p>
+<div class="row"><a aria-describedby="new-window-note" class="cta" href="https://app.finnafamilyoffice.com/" rel="noopener noreferrer" target="_blank">Start for free</a><a class="jump" href="how-it-works.html">How it works <svg aria-hidden="true" class="ic" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><p class="small countries">For adults in the US and Canada. Elsewhere? <a class="intext" href="cross-border-waitlist.html">Join the country waitlist <svg aria-hidden="true" class="ic" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>.</p>
+</div></div></section><section class="backdrop tour" data-section="goals" id="goals"><div class="shell walk">
+<div class="tgreet"><p class="over">Meet the Johnsens · Sample family</p><h2 class="title">Can we afford the new roof?</h2>
+<p class="lead">The Johnsens are saving for a new roof and dock at the cabin. The money for the work is in their emergency fund.</p></div>
+<div class="deviceSlot" data-slot="goals"><div aria-label="Explore the fictional Johnsen family office on iPhone" class="ffphone" role="group">
+<div class="ff-outer"><div class="ff-screen">
+<div class="ff-banner"><span>Johnsen family · Example</span><span>USD</span></div>
+<div class="ff-nav"><img alt="Finna" decoding="async" src="assets/img/finna.svg"/><span>Michael</span><span class="ff-face"></span></div>
+<div class="ff-body" tabindex="-1"><div aria-label="Office and family goals" class="ff-page" data-ff-page="goals" role="group"><div class="ff-card ff-welcome"><span class="ff-dim">Thursday, September 24, 2026</span><div class="ff-hello">Good morning, <span>Michael.</span></div><img alt="Ruth, Michael, Lauren, Emma and Oscar Johnsen" decoding="async" height="693" src="assets/img/johnsen-family.webp" width="1800"/></div><div class="ff-card ff-list"><div class="ff-row ff-head"><div class="ff-subheading">Family goals</div><button class="ff-link" data-ff="all" type="button">View goals<svg aria-hidden="true" class="ff-i" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button></div><button aria-label="Cabin roof and dock. On track. Uses emergency savings. View details" class="ff-goal" data-ff="cabin" type="button"><span aria-hidden="true" class="ff-pic ff-pic-cabin"></span><span class="ff-fill"><span class="ff-row"><b>Cabin roof and dock</b><span class="ff-status ff-check"><svg aria-hidden="true" class="ff-i" data-icon="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>On track</span></span><span aria-label="$95,000 linked, $94,800 needed today." class="ff-track" role="img"><i style="width:79.1667%"></i><i style="left:79.0000%"></i></span><span class="ff-row ff-dim"><span>Uses emergency savings</span><span>Jun 2027</span></span></span></button><button aria-label="College for Oscar. Behind. $60,000 short. View details" class="ff-goal" data-ff="college" type="button"><span aria-hidden="true" class="ff-pic ff-pic-college"></span><span class="ff-fill"><span class="ff-row"><b>College for Oscar</b><span class="ff-status ff-alert"><svg aria-hidden="true" class="ff-i" data-icon="alert" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>Behind</span></span><span aria-label="$58,000 linked, $118,000 needed today." class="ff-track" role="img"><i style="width:36.2500%"></i><i style="left:73.7500%"></i></span><span class="ff-row ff-dim"><span>$60,000 short</span><span>Aug 2029</span></span></span></button><button aria-label="Retire at 62. Behind. $970,500 short. View details" class="ff-goal" data-ff="retire" type="button"><span aria-hidden="true" class="ff-pic ff-pic-retire"></span><span class="ff-fill"><span class="ff-row"><b>Retire at 62</b><span class="ff-status ff-alert"><svg aria-hidden="true" class="ff-i" data-icon="alert" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>Behind</span></span><span aria-label="$1,465,000 linked, $2,435,500 needed today." class="ff-track" role="img"><i style="width:58.6000%"></i><i style="left:97.4200%"></i></span><span class="ff-row ff-dim"><span>$970,500 short</span><span>Jun 2037</span></span></span></button><div class="ff-row ff-pace"><span class="ff-dim">Savings only</span><button class="ff-link" data-ff="pace" type="button"><svg aria-hidden="true" class="ff-i" data-icon="info" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>How pace works</button></div></div><button class="ff-ask" data-ff="freya" type="button"><span aria-hidden="true" class="ff-pic ff-pic-freya"></span><span>Does the cabin have its own savings?</span><svg aria-hidden="true" class="ff-i" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button></div><div aria-label="Family goals" class="ff-page" data-ff-page="all" hidden="" role="group"><div class="ff-row ff-head"><div class="ff-subheading">Family goals</div><button class="ff-link" data-ff="pace" type="button"><svg aria-hidden="true" class="ff-i" data-icon="info" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>How pace works</button></div><button class="ff-biggoal" data-ff="cabin" type="button"><span class="ff-lineup"><span aria-hidden="true" class="ff-pic ff-pic-cabin"></span><span class="ff-fill"><b>Cabin roof and dock</b><span class="ff-hand">Bare feet on the new dock.</span></span><svg aria-hidden="true" class="ff-i" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></span><span aria-label="$95,000 linked, $94,800 needed today." class="ff-track" role="img"><i style="width:79.1667%"></i><i style="left:79.0000%"></i></span><span class="ff-row"><span>$95,000 of $120,000</span><span class="ff-status ff-check"><svg aria-hidden="true" class="ff-i" data-icon="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>On track</span></span><span class="ff-row ff-dim"><span>$2,800 per month</span><span>Jun 2027</span></span></button><button class="ff-biggoal" data-ff="college" type="button"><span class="ff-lineup"><span aria-hidden="true" class="ff-pic ff-pic-college"></span><span class="ff-fill"><b>College for Oscar</b><span class="ff-hand">His first walk to class.</span></span><svg aria-hidden="true" class="ff-i" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></span><span aria-label="$58,000 linked, $118,000 needed today." class="ff-track" role="img"><i style="width:36.2500%"></i><i style="left:73.7500%"></i></span><span class="ff-row"><span>$58,000 of $160,000</span><span class="ff-status ff-alert"><svg aria-hidden="true" class="ff-i" data-icon="alert" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>Behind</span></span><span class="ff-row ff-dim"><span>$1,200 per month</span><span>Aug 2029</span></span></button><button class="ff-biggoal" data-ff="retire" type="button"><span class="ff-lineup"><span aria-hidden="true" class="ff-pic ff-pic-retire"></span><span class="ff-fill"><b>Retire at 62</b><span class="ff-hand">Mondays are ours again.</span></span><svg aria-hidden="true" class="ff-i" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></span><span aria-label="$1,465,000 linked, $2,435,500 needed today." class="ff-track" role="img"><i style="width:58.6000%"></i><i style="left:97.4200%"></i></span><span class="ff-row"><span>$1,465,000 of $2,500,000</span><span class="ff-status ff-alert"><svg aria-hidden="true" class="ff-i" data-icon="alert" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>Behind</span></span><span class="ff-row ff-dim"><span>$500 per month</span><span>Jun 2037</span></span></button></div><div aria-label="Goal details" class="ff-page" data-ff-page="cabin" hidden="" role="group"><div class="ff-card ff-detail"><div class="ff-row ff-dim">Johnsen family · Jun 30, 2027<button aria-label="Return to family goals" class="ff-close" data-ff="goals" type="button"><svg aria-hidden="true" class="ff-i" data-icon="close" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div class="ff-heading">A new roof and dock at the cabin</div><div class="ff-lineup"><span aria-hidden="true" class="ff-pic ff-pic-cabin"></span><span class="ff-fill"><span class="ff-status ff-check"><svg aria-hidden="true" class="ff-i" data-icon="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>On track</span><span>9 monthly deposits of $2,800 would bring the total to $120,200. That leaves $200 to spare in Jun 2027.</span></span></div><span aria-label="$95,000 linked, $94,800 needed today." class="ff-track" role="img"><i style="width:79.1667%"></i><i style="left:79.0000%"></i></span><div class="ff-kv"><span>Target</span><b>$120,000</b></div><div class="ff-kv"><span>Linked today</span><b>$95,000</b></div><div class="ff-kv"><span>Needed today at this pace</span><b>$94,800</b></div><div class="ff-kv"><span>Monthly savings</span><b>$2,800</b></div><div class="ff-kv"><span>Deposits left</span><b>9</b></div><div class="ff-kv"><span>By Jun 2027</span><b>$120,200</b></div><div class="ff-kv"><span>Monthly pace for the deadline</span><b>$2,777.78</b></div><span class="ff-dim">Savings only. No market changes included.</span><div class="ff-subheading">Linked accounts</div><div class="ff-kv"><span>Emergency savings<span class="ff-dim">Sep 19, 2026</span></span><b>$95,000</b></div><span class="ff-dim">The same $95,000 is also the family’s emergency savings. It counts only once in net worth.</span><button class="ff-primary" data-ff="freya" type="button">Ask Freya about the cabin<svg aria-hidden="true" class="ff-i" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><div aria-label="Goal details" class="ff-page" data-ff-page="college" hidden="" role="group"><div class="ff-card ff-detail"><div class="ff-row ff-dim">Johnsen family · Aug 15, 2029<button aria-label="Return to family goals" class="ff-close" data-ff="goals" type="button"><svg aria-hidden="true" class="ff-i" data-icon="close" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div class="ff-heading">College for Oscar</div><div class="ff-lineup"><span aria-hidden="true" class="ff-pic ff-pic-college"></span><span class="ff-fill"><span class="ff-status ff-alert"><svg aria-hidden="true" class="ff-i" data-icon="alert" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>Behind</span><span>35 monthly deposits of $1,200 would bring the total to $100,000. That leaves a gap of $60,000 by Aug 15, 2029.</span></span></div><span aria-label="$58,000 linked, $118,000 needed today." class="ff-track" role="img"><i style="width:36.2500%"></i><i style="left:73.7500%"></i></span><div class="ff-kv"><span>Target</span><b>$160,000</b></div><div class="ff-kv"><span>Linked today</span><b>$58,000</b></div><div class="ff-kv"><span>Needed today at this pace</span><b>$118,000</b></div><div class="ff-kv"><span>Monthly savings</span><b>$1,200</b></div><div class="ff-kv"><span>Deposits left</span><b>35</b></div><div class="ff-kv"><span>By Aug 2029</span><b>$100,000</b></div><div class="ff-kv"><span>Monthly pace for the deadline</span><b>$2,914.29</b></div><span class="ff-dim">Savings only. No market changes included.</span><div class="ff-subheading">Linked accounts</div><div class="ff-kv"><span>529 plan for Oscar<span class="ff-dim">Jun 30, 2026</span></span><b>$58,000</b></div><span class="ff-dim"></span><button class="ff-primary" data-ff="all" type="button">All goals<svg aria-hidden="true" class="ff-i" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><div aria-label="Goal details" class="ff-page" data-ff-page="retire" hidden="" role="group"><div class="ff-card ff-detail"><div class="ff-row ff-dim">Johnsen family · Jun 30, 2037<button aria-label="Return to family goals" class="ff-close" data-ff="goals" type="button"><svg aria-hidden="true" class="ff-i" data-icon="close" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div class="ff-heading">Retire at 62</div><div class="ff-lineup"><span aria-hidden="true" class="ff-pic ff-pic-retire"></span><span class="ff-fill"><span class="ff-status ff-alert"><svg aria-hidden="true" class="ff-i" data-icon="alert" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>Behind</span><span>129 monthly deposits of $500 would bring the total to $1,529,500. That leaves a gap of $970,500 by Jun 30, 2037.</span></span></div><span aria-label="$1,465,000 linked, $2,435,500 needed today." class="ff-track" role="img"><i style="width:58.6000%"></i><i style="left:97.4200%"></i></span><div class="ff-kv"><span>Target</span><b>$2,500,000</b></div><div class="ff-kv"><span>Linked today</span><b>$1,465,000</b></div><div class="ff-kv"><span>Needed today at this pace</span><b>$2,435,500</b></div><div class="ff-kv"><span>Monthly savings</span><b>$500</b></div><div class="ff-kv"><span>Deposits left</span><b>129</b></div><div class="ff-kv"><span>By Jun 2037</span><b>$1,529,500</b></div><div class="ff-kv"><span>Monthly pace for the deadline</span><b>$8,023.26</b></div><span class="ff-dim">Savings only. No market changes included.</span><div class="ff-subheading">Linked accounts</div><div class="ff-kv"><span>Brokerage account<span class="ff-dim">Sep 15, 2026</span></span><b>$380,000</b></div><div class="ff-kv"><span>SEP IRA<span class="ff-dim">Jun 30, 2026</span></span><b>$548,000</b></div><div class="ff-kv"><span>401(k)<span class="ff-dim">Jun 30, 2026</span></span><b>$372,000</b></div><div class="ff-kv"><span>Treasury ladder<span class="ff-dim">Sep 15, 2026</span></span><b>$165,000</b></div><span class="ff-dim">This checks deposits against the goal. It cannot tell you whether you can retire.</span><button class="ff-primary" data-ff="all" type="button">All goals<svg aria-hidden="true" class="ff-i" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><div aria-label="How pace works" class="ff-page" data-ff-page="pace" hidden="" role="group"><div class="ff-card ff-explain"><div class="ff-row ff-head"><div class="ff-subheading">How pace works</div><button aria-label="Return to family goals" class="ff-close" data-ff="goals" type="button"><svg aria-hidden="true" class="ff-i" data-icon="close" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div class="ff-para">The blue bar shows the linked balance. The black mark shows how much the plan needs today.</div><div class="ff-lineup"><span aria-hidden="true" class="ff-pic ff-pic-cabin"></span><span class="ff-fill"><b>Cabin roof and dock</b><span class="ff-track"><i style="width:79.1667%"></i><i style="left:79%"></i></span><span class="ff-dim">$95,000 linked · $94,800 needed</span></span></div><div class="ff-para">We count one deposit each month from October 2026 through the target month.</div><div class="ff-para">The amount needed today is the goal minus all remaining deposits, with a minimum of $0.</div><div class="ff-para">No market changes, interest, inflation, withdrawals or taxes are included.</div><button class="ff-primary" data-ff="cabin" type="button">View cabin goal<svg aria-hidden="true" class="ff-i" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button></div></div><div aria-label="Records" class="ff-page" data-ff-page="records" hidden="" role="group"><div class="ff-card ff-money"><div class="ff-row ff-head"><div class="ff-subheading">Family finances</div></div><div class="ff-lineup"><div class="ff-ring"><svg aria-hidden="true" fill="none" stroke-width="12" viewBox="0 0 120 120"><circle cx="60" cy="60" pathLength="100" r="52" stroke="#184537" stroke-dasharray="57.21204 42.78796" stroke-dashoffset="-0.00000"></circle><circle cx="60" cy="60" pathLength="100" r="52" stroke="#103ba8" stroke-dasharray="33.68723 66.31277" stroke-dashoffset="-57.55204"></circle><circle cx="60" cy="60" pathLength="100" r="52" stroke="#8cc4e3" stroke-dasharray="6.70336 93.29664" stroke-dashoffset="-91.57928"></circle><circle cx="60" cy="60" pathLength="100" r="52" stroke="#a3acff" stroke-dasharray="1.03737 98.96263" stroke-dashoffset="-98.62263"></circle></svg><div><span class="ff-dim">Net worth</span><b>$3,194,500</b></div></div><div class="ff-totals"><span>Assets</span><b>$4,098,500</b><span>Debts</span><b>$904,000</b></div></div><div class="ff-kv"><span><i class="ff-dot" style="background:#184537"></i>Savings &amp; investments</span><b>$1,838,500</b></div><div class="ff-kv"><span><i class="ff-dot" style="background:#103ba8"></i>Home equity</span><b>$1,087,000</b></div><div class="ff-kv"><span><i class="ff-dot" style="background:#8cc4e3"></i>Family business</span><b>$225,000</b></div><div class="ff-kv"><span><i class="ff-dot" style="background:#a3acff"></i>Car &amp; art after debt</span><b>$44,000</b></div></div><div class="ff-card ff-bank"><div class="ff-row ff-head"><div class="ff-subheading">At the bank</div><b>$136,500</b></div><div class="ff-dim">Birchwood Bank · Sep 19, 2026</div><div class="ff-kv"><span>Joint checking</span><b>$41,500</b></div><div class="ff-kv"><span>Emergency savings</span><b>$95,000</b></div><button class="ff-link" data-ff="cabin" type="button">Linked to the cabin goal<svg aria-hidden="true" class="ff-i" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button></div><button class="ff-ask" data-ff="freya" type="button"><span aria-hidden="true" class="ff-pic ff-pic-freya"></span><span>Does the cabin have its own savings?</span><svg aria-hidden="true" class="ff-i" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button></div><div aria-label="Ask Freya" class="ff-page" data-ff-page="freya" hidden="" role="group"><div class="ff-qtitle"><span aria-hidden="true" class="ff-pic ff-pic-freya"></span><span>Ask Freya</span></div><div class="ff-card ff-answer"><div class="ff-bubble">Does the cabin have its own savings?</div><div class="ff-lineup"><span aria-hidden="true" class="ff-pic ff-pic-freya"></span><b>Freya</b></div><div class="ff-subheading">The same $95,000 is doing two jobs.</div><div class="ff-para">The cabin goal is linked to your emergency savings. The balance appears in both places, but it counts once in your net worth.</div><button class="ff-answerlink" data-ff="records" type="button"><svg aria-hidden="true" class="ff-i" data-icon="wallet" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg><span class="ff-fill"><b>$95,000</b><span class="ff-dim">Emergency savings</span></span><svg aria-hidden="true" class="ff-i" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button><button class="ff-answerlink" data-ff="cabin" type="button"><span aria-hidden="true" class="ff-pic ff-pic-cabin"></span><span class="ff-fill"><b>Roof and dock</b><span class="ff-dim">$120,000 goal</span></span><svg aria-hidden="true" class="ff-i" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button></div><button class="ff-follow" data-ff="whatif" type="button">What if we start repairs?<svg aria-hidden="true" class="ff-i" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button><div class="ff-dim ff-disclose">Sample answers from the Johnsen family record</div></div><div aria-label="Ask Freya" class="ff-page" data-ff-page="bank" hidden="" role="group"><div class="ff-qtitle"><span aria-hidden="true" class="ff-pic ff-pic-freya"></span><span>Ask Freya</span></div><div class="ff-card ff-answer"><div class="ff-bubble">How much is in checking and savings?</div><div class="ff-lineup"><span aria-hidden="true" class="ff-pic ff-pic-freya"></span><b>Freya</b></div><div class="ff-subheading">$136,500 at the bank.</div><div class="ff-para">Joint checking holds $41,500. Emergency savings hold $95,000. The $95,000 for the roof and dock is part of that total.</div><button class="ff-answerlink" data-ff="records" type="button"><svg aria-hidden="true" class="ff-i" data-icon="wallet" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg><span class="ff-fill"><b>$95,000</b><span class="ff-dim">Emergency savings</span></span><svg aria-hidden="true" class="ff-i" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button><button class="ff-answerlink" data-ff="cabin" type="button"><span aria-hidden="true" class="ff-pic ff-pic-cabin"></span><span class="ff-fill"><b>Roof and dock</b><span class="ff-dim">$120,000 goal</span></span><svg aria-hidden="true" class="ff-i" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button></div><button class="ff-follow" data-ff="freya" type="button">Does the cabin have its own savings?<svg aria-hidden="true" class="ff-i" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button><div class="ff-dim ff-disclose">Sample answers from the Johnsen family record</div></div><div aria-label="Ask Freya" class="ff-page" data-ff-page="whatif" hidden="" role="group"><div class="ff-qtitle"><span aria-hidden="true" class="ff-pic ff-pic-freya"></span><span>Ask Freya</span></div><div class="ff-card ff-answer"><div class="ff-bubble">What if we spend $95,000 on the cabin?</div><div class="ff-lineup"><span aria-hidden="true" class="ff-pic ff-pic-freya"></span><b>Freya</b></div><div class="ff-subheading">$41,500 would remain.</div><div class="ff-para">That’s $33,500 below the family’s $75,000 minimum. This example never changes the family’s records or moves money.</div><button class="ff-answerlink" data-ff="records" type="button"><svg aria-hidden="true" class="ff-i" data-icon="wallet" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg><span class="ff-fill"><b>$95,000</b><span class="ff-dim">Emergency savings</span></span><svg aria-hidden="true" class="ff-i" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button><button class="ff-answerlink" data-ff="cabin" type="button"><span aria-hidden="true" class="ff-pic ff-pic-cabin"></span><span class="ff-fill"><b>Roof and dock</b><span class="ff-dim">$120,000 goal</span></span><svg aria-hidden="true" class="ff-i" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button></div><button class="ff-follow" data-ff="bank" type="button">How much is in checking and savings?<svg aria-hidden="true" class="ff-i" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button><div class="ff-dim ff-disclose">Sample answers from the Johnsen family record</div></div></div>
+<div aria-label="Example app screens" class="ff-tabs" role="group"><button aria-pressed="true" class="ff-tab" data-ff="goals" type="button"><svg aria-hidden="true" class="ff-i" data-icon="home" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Office</span></button><button aria-pressed="false" class="ff-tab" data-ff="records" type="button"><svg aria-hidden="true" class="ff-i" data-icon="statement" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span>Records</span></button><button aria-pressed="false" class="ff-tab" data-ff="all" type="button"><svg aria-hidden="true" class="ff-i" data-icon="trend" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg><span>Goals</span></button><button aria-pressed="false" class="ff-tab" data-ff="freya" type="button"><span aria-hidden="true" class="ff-pic ff-pic-freya"></span><span>Freya</span></button></div>
+<div aria-atomic="true" aria-live="polite" class="ff-announce"></div>
+</div></div></div></div><div aria-label="Explore the iPhone example" class="tourbuttons" role="group">
+<button aria-pressed="true" class="step" data-screen="goals"><span>01</span><b>What are we saving for?</b><svg aria-hidden="true" class="ic" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg><small>See the cabin, college and retirement together. The black mark shows how much the family needs today to stay on track.</small></button>
+<button aria-pressed="false" class="step" data-screen="cabin"><span>02</span><b>Cabin roof and dock</b><svg aria-hidden="true" class="ic" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg><small>They’ve saved $95,000 toward $120,000. Nine planned deposits of $2,800 would bring the balance to $120,200.</small></button>
+<button aria-pressed="false" class="step" data-screen="records"><span>03</span><b>Where is the money?</b><svg aria-hidden="true" class="ic" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg><small>Look for emergency savings in Records. The family linked the account to a goal. They didn’t open another account.</small></button>
+<button aria-pressed="false" class="step" data-screen="freya"><span>04</span><b>Ask Freya</b><svg aria-hidden="true" class="ic" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg><small>See why a goal can be on track even when paying for it today would leave too little cash.</small></button>
+<div class="poststep"><a class="jump" href="how-it-works.html#payment">Try a payment <svg aria-hidden="true" class="ic" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div>
+<p class="small">Sample figures in USD. Tap a goal to explore.</p></div></div></section><section class="shell freyapart pad"><div class="freyaIntro"><div class="freyaArt"><img alt="Freya, Finna’s AI chief of staff" class="bigfreya" decoding="async" height="480" loading="lazy" src="assets/img/freya.webp" width="480"/><span class="script">Hi, I’m Freya.</span></div>
+<h2 class="title">Meet Freya, your AI chief of staff.</h2><p class="lead">She prepares. You decide. Freya never moves your money.</p>
+<a class="jump" href="freya.html">Meet Freya <svg aria-hidden="true" class="ic" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div>
+<div class="askBox"><p class="over">Ask Freya · Johnsen family example</p>
+<button aria-pressed="true" class="pick" data-answer="cash">Does the cabin have its own savings?<svg aria-hidden="true" class="ic" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button><button aria-pressed="false" class="pick" data-answer="today">What if we start repairs today?<svg aria-hidden="true" class="ic" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button><button aria-pressed="false" class="pick" data-answer="goals">What are we saving for?<svg aria-hidden="true" class="ic" data-icon="next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button>
+<div aria-live="polite" class="response"><div class="ident"><img alt="" class="minifreya" decoding="async" loading="eager" src="assets/img/freya-mark.svg"/> Freya</div><h3>The same $95,000 is doing two jobs.</h3><p>The cabin goal is linked to emergency savings. The balance appears in both places, but it counts only once in the family’s net worth.</p></div>
+<details class="cite"><summary>What did Freya read? <svg aria-hidden="true" class="ic" data-icon="chevron" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></summary><div><p>Family goals · Cabin roof and dock</p><p>Records · Emergency savings · $95,000</p></div></details>
+<p class="small">Example answers from fictional records.</p></div></section><section class="shell pad storiesblock"><div class="center"><h2 class="title">What can you <span class="script">pass on?</span></h2></div><div class="storygrid"><a class="storycard" href="stories/shop.html"><figure class="still"><img alt="Robert at his print shop" decoding="async" height="800" loading="lazy" src="assets/img/robert-print-shop.webp" width="1800"/><figcaption>Opening Time</figcaption></figure><h3>Read Claire’s story</h3><p>Claire knows how to run the print shop. So why does she still need Dad’s signature to order paper?</p><span class="jump">See the shop handover <svg aria-hidden="true" class="ic" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a><a class="storycard" href="stories/luke.html"><figure class="still"><img alt="Luke walks his bicycle home with his dad" decoding="async" height="1254" loading="lazy" src="assets/img/luke-bicycle.webp" width="1254"/><figcaption>The Walk Home</figcaption></figure><h3>Read Luke’s story</h3><p>Luke wants a $90 bike. His dad wants Luke to know he can save for it himself.</p><span class="jump">See Luke’s savings plan <svg aria-hidden="true" class="ic" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a><a class="storycard" href="stories/sunday.html"><figure class="still"><img alt="Elena and Rafael outside their family home" decoding="async" height="1448" loading="lazy" src="assets/img/elena-and-rafael.webp" width="1086"/><figcaption>Sunday Dinner</figcaption></figure><h3>Read Elena and Rafael’s story</h3><p>Elena and Rafael each inherited half a house. Now the whole roof leaks. How do they split the bill?</p><span class="jump">See the roof agreement <svg aria-hidden="true" class="ic" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></div></section><section class="conversation"><div><img alt="Three generations of the Chen family" decoding="async" height="800" loading="lazy" src="assets/img/chen-family.webp" width="1800"/></div><div><p class="over">Start a family conversation.</p><h2 aria-live="polite" class="smaller">What did you save up for first?</h2><button class="jump otherQ">Another question <svg aria-hidden="true" class="ic" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></section><div class="shell pad"><div class="split"><div><h2 class="smaller">Your own family office. <span class="script">More than investing.</span></h2></div><div><div class="answers"><details><summary>What is included?<svg aria-hidden="true" class="ic" data-icon="plus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><div>Free includes your household record, family goals, Learn and Freya. Plans are priced per profile. Other family members can stay on Free if you choose Plus. <a class="intext" href="pricing.html">Explore pricing</a>.</div></details><details><summary>Who can see my information?<svg aria-hidden="true" class="ic" data-icon="plus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><div>Only the people you let in. You decide what each of them can see. <a class="intext" href="security.html">See how access works</a>.</div></details><details><summary>Can Finna move my money?<svg aria-hidden="true" class="ic" data-icon="plus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><div>No. Finna never holds or moves your money. You decide what to do.</div></details><details><summary>Can I try it on my phone?<svg aria-hidden="true" class="ic" data-icon="plus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><div>Yes. You can explore the Johnsen example on your phone without downloading an app. <a class="intext" href="iphone.html">See the iPhone preview</a>.</div></details></div></div></div></div><div class="backdrop"><div class="shell closing"><h2 class="title">Know what you have. <span class="script">Pass on what you know.</span></h2><div class="row"><a aria-describedby="new-window-note" class="cta" href="https://app.finnafamilyoffice.com/" rel="noopener noreferrer" target="_blank">Start for free</a><a class="jump" href="pricing.html">Pricing <svg aria-hidden="true" class="ic" data-icon="arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div></section>
 </main>
-
-<footer class="footer">
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <a class="foot-lockup" href="./" aria-label="Finna, home">
-          <svg viewBox="38.75 38.75 50.5 50.5" fill="none" aria-hidden="true" class="foot-mark">
-            <circle cx="57" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="71" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="71" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="57" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M64 56.06 A16.5 16.5 0 0 1 71.94 64 A16.5 16.5 0 0 1 64 71.94
-                     A16.5 16.5 0 0 1 56.06 64 A16.5 16.5 0 0 1 64 56.06 Z" fill="currentColor"/>
-          </svg>
-          <b>Finna</b>
-        </a>
-        <p class="small" style="color:rgba(255,255,255,.7);margin-top:var(--space-5);max-width:34ch">
-          Your own family office. Everything you own in one place, and a door that opens on
-          what you understand.</p>
-        <!-- FREYA IS NAMED BEFORE SHE EXISTS. The note said so on hover rather than a link
-             that goes nowhere (Rose, 11 Sep 2026). She launches with the site (Christian,
-             27 Sep 2026), so the note is gone and the name stands on its own. -->
-        <span class="freya">
-          <svg class="ring" viewBox="39 39 50 50" fill="none" aria-hidden="true">
-            <circle cx="57" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="71" cy="57" r="16.5" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="71" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="57" cy="71" r="16.5" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-          <span style="color:rgba(255,255,255,.78);font-size:var(--text-label)">Freya, your AI chief of staff</span>
-        </span>
-      </div>
-
-      <div>
-        <h3>The office</h3>
-        <ul>
-          <li><a href="what-is-a-family-office.html">What is a family office?</a></li>
-          <li><a href="your-family-office.html">Your family office</a></li>
-          <li><a href="how-it-works.html">How it works</a></li>
-          <li><a href="learn.html">Learn</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="security.html">Security</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h3>The five desks</h3>
-        <ul>
-          <li><a href="records.html">Records</a></li>
-          <li><a href="governance.html">Governance</a></li>
-          <li><a href="investment.html">Investment</a></li>
-          <li><a href="protection.html">Protection</a></li>
-          <li><a href="succession.html">Succession</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h3>Watch</h3>
-        <ul>
-          <li><a href="watch.html">All films</a></li>
-          <li><a href="watch.html#start">Start here</a></li>
-          <li><a href="https://www.youtube.com/channel/UCQ2nL_yV_QnJFkhCeGC7rDQ" rel="noopener">YouTube</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h3>Finna</h3>
-        <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="news.html">News</a></li>
-          <li><a href="investors.html">Investors</a></li>
-          <li><a href="privacy.html">Privacy</a></li>
-          <li><a href="terms.html">Terms</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- THE FOOTER DISCLAIMER IS ONE SHORT PARAGRAPH (Christian, 27 Sep 2026). Finna is not
-         registered or regulated anywhere yet and gives no investment advice: it is a technology
-         platform. So the US and EU regulatory paragraphs and the fund risk warning came out
-         (they are in git history). Bring regulatory language back only when a registration
-         actually exists, and with counsel. -->
-    <div class="legal">
-      <p>Finna is a technology platform that helps people organize and understand their finances.
-        Finna Inc. is not currently registered with or regulated by any financial
-        authority, and does not provide investment, tax or legal advice. Nothing on this site is
-        an offer or solicitation to buy or sell any security or investment.</p>
-
-      <p class="legal-c">&copy; 2026 Finna Inc. &middot; United States &middot; USD
-        &middot; All rights reserved.</p>
-    </div>
-  </div>
-</footer>
-
-<script>
-  /* the bar takes its surface after the page has moved a little — one class, no reflow */
-</script>
-<script src="vendor/finna-threads.js?v=e1ca1632"></script>
-<script src="vendor/finna-chat-clip.js?v=1a17ca47"></script>
-<!-- BACK TO TOP, back from the 2026-09 site (Rose, 12 Sep 2026). The hard key as a
-     circle; it appears once the header is behind you and is a plain anchor, so it
-     works with the script off. -->
-<a class="to-top" href="#top" aria-label="Back to top"><svg width="22" height="22" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
-
-<script src="vendor/lenis.min.js?v=daec1872"></script>
-<script src="vendor/smooth-scroll.js?v=cb7b0132" defer></script>
-<script src="hero-parallax.js?v=d172b74e" defer></script>
-<script src="desks-home.js?v=da73b310" defer></script>
-<script src="backtest.js?v=d48bf5b9" defer></script>
-<script src="watch.js?v=5384d790" defer></script>
-<script src="nav-site.js?v=1646fdc0"></script>
+<footer class="end"><div class="shell"><div class="footlinks"><div><a class="brand" href="./" aria-label="Finna, home"><img alt="Finna" src="assets/img/finna.svg" width="146" height="46" loading="lazy"></a></div>
+<div><h2>Your family office</h2><a class="footlink" href="how-it-works.html">How it works</a><a class="footlink" href="freya.html">Meet Freya</a><a class="footlink" href="what-is-a-family-office.html">What is a family office?</a><a class="footlink" href="pricing.html">Pricing</a></div>
+<div><h2>The desks</h2><a class="footlink" href="records.html">Records</a><a class="footlink" href="governance.html">Governance</a><a class="footlink" href="investment.html">Investment</a><a class="footlink" href="protection.html">Protection</a><a class="footlink" href="succession.html">Succession</a></div>
+<div><h2>Explore</h2><a class="footlink" href="stories.html">Family stories</a><a class="footlink" href="watch.html">Watch</a><a class="footlink" href="learn.html">Learn</a><a class="footlink" href="about.html">About Finna</a><a class="footlink" href="news.html">News</a><a class="footlink" href="investors.html">Investors</a></div>
+<div><h2>Help and privacy</h2><a class="footlink" href="iphone.html">iPhone preview</a><a class="footlink" href="support.html">Support</a><a class="footlink" href="contact.html">Contact</a><a class="footlink" href="security.html">Security</a><a class="footlink" href="privacy.html">Website privacy</a><a class="footlink" href="app-privacy.html">App privacy</a><a class="footlink" href="terms.html">Terms</a></div>
+</div>
+<div class="legal"><p>Finna is a technology platform that helps people organize and understand their finances. Finna Inc. is not currently registered with or regulated by any financial authority, and does not provide investment, tax or legal advice. Nothing on this site is an offer or solicitation to buy or sell any security or investment.</p>
+<p>Families, stories and records are fictional examples. The product views are interactive illustrations.</p>
+<div><span>© 2026 Finna Inc. · All rights reserved.</span><button id="up" type="button">Back to top <svg aria-hidden="true" class="ic" data-icon="top" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button></div></div></div></footer>
+<span class="visually-hidden" id="new-window-note">Opens in a new tab</span>
 </body>
 </html>
