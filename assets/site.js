@@ -306,6 +306,6 @@
       return;
     }
     if (ev.target.closest('[data-yt-out]') && player) { track('film_youtube', { film: player.getAttribute('data-film') }); return; }
-    if (player && ev.target.closest('a[href^="https://app.finnafamilyoffice.com"]')) track('film_to_app', { film: player.getAttribute('data-film') });
+    if (player && ev.target.closest('a[href$="app.html"]')) track('film_to_app', { film: player.getAttribute('data-film') });
   });
 })();

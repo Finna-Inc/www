@@ -1455,3 +1455,54 @@ sup.ref a:hover{text-decoration:underline}
 .filmcard .newtag{display:inline-block;margin-left:8px;color:var(--ink);background:var(--finna-answer-surface);border-radius:var(--finna-pill-radius);padding:0 10px;font-weight:600}
 .filmcard .newtag[hidden]{display:none}
 .words+.folds,.section-head+.words+.folds{margin-top:var(--room)}
+
+/* ── GET THE APP (31 Dec 2026): app.html, and the one line on Home ─────────── */
+.ga{padding-block:var(--finna-footer-padding) var(--room);text-align:center}
+.ga-head{max-width:46rem;margin-inline:auto}
+.ga-head .lead{margin-inline:auto}
+.ga-head .script{margin-inline:auto;transform-origin:center}
+.ga-cards{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:60rem;margin:var(--room) auto 0;padding:0}
+.ga-card{display:flex;flex-direction:column;align-items:center;gap:22px;padding:32px 16px 28px;border-radius:var(--radius);background:var(--grey)}
+.ga-card h2{margin:0;font-size:22px;line-height:1.3}
+.ga-badge{display:flex;align-items:center;justify-content:center;height:48px}
+.ga-apple{display:block;height:48px;width:auto}
+/* Google's picture carries its own clear space: 48px of badge is 71.43px of image */
+.ga-google{display:block;flex:none;height:71.43px;width:auto;max-width:none}
+.ga-web{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:8px;background:var(--ink);color:white;text-align:left;line-height:1.15}
+.ga-web .ic{width:26px;height:26px;flex:none}
+.ga-web small{display:block;font-size:11px}
+.ga-web b{display:block;font-size:18px;font-weight:600;white-space:nowrap}
+.ga-state{display:flex;align-items:center;gap:8px;margin:0;font-size:var(--small);font-weight:700;line-height:1.3;color:var(--light)}
+.ga-state.now{color:var(--finna-blue)}
+.ga-state i{width:8px;height:8px;flex:none;border-radius:50%;background:currentColor;animation:ga-blink 1.8s ease-in-out infinite}
+@keyframes ga-blink{50%{opacity:.25}}
+.ga-more{margin:28px 0 0}
+.ga-ways{padding-block:var(--room) var(--finna-footer-padding);border-top:1px solid var(--line);text-align:center}
+.ga-ways .note{margin-inline:auto}
+.ga-ways .note+.note{margin-top:4px}
+.ga-flag{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 18px;margin-bottom:18px;border-radius:var(--finna-pill-radius);background:var(--finna-answer-surface);color:var(--ink);font-size:var(--small);font-weight:700;line-height:1.3}
+.ga-flag i{background:var(--finna-blue)}
+.ga-flag .ic{width:1.1em;height:1.1em;flex:none}
+.ga-flag:hover{color:var(--blue)}
+@media (max-width:640px){.welcome{position:relative}.ga-flag{position:absolute;z-index:2;top:12px;left:16px;margin:0;background:white}}
+/* phone: one row each, name and status left, badge right, so all three are on the first screen */
+@media (max-width:760px){
+  .ga-cards{grid-template-columns:minmax(0,1fr);max-width:26rem;gap:10px;margin-top:28px}
+  .ga-card{display:grid;grid-template-columns:minmax(0,1fr) 161px;grid-template-rows:auto auto;align-content:center;align-items:center;gap:3px 12px;min-height:92px;padding:14px 16px;text-align:left}
+  .ga-card h2{grid-area:1/1;align-self:end;font-size:19px}
+  .ga-state{grid-area:2/1;align-self:start}
+  .ga-badge{grid-area:1/2/3/3}
+  .ga-web{width:161px;justify-content:center;gap:8px;padding:0 8px}
+  .ga-web .ic{width:22px;height:22px}
+  .ga-web b{font-size:17px}
+}
+@media (max-width:360px){
+  .ga-card{grid-template-columns:minmax(0,1fr) 134px;padding-inline:14px}
+  .ga-badge,.ga-apple,.ga-web{height:40px}
+  .ga-google{height:59.52px}
+  .ga-web{width:134px;gap:6px}
+  .ga-web .ic{width:20px;height:20px}
+  .ga-web small{font-size:10px}
+  .ga-web b{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.ga-state i,.ga-flag i{animation:none}}
