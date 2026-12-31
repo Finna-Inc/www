@@ -1456,7 +1456,7 @@ sup.ref a:hover{text-decoration:underline}
 .filmcard .newtag[hidden]{display:none}
 .words+.folds,.section-head+.words+.folds{margin-top:var(--room)}
 
-/* ── GET THE APP (31 Dec 2026): app.html, and the one line on Home ─────────── */
+/* ── GET THE APP (31 Dec 2026): app.html ─────────── */
 .ga{padding-block:var(--finna-footer-padding) var(--room);text-align:center}
 .ga-head{max-width:46rem;margin-inline:auto}
 .ga-head .lead{margin-inline:auto}
@@ -1480,11 +1480,6 @@ sup.ref a:hover{text-decoration:underline}
 .ga-ways{padding-block:var(--room) var(--finna-footer-padding);border-top:1px solid var(--line);text-align:center}
 .ga-ways .note{margin-inline:auto}
 .ga-ways .note+.note{margin-top:4px}
-.ga-flag{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 18px;margin-bottom:18px;border-radius:var(--finna-pill-radius);background:var(--finna-answer-surface);color:var(--ink);font-size:var(--small);font-weight:700;line-height:1.3}
-.ga-flag i{background:var(--finna-blue)}
-.ga-flag .ic{width:1.1em;height:1.1em;flex:none}
-.ga-flag:hover{color:var(--blue)}
-@media (max-width:640px){.welcome{position:relative}.ga-flag{position:absolute;z-index:2;top:12px;left:16px;margin:0;background:white}}
 /* phone: one row each, name and status left, badge right, so all three are on the first screen */
 @media (max-width:760px){
   .ga-cards{grid-template-columns:minmax(0,1fr);max-width:26rem;gap:10px;margin-top:28px}
@@ -1505,4 +1500,4 @@ sup.ref a:hover{text-decoration:underline}
   .ga-web small{font-size:10px}
   .ga-web b{font-size:14px}
 }
-@media (prefers-reduced-motion:reduce){.ga-state i,.ga-flag i{animation:none}}
+@media (prefers-reduced-motion:reduce){.ga-state i{animation:none}}
