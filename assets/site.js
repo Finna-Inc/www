@@ -133,6 +133,22 @@
     addEventListener('pageshow', () => nav(false));
   }
 
+  /* the one-minute introduction: the tall cut on a phone held upright, and counted on its first play */
+  const intro = $('video[data-tall]');
+  if (intro) {
+    if (matchMedia('(max-width:640px) and (orientation:portrait)').matches) {
+      intro.classList.add('tall');
+      intro.poster = intro.dataset.tall + '.jpg';
+      $('source', intro).src = intro.dataset.tall + '.mp4';
+      intro.load();
+    }
+    intro.addEventListener('play', () => {
+      const params = { page: 'watch', film: intro.dataset.film };
+      if (window.finnaTrack) window.finnaTrack('film_play', params);
+      else (window.finnaQ = window.finnaQ || []).push(['film_play', params]);
+    }, { once: true });
+  }
+
   /* back to top and skip */
   $('#up')?.addEventListener('click', () => { scrollTo({ top: 0, left: 0, behavior: reduced.matches ? 'instant' : 'smooth' }); $('.topbar .brand').focus({ preventScroll: true }); });
 
@@ -307,5 +323,44 @@
     }
     if (ev.target.closest('[data-yt-out]') && player) { track('film_youtube', { film: player.getAttribute('data-film') }); return; }
     if (player && ev.target.closest('a[href$="app.html"]')) track('film_to_app', { film: player.getAttribute('data-film') });
+  });
+})();
+
+/* ── the way into the app ─────────────────────────────────────────────────────
+   31 Dec 2026, Christian: "make sure that google analytics are updated to the new website and the
+   new sign in". Every sign-up and sign-in key on the site now leads to Get the app (app.html), so
+   three clicks go to analytics.js, each with the page and where on it the link sits (place:
+   header, menu, footer or page):
+     get_app_click  a link to app.html, from any page but app.html itself;
+     sign_in_click  a link into the web app (app.finnafamilyoffice.com), such as app.html's
+                    "Sign in with your invitation";
+     store_click    a link to the App Store or Google Play, with store: app_store or google_play.
+                    There is none yet: when Apple approves and the badge on app.html becomes a
+                    link, it is counted with no change here.
+   The page view of app.html itself is counted as on every page. Fixed values only: never the
+   link's text or address. */
+(() => {
+  'use strict';
+  const page = location.pathname.split('/').pop().replace('.html', '') || 'index';
+  function track(name, params) {
+    params = Object.assign({ page }, params);
+    if (window.finnaTrack) window.finnaTrack(name, params);
+    else (window.finnaQ = window.finnaQ || []).push([name, params]);
+  }
+  function place(a) {
+    if (a.closest('#mainmenu')) return 'menu';
+    if (a.closest('.topbar')) return 'header';
+    if (a.closest('footer')) return 'footer';
+    return 'page';
+  }
+  const STORES = { 'apps.apple.com': 'app_store', 'itunes.apple.com': 'app_store', 'play.google.com': 'google_play' };
+  document.addEventListener('click', ev => {
+    const a = ev.target instanceof Element && ev.target.closest('a[href]');
+    if (!a) return;
+    let url;
+    try { url = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+    if (url.hostname === 'app.finnafamilyoffice.com') track('sign_in_click', { place: place(a) });
+    else if (STORES[url.hostname]) track('store_click', { store: STORES[url.hostname], place: place(a) });
+    else if (url.origin === location.origin && /\/app\.html$/.test(url.pathname) && page !== 'app') track('get_app_click', { place: place(a) });
   });
 })();

@@ -24,247 +24,11 @@
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=89c22899">
+<link rel="stylesheet" href="assets/site.css?v=d9f37f09">
 <link rel="stylesheet" href="brand-v2/tokens.css?v=a082a134">
-<style>
-/* ── THE CROSS-BORDER WAITLIST ── (13 Dec 2026) ────────────────────────────────────────────
-   Built on the waitlist's own pieces: the dark hero, .wl-input for every field, the green key,
-   .wl-note, .wl-done. What is new here is the provider step: labels above the fields (the brief
-   asks for visible labels, which the Pro form does without), a searchable list with chosen
-   names as chips, a row for a provider abroad, and a choice of the one that matters most.
-   White at an alpha is how the waitlist draws on this ground, so the same steps are used here
-   (28% edge, 44% hover, 6–10% fill, 60–82% for words). Kept on the page while it is a preview;
-   move it into site.css when the page goes live. */
-.xb [hidden]{display:none !important}   /* keys, fields and tags set their own display, which beat [hidden] */
-.xb > section{padding:0}            /* the site gives every section a band's padding; these are steps of one form */
-.xb-tag{display:inline-flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-6);
-  padding:var(--space-1) var(--space-3);border:var(--line-hairline) solid color-mix(in srgb,var(--white) 28%,transparent);
-  border-radius:var(--r-chip);font:var(--weight-label) var(--text-label)/1.4 var(--font-sans);
-  color:color-mix(in srgb,var(--white) 82%,transparent)}
-.xb-tag::before{content:"";width:calc(var(--space-1) * 1.5);height:calc(var(--space-1) * 1.5);border-radius:50%;background:var(--gold-light);flex:none}
-.xb h1:focus{outline:none}
-.xb .lede{max-width:44ch;margin-top:var(--space-5)}
-
-/* THE SPLIT (14 Dec 2026, Christian: "a lot of text, and not super exciting … more urgent but still
-   professional"). Words on the left, the form beside them as a card, so on a desktop the whole
-   ask sits above the fold. One column below 1024px, words first. */
-.xb-hero .inner{padding-block:clamp(calc(var(--space-8) + var(--space-6)),11vw,calc(var(--space-8) * 2)) calc(var(--space-8) + var(--space-7))}
-.xb-split{display:grid;gap:var(--space-6)}
-@media (min-width:1024px){
-  .xb-split{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:var(--space-7);align-items:center}
-  #xbStep2.xb-split{align-items:start}
-  #xbStep2 .xb-pitch{position:sticky;top:calc(var(--space-8) + var(--space-6))}
-}
-.xb-pitch > :last-child{margin-bottom:0}
-.xb-done{max-width:42rem;margin-inline:auto}
-
-/* the status label in attention's Champagne (the brand's .status-label.attention): the one thing
-   on the page that keeps moving is its dot */
-.xb-live{display:inline-flex;align-items:center;gap:var(--space-2);margin:0 0 var(--space-6);
-  padding:var(--space-2) var(--space-4);border-radius:var(--r-pill);background:var(--gold-light);color:var(--black);
-  font:var(--weight-heading) var(--text-label)/1 var(--font-sans)}
-.xb-pulse{position:relative;flex:none;width:var(--space-2);height:var(--space-2);border-radius:50%;background:var(--black)}
-.xb-pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--black);animation:xb-pulse 1.8s var(--ease) infinite}
-@keyframes xb-pulse{from{transform:scale(1);opacity:.45}to{transform:scale(2.8);opacity:0}}
-
-/* THE HEADLINE'S LAST LINE IS A COUNTRY. It rolls through a few names and lands on the person's
-   own (the link's ?country=, the time zone, or the list); a Champagne underline marks it as theirs. */
-.xb-pitch h1{max-width:13em}
-.xb-wheel{display:block;position:relative;height:1.24em;margin-bottom:-.16em;overflow:clip;white-space:nowrap}
-.xb-w{position:absolute;inset:auto auto 0 0;line-height:1.24;
-  transition:transform calc(var(--t-move) * 2) var(--ease),opacity calc(var(--t-move) * 2) var(--ease)}
-.xb-w.is-below{transform:translateY(90%);opacity:0}
-.xb-w.is-above{transform:translateY(-90%);opacity:0}
-.xb-w.is-you{text-decoration:underline;text-decoration-color:var(--gold-light);
-  text-decoration-thickness:.055em;text-underline-offset:.14em}
-
-/* the form's card: the waitlist's own glass, a step up from the fields inside it */
-.xb-card{min-width:0;padding:var(--space-6);border-radius:var(--r-card);
-  background:color-mix(in srgb,var(--white) 6%,transparent);
-  border:var(--line-hairline) solid color-mix(in srgb,var(--white) 14%,transparent)}
-.xb-card-h{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-5)}
-.xb-card-t{font-size:var(--text-subhead);font-weight:var(--weight-heading);letter-spacing:var(--track-heading);color:var(--white)}
-.xb-card-n{flex:none;font:var(--weight-label) var(--text-label)/1.3 var(--font-sans);color:color-mix(in srgb,var(--white) 60%,transparent)}
-.xb-card .xb-form{margin-top:0}
-.xb-card .xb-acts .key{flex:1 1 100%}
-.xb-card .wl-msg:empty{margin:0;min-height:0}
-.xb-card > .wl-note{margin-top:var(--space-4);max-width:none}
-.xb-card > :last-child{margin-bottom:0}
-.xb-card-h + .xb-grp{margin-top:0;padding-top:0;border-top:0}
-
-/* THE COUNTRIES IN THE RUNNING, at the hero's foot: a slow, quiet line of names.
-   It stops while the form is in use, and never moves for someone who asks for less motion. */
-.xb-hero > .xb-run{position:absolute;left:0;right:0;bottom:var(--space-7);overflow:clip;pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent,var(--black) 10%,var(--black) 90%,transparent);
-          mask-image:linear-gradient(90deg,transparent,var(--black) 10%,var(--black) 90%,transparent)}
-.xb-run-t{display:flex;width:max-content;animation:xb-run 360s linear infinite;
-  font:var(--weight-reading) var(--text-title)/1.2 var(--font-sans);letter-spacing:var(--track-heading);
-  color:color-mix(in srgb,var(--white) 16%,transparent)}
-.xb-run-t span{display:inline-flex;align-items:center;white-space:nowrap;transition:color var(--t-move) var(--ease)}
-.xb-run-t span::before{content:"";width:var(--space-1);height:var(--space-1);margin:0 var(--space-6);border-radius:50%;background:currentColor}
-.xb-hero.is-busy .xb-run-t,.xb-hero.is-busy .xb-pulse::after{animation-play-state:paused}
-@keyframes xb-run{to{transform:translateX(-50%)}}
-/* fields: a visible label above each, the error under it */
-.xb-form{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4) var(--space-3);margin-top:var(--space-6)}
-.xb-f{display:grid;gap:var(--space-2);min-width:0;align-content:start}
-.xb-f.wide{grid-column:1 / -1}
-.xb-label{font:var(--weight-label) var(--text-label)/1.3 var(--font-sans);
-  color:color-mix(in srgb,var(--white) 82%,transparent)}
-.xb-label i{font-style:normal;color:color-mix(in srgb,var(--white) 60%,transparent)}
-.xb .wl-input{width:100%}
-.xb .wl-input[aria-invalid="true"]{border-color:var(--warning)}
-.xb-sel{position:relative;min-width:0}
-.xb-sel select{width:100%;padding-right:var(--space-7);cursor:pointer;appearance:none;-webkit-appearance:none;
-  color-scheme:dark;text-overflow:ellipsis}
-.xb-sel select:invalid{color:color-mix(in srgb,var(--white) 45%,transparent)}
-.xb-sel option{background:var(--bg-dark);color:var(--white)}
-.xb-sel .ic,.xb-combo .xb-tog .ic{color:color-mix(in srgb,var(--white) 72%,transparent)}
-.xb-sel .ic{position:absolute;top:50%;right:var(--space-4);transform:translateY(-50%);pointer-events:none}
-.xb-err{margin:0;font:var(--weight-label) var(--text-label)/1.4 var(--font-sans);color:var(--white)}
-.xb-err::before{content:"";display:inline-block;width:calc(var(--space-1) * 1.5);height:calc(var(--space-1) * 1.5);margin-right:var(--space-2);
-  border-radius:50%;background:var(--warning);vertical-align:.15em}
-.xb-err:empty{display:none}
-.xb-hint{margin:0;font-size:var(--text-label);line-height:1.5;color:color-mix(in srgb,var(--white) 60%,transparent)}
-.xb-acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-5);margin-top:var(--space-5)}
-.xb-form .xb-acts{grid-column:1 / -1;margin-top:var(--space-2)}
-.xb .wl-note a,.xb-hint a{color:inherit}
-
-/* a quiet text key on the dark ground: Edit, Remove, Cancel, Skip */
-.xb-q{position:relative;padding:var(--space-1) 0;border:0;background:none;cursor:pointer;
-  font:var(--weight-label) var(--text-label)/1.4 var(--font-sans);color:var(--white);
-  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.xb-q:hover{text-decoration-thickness:2px}
-.xb-q:focus-visible{outline:2px solid var(--white);outline-offset:3px;border-radius:2px}
-.xb-q.big{font-size:var(--text-reading)}
-
-/* the person, on step 2: who is joining, and a way back to change it */
-.xb-who{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2) var(--space-4);
-  margin:0 0 var(--space-6);padding:var(--space-3) var(--space-4);border-radius:var(--r-card);
-  background:color-mix(in srgb,var(--white) 6%,transparent);
-  border:var(--line-hairline) solid color-mix(in srgb,var(--white) 14%,transparent);font-size:var(--text-label);line-height:1.5;
-  color:color-mix(in srgb,var(--white) 82%,transparent)}
-.xb-who b{color:var(--white);font-weight:var(--weight-label)}
-.xb-opt-note{margin-top:var(--space-5);display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2) var(--space-5)}
-.xb-opt-note .wl-note{margin:0}
-.xb-opt-note .wl-note b{color:var(--white);font-weight:var(--weight-label)}
-
-/* a group of questions on step 2 */
-.xb-grp{margin-top:var(--space-7);padding-top:var(--space-5);
-  border-top:var(--line-hairline) solid color-mix(in srgb,var(--white) 14%,transparent)}
-.xb-grp h2{font-size:var(--text-subhead);font-weight:var(--weight-heading);letter-spacing:var(--track-heading);color:var(--white)}
-.xb-grp > .xb-hint{margin-top:var(--space-2)}
-.xb-fields{display:grid;gap:var(--space-5);margin-top:var(--space-5)}
-
-/* THE SEARCHABLE LIST: a combobox (the field) over a listbox (the names). The list opens under
-   the field on a tap, a click or ↓, filters as you type, ignores accents ("Zurcher" finds
-   Zürcher), and finds old and short names (Topdanmark finds If). Chosen names leave as chips.
-   The list sits in the page's flow and pushes what follows down while it is open: floated over
-   the page it covered the next field and the Add key, where a tap meant for them chose a name.
-   A wheel or a swipe over the list scrolls the list and only the list: the page's smooth scroll
-   (Lenis) skips it (data-lenis-prevent, set by the script), and at either end it does not hand
-   the scroll on to the page (overscroll-behavior). */
-.xb-combo{position:relative}
-.xb-combo .wl-input{padding-right:var(--space-7)}
-.xb-tog{position:absolute;top:0;right:0;height:var(--key-height-l);width:var(--space-7);display:grid;place-items:center;
-  border:0;background:none;cursor:pointer;color:inherit}
-.xb-tog .ic{transition:transform var(--t-state) var(--ease)}
-.xb-combo.open .xb-tog .ic{transform:rotate(180deg)}
-.xb-list{position:relative;margin:var(--space-2) 0 0;padding:var(--space-2);
-  list-style:none;max-height:min(20rem,52vh);overflow:auto;overscroll-behavior:contain;
-  background:var(--bg-dark);border:var(--line-hairline) solid color-mix(in srgb,var(--white) 28%,transparent);
-  border-radius:var(--r-card);box-shadow:0 18px 40px color-mix(in srgb,var(--black) 55%,transparent)}
-.xb-list[hidden]{display:none}
-.xb-opt{display:flex;align-items:center;gap:var(--space-3);min-height:var(--key-touch-target);
-  padding:var(--space-2) var(--space-3);border-radius:var(--r-chip);cursor:pointer;color:var(--white);
-  font-size:var(--text-reading);line-height:1.3}
-.xb-opt span{flex:1;min-width:0}
-.xb-opt small{display:block;font-size:var(--text-label);color:color-mix(in srgb,var(--white) 60%,transparent)}
-.xb-opt .ic{flex:none;opacity:0}
-.xb-opt[aria-selected="true"] .ic{opacity:1}
-.xb-opt.is-active{background:color-mix(in srgb,var(--white) 12%,transparent)}
-.xb-opt.sep{margin-top:var(--space-2);border-top:var(--line-hairline) solid color-mix(in srgb,var(--white) 14%,transparent);
-  border-radius:0 0 var(--r-chip) var(--r-chip)}
-.xb-empty{padding:var(--space-3);font-size:var(--text-label);color:color-mix(in srgb,var(--white) 60%,transparent)}
-@media (hover:hover){.xb-opt:hover{background:color-mix(in srgb,var(--white) 8%,transparent)}
-  .xb-opt.is-active:hover{background:color-mix(in srgb,var(--white) 12%,transparent)}}
-
-/* chosen names: chips with their own remove key, reachable on a phone (the hit area is 44px) */
-.xb-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0;padding:0;list-style:none}
-.xb-chips:empty{display:none}
-.xb-chip{display:inline-flex;align-items:center;gap:var(--space-1);max-width:100%;
-  padding:0 0 0 var(--space-3);border-radius:var(--r-chip);
-  background:color-mix(in srgb,var(--white) 10%,transparent);
-  border:var(--line-hairline) solid color-mix(in srgb,var(--white) 28%,transparent);
-  font:var(--weight-label) var(--text-label)/1.4 var(--font-sans);color:var(--white)}
-.xb-chip > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.xb-chip em{font-style:normal;color:color-mix(in srgb,var(--white) 60%,transparent)}
-.xb-x{position:relative;flex:none;display:grid;place-items:center;width:var(--key-height-s);height:var(--key-height-s);border:0;border-radius:var(--r-chip);
-  background:none;color:var(--white);cursor:pointer}
-.xb-x::after{content:"";position:absolute;inset:calc(var(--space-2) * -1)}
-.xb-x:hover{background:color-mix(in srgb,var(--white) 12%,transparent)}
-.xb-x:focus-visible{outline:2px solid var(--white);outline-offset:1px}
-
-/* providers abroad: the list of what was added, and the row that adds one */
-.xb-ab-list{display:grid;gap:var(--space-2);margin:var(--space-4) 0 0;padding:0;list-style:none}
-.xb-ab-list:empty{display:none}
-.xb-ab-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);
-  padding:var(--space-3) var(--space-4);border-radius:var(--r-card);
-  background:color-mix(in srgb,var(--white) 6%,transparent);border:var(--line-hairline) solid color-mix(in srgb,var(--white) 14%,transparent)}
-.xb-ab-item b{display:block;font-weight:var(--weight-label);color:var(--white)}
-.xb-ab-item small{font-size:var(--text-label);color:color-mix(in srgb,var(--white) 60%,transparent)}
-.xb-ab-item .xb-ab-k{display:flex;gap:var(--space-4)}
-.xb-ab-ed{margin-top:var(--space-4);padding:var(--space-5);border-radius:var(--r-card);
-  border:var(--line-hairline) solid color-mix(in srgb,var(--white) 28%,transparent);background:color-mix(in srgb,var(--white) 4%,transparent)}
-.xb-ab-ed legend{padding:0;font:var(--weight-heading) var(--text-reading)/1.3 var(--font-sans);color:var(--white)}
-.xb-ab-ed fieldset{margin:0;padding:0;border:0;min-width:0}
-.xb-ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4) var(--space-3);margin-top:var(--space-4)}
-.xb-ab-grid .wide{grid-column:1 / -1}
-.xb-add{margin-top:var(--space-4)}
-
-/* the one that matters most: a plain radio list */
-.xb-prio{margin:var(--space-4) 0 0;padding:0;border:0;min-width:0}
-.xb-prio legend{padding:0}
-.xb-radios{display:grid;gap:var(--space-2);margin-top:var(--space-3)}
-.xb-radio{display:flex;align-items:center;gap:var(--space-3);min-height:var(--key-touch-target);
-  padding:var(--space-2) var(--space-4);border-radius:var(--r-card);cursor:pointer;
-  border:var(--line-hairline) solid color-mix(in srgb,var(--white) 14%,transparent);color:var(--white);font-size:var(--text-reading)}
-.xb-radio small{color:color-mix(in srgb,var(--white) 60%,transparent);font-size:var(--text-label)}
-.xb-radio input{flex:none;margin:0;accent-color:var(--white);color-scheme:dark}
-.xb-radio:has(input:checked){background:color-mix(in srgb,var(--white) 10%,transparent);
-  border-color:color-mix(in srgb,var(--white) 44%,transparent)}
-.xb-radio:has(input:focus-visible){outline:2px solid var(--white);outline-offset:2px}
-
-/* the end: the waitlist's answer, and in the preview what would have been sent */
-.xb-done .xb-tag{margin:var(--space-6) auto 0}
-.xb-sent{margin:var(--space-7) auto 0;max-width:36rem;text-align:left}
-.xb-sent summary{cursor:pointer;font:var(--weight-label) var(--text-reading)/1.4 var(--font-sans);color:var(--white)}
-.xb-sent summary:focus-visible{outline:2px solid var(--white);outline-offset:3px;border-radius:2px}
-.xb-sent dl{display:grid;grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-4);margin:var(--space-4) 0 0;
-  padding:var(--space-4);border-radius:var(--r-card);background:color-mix(in srgb,var(--white) 6%,transparent);
-  font-size:var(--text-label);line-height:1.5}
-.xb-sent dt{font-family:var(--font-sans);font-weight:var(--weight-label);color:color-mix(in srgb,var(--white) 60%,transparent)}
-.xb-sent dd{margin:0;color:var(--white);overflow-wrap:anywhere}
-.xb-done .jn-acts{animation:none}
-.xb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-
-@media (max-width:767px){
-  .xb-hero .inner{padding-bottom:calc(var(--space-8) + var(--space-5))}
-  .xb-card{padding:var(--space-5) var(--space-4)}
-  .xb-live{margin-bottom:var(--space-5)}
-  .xb-run-t{font-size:var(--text-subhead)}
-  .xb-hero > .xb-run{bottom:var(--space-6)}
-  .xb-tog{height:var(--key-height-xl)}
-  .xb-form,.xb-ab-grid{grid-template-columns:1fr}
-  .xb-acts .key{flex:1 1 100%}
-  .xb-ab-ed{padding:var(--space-4)}
-  .xb-sent dl{grid-template-columns:1fr;gap:0 var(--space-4)}
-  .xb-sent dd{margin-bottom:var(--space-3)}
-}
-@media (prefers-reduced-motion:reduce){.xb-tog .ic,.xb-w{transition:none}.xb-run-t,.xb-pulse::after{animation:none}}
-</style>
-<link rel="stylesheet" href="assets/waitlist.css?v=03107083">
-<script src="analytics.js?v=a0795425" async></script>
-<script src="assets/site.js?v=d1ff22fa" defer></script>
+<link rel="stylesheet" href="assets/waitlist.css?v=bdd10aaa">
+<script src="analytics.js?v=4c042950" async></script>
+<script src="assets/site.js?v=b2e0e183" defer></script>
 </head>
 <body class="xb-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -272,11 +36,12 @@
 <nav aria-label="Main navigation" id="mainmenu">
 <div class="navgroup"><a href="about.html">About</a><button class="subtoggle" type="button" aria-expanded="false" aria-controls="aboutmenu" aria-label="Show the About pages"><svg aria-hidden="true" class="ic" data-icon="chevron" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button>
 <div class="submenu" id="aboutmenu"><a href="about.html">About Finna</a><a href="news.html">News</a><a href="investors.html">Investors</a></div></div>
-<a href="how-it-works.html">How it works</a><a href="freya.html">Meet Freya</a><a href="stories.html">Stories</a><a href="pricing.html">Pricing</a>
-<div class="mobonly"><a class="jump" href="watch.html">Watch</a><a class="jump" href="learn.html">Learn</a><a class="jump" href="iphone.html">iPhone preview</a><a class="jump" href="support.html">Support</a></div></nav>
-<div class="rightnav"><a class="cta cobalt" href="app.html">Get the app</a><button aria-controls="mainmenu" aria-expanded="false" aria-label="Open menu" id="toggle" type="button"><svg aria-hidden="true" class="ic" data-icon="menu" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg><svg aria-hidden="true" class="ic" data-icon="close" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div></header>
+<a href="how-it-works.html">How it works</a><a href="freya.html">Meet Freya</a><div class="navgroup"><a href="stories.html">Stories and learning</a><button class="subtoggle" type="button" aria-expanded="false" aria-controls="storymenu" aria-label="Show stories, films and Learn"><svg aria-hidden="true" class="ic" data-icon="chevron" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div class="submenu" id="storymenu"><a href="stories.html">Family stories</a><a href="watch.html">Watch</a><a href="learn.html">Learn</a></div></div><a href="security.html">Security</a><a href="pricing.html">Pricing</a>
+<div class="mobonly"><a class="jump" href="https://app.finnafamilyoffice.com/">Sign in</a><a class="jump" href="iphone.html">iPhone preview</a><a class="jump" href="support.html">Support</a></div></nav>
+<div class="rightnav"><a class="signin" href="https://app.finnafamilyoffice.com/">Sign in</a><a class="cta cobalt" href="app.html">Get the app</a><button aria-controls="mainmenu" aria-expanded="false" aria-label="Open menu" id="toggle" type="button"><svg aria-hidden="true" class="ic" data-icon="menu" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg><svg aria-hidden="true" class="ic" data-icon="close" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div></header>
 <main id="main" tabindex="-1">
-<div class="hero on-dark xb-hero" id="top">
+<div class="xb-hero" id="top">
   <div class="wrap inner">
     <div class="xb" id="xb">
 
@@ -295,7 +60,7 @@
 
         <div class="xb-card">
           <div class="xb-card-h">
-            <h2 class="xb-card-t">Join the waitlist</h2>
+            <h2 class="xb-card-t" id="xbCardT">Join the waitlist</h2>
             <span class="xb-card-n" id="xbSteps1">Step 1 of 2</span>
           </div>
           <form class="xb-form" id="xbForm1" novalidate>
@@ -309,28 +74,33 @@
               </div>
               <p class="xb-err" id="xbResErr"></p>
             </div>
-            <div class="xb-f">
+            <div class="xb-here wide" id="xbHere" hidden>
+              <p class="xb-here-h">Good news: Finna is for you.</p>
+              <p>Finna already serves households in the United States and Canada, so there is nothing to wait for.</p>
+              <a class="key key-l key-white" href="app.html">Get the app</a>
+            </div>
+            <div class="xb-f" data-join>
               <label class="xb-label" for="xbFirst">First name</label>
               <input class="wl-input" id="xbFirst" type="text" autocomplete="given-name" required aria-describedby="xbFirstErr">
               <p class="xb-err" id="xbFirstErr"></p>
             </div>
-            <div class="xb-f">
+            <div class="xb-f" data-join>
               <label class="xb-label" for="xbLast">Last name</label>
               <input class="wl-input" id="xbLast" type="text" autocomplete="family-name" required aria-describedby="xbLastErr">
               <p class="xb-err" id="xbLastErr"></p>
             </div>
-            <div class="xb-f wide">
+            <div class="xb-f wide" data-join>
               <label class="xb-label" for="xbEmail">Email</label>
               <input class="wl-input" id="xbEmail" type="email" autocomplete="email" spellcheck="false" required aria-describedby="xbEmailErr">
               <p class="xb-err" id="xbEmailErr"></p>
             </div>
             <div class="wl-bot" aria-hidden="true"><input type="text" id="xbBot" tabindex="-1" value="" autocomplete="off"></div>
-            <div class="xb-acts">
+            <div class="xb-acts" data-join>
               <button class="key key-l key-white" type="submit" id="xbGo1">Continue</button>
             </div>
           </form>
           <p class="wl-msg" id="xbMsg1" role="status" aria-live="polite"></p>
-          <p class="wl-note"><span id="xbNote1">Next: the banks and insurers you use. Optional.</span> One email when Finna opens where you live. <a href="privacy.html">How we handle your details</a>.</p>
+          <p class="wl-note" id="xbNoteP"><span id="xbNote1">Next: the banks and insurers you use. Optional.</span> One email when Finna opens where you live. <a href="privacy.html">How we handle your details</a>.</p>
         </div>
       </section>
 
@@ -456,7 +226,7 @@
 </div>
 <div class="legal"><p>Finna is a technology platform that helps people organize and understand their finances. Finna Inc. is not currently registered with or regulated by any financial authority, and does not provide investment, tax or legal advice. Nothing on this site is an offer or solicitation to buy or sell any security or investment.</p>
 <p>Families, stories and records are fictional examples. The product views are interactive illustrations.</p>
-<div><span>© 2026 Finna Inc. · All rights reserved.</span><button id="up" type="button">Back to top <svg aria-hidden="true" class="ic" data-icon="top" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button></div></div></div></footer>
+<div><span>© 2027 Finna Inc. · All rights reserved.</span><button id="up" type="button">Back to top <svg aria-hidden="true" class="ic" data-icon="top" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button></div></div></div></footer>
 <span class="visually-hidden" id="new-window-note">Opens in a new tab</span>
 <script src="cross-border-providers.js?v=de5b1a9d"></script>
 <script>
@@ -490,7 +260,6 @@ var COUNTRIES = [["AF", "Afghanistan"], ["AX", "Åland Islands"], ["AL", "Albani
 var CNAME = {}; COUNTRIES.forEach(function(c){ CNAME[c[0]] = c[1]; });
 var COVERED = {}; D.countries.forEach(function(c){ COVERED[c.code] = c.region; });   /* every European country, the US and Canada */
 var INDIR = {}; D.providers.forEach(function(p){ INDIR[p.country] = true; });         /* the ones with a list of providers */
-var TZ = 'AD Andorra|AE Dubai|AF Kabul|AG Antigua|AI Anguilla|AL Tirane|AM Yerevan|AO Luanda|AR Buenos_Aires Catamarca ComodRivadavia Cordoba Jujuy La_Rioja Mendoza Rio_Gallegos Salta San_Juan San_Luis Tucuman Ushuaia Rosario|AS Pago_Pago Samoa|AT Vienna|AU Macquarie ACT Adelaide Brisbane Broken_Hill Canberra Currie Darwin Eucla Hobart LHI Lindeman Lord_Howe Melbourne NSW North Perth Queensland South Sydney Tasmania Victoria West Yancowinna|AW Aruba|AX Mariehamn|AZ Baku|BA Sarajevo|BB Barbados|BD Dacca Dhaka|BE Brussels|BF Ouagadougou|BG Sofia|BH Bahrain|BI Bujumbura|BJ Porto-Novo|BL St_Barthelemy|BM Bermuda|BN Brunei|BO La_Paz|BQ Kralendijk|BR Araguaina Bahia Belem Boa_Vista Campo_Grande Cuiaba Eirunepe Fortaleza Maceio Manaus Noronha Porto_Acre Porto_Velho Recife Rio_Branco Santarem Sao_Paulo|BS Nassau|BT Thimbu Thimphu|BW Gaborone|BY Minsk|BZ Belize|CA Atikokan Blanc-Sablon Cambridge_Bay Coral_Harbour Creston Dawson Dawson_Creek Edmonton Fort_Nelson Glace_Bay Goose_Bay Halifax Inuvik Iqaluit Moncton Montreal Nipigon Pangnirtung Rainy_River Rankin_Inlet Regina Resolute St_Johns Swift_Current Thunder_Bay Toronto Vancouver Whitehorse Winnipeg Yellowknife|CC Cocos|CD Kinshasa Lubumbashi|CF Bangui|CG Brazzaville|CH Zurich|CI Abidjan|CK Rarotonga|CL Coyhaique Punta_Arenas Santiago Easter|CM Douala|CN Chongqing Chungking Harbin Kashgar Shanghai Urumqi|CO Bogota|CR Costa_Rica|CU Havana|CV Cape_Verde|CW Curacao|CX Christmas|CY Famagusta Nicosia|CZ Prague|DE Berlin Busingen|DJ Djibouti|DK Copenhagen|DM Dominica|DO Santo_Domingo|DZ Algiers|EC Guayaquil Galapagos|EE Tallinn|EG Cairo|EH El_Aaiun|ER Asmara Asmera|ES Ceuta Canary Madrid|ET Addis_Ababa|FI Helsinki|FJ Fiji|FK Stanley|FM Chuuk Kosrae Pohnpei Ponape Truk Yap|FO Faeroe Faroe|FR Paris|GA Libreville|GB Belfast London|GD Grenada|GE Tbilisi|GF Cayenne|GG Guernsey|GH Accra|GI Gibraltar|GL Danmarkshavn Godthab Nuuk Scoresbysund Thule|GM Banjul|GN Conakry|GP Guadeloupe|GQ Malabo|GR Athens|GT Guatemala|GU Guam|GW Bissau|GY Guyana|HK Hong_Kong|HN Tegucigalpa|HR Zagreb|HT Port-au-Prince|HU Budapest|ID Jakarta Jayapura Makassar Pontianak Ujung_Pandang|IE Dublin|IL Jerusalem Tel_Aviv|IM Isle_of_Man|IN Calcutta Kolkata|IQ Baghdad|IR Tehran|IS Reykjavik|IT Rome|JE Jersey|JM Jamaica|JO Amman|JP Tokyo|KE Nairobi|KG Bishkek|KH Phnom_Penh|KI Enderbury Kanton Kiritimati Tarawa|KM Comoro|KN St_Kitts|KP Pyongyang|KR Seoul|KW Kuwait|KY Cayman|KZ Almaty Aqtau Aqtobe Atyrau Oral Qostanay Qyzylorda|LA Vientiane|LB Beirut|LC St_Lucia|LI Vaduz|LK Colombo|LR Monrovia|LS Maseru|LT Vilnius|LU Luxembourg|LV Riga|LY Tripoli|MA Casablanca|MC Monaco|MD Chisinau Tiraspol|ME Podgorica|MF Marigot|MG Antananarivo|MH Kwajalein Majuro|MK Skopje|ML Bamako Timbuktu|MM Rangoon Yangon|MN Choibalsan Hovd Ulaanbaatar Ulan_Bator|MO Macao Macau|MP Saipan|MQ Martinique|MR Nouakchott|MS Montserrat|MT Malta|MU Mauritius|MV Maldives|MW Blantyre|MX Bahia_Banderas Cancun Chihuahua Ciudad_Juarez Ensenada Hermosillo Matamoros Mazatlan Merida Mexico_City Monterrey Ojinaga Santa_Isabel Tijuana|MY Kuala_Lumpur Kuching|MZ Maputo|NA Windhoek|NC Noumea|NE Niamey|NF Norfolk|NG Lagos|NI Managua|NL Amsterdam|NO Jan_Mayen Oslo|NP Kathmandu Katmandu|NR Nauru|NU Niue|NZ Auckland Chatham|OM Muscat|PA Panama|PE Lima|PF Gambier Marquesas Tahiti|PG Bougainville Port_Moresby|PH Manila|PK Karachi|PL Warsaw|PM Miquelon|PN Pitcairn|PR Puerto_Rico|PS Gaza Hebron|PT Azores Madeira Lisbon|PW Palau|PY Asuncion|QA Qatar|RE Reunion|RO Bucharest|RS Belgrade|RU Anadyr Barnaul Chita Irkutsk Kamchatka Khandyga Krasnoyarsk Magadan Novokuznetsk Novosibirsk Omsk Sakhalin Srednekolymsk Tomsk Ust-Nera Vladivostok Yakutsk Yekaterinburg Astrakhan Kaliningrad Kirov Moscow Samara Saratov Ulyanovsk Volgograd|RW Kigali|SA Riyadh|SB Guadalcanal|SC Mahe|SD Khartoum|SE Stockholm|SG Singapore|SH St_Helena|SI Ljubljana|SJ Longyearbyen|SK Bratislava|SL Freetown|SM San_Marino|SN Dakar|SO Mogadishu|SR Paramaribo|SS Juba|ST Sao_Tome|SV El_Salvador|SX Lower_Princes|SY Damascus|SZ Mbabane|TC Grand_Turk|TD Ndjamena|TG Lome|TH Bangkok|TJ Dushanbe|TK Fakaofo|TL Dili|TM Ashgabat Ashkhabad|TN Tunis|TO Tongatapu|TR Istanbul|TT Port_of_Spain|TV Funafuti|TW Taipei|TZ Dar_es_Salaam|UA Kiev Kyiv Simferopol Uzhgorod Zaporozhye|UG Kampala|US Adak Anchorage Atka Boise Chicago Denver Detroit Fort_Wayne Indianapolis Knox Marengo Petersburg Tell_City Vevay Vincennes Winamac Juneau Louisville Monticello Knox_IN Los_Angeles Menominee Metlakatla New_York Nome Beulah Center New_Salem Phoenix Shiprock Sitka Yakutat Honolulu Johnston|UY Montevideo|UZ Samarkand Tashkent|VA Vatican|VC St_Vincent|VE Caracas|VG Tortola|VI St_Thomas Virgin|VN Ho_Chi_Minh Saigon|VU Efate|WF Wallis|WS Apia|YE Aden|YT Mayotte|ZA Johannesburg|ZM Lusaka|ZW Harare';
 var TYPES = {}; D.types.forEach(function(t){ TYPES[t.id] = t; });
 var BYID = {};  D.providers.forEach(function(p){ BYID[p.id] = p; });
 var ORDER = ['bank', 'insurer', 'mortgage'];
@@ -733,24 +502,22 @@ function countryGroups(sel, skip){
   });
 }
 countryGroups(resSel);
-function guessCountry(){
-  var code = ENTRY.toUpperCase();
-  if (code && CNAME[code]) return code;
-  var zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-  var city = zone.split('/').pop(), hit = '';
-  if (city) TZ.split('|').some(function(g){ var p = g.split(' '); if (p.indexOf(city, 1) > 0) { hit = p[0]; return true; } });
-  if (!hit) (navigator.languages || [navigator.language || '']).some(function(l){
-    var r = (String(l).split('-')[1] || '').toUpperCase(); if (CNAME[r]) { hit = r; return true; } });
-  return CNAME[hit] ? hit : '';
-}
-function preselect(){ var c = guessCountry(); if (c) resSel.value = c; }
+/* Nothing is guessed (Ria, 1 January 2027): only a link that names a country picks one. */
+function preselect(){ var c = ENTRY.toUpperCase(); if (c && CNAME[c]) resSel.value = c; }
 preselect();
 /* living in a covered market: Continue to the providers; anywhere else: join from here */
+/* Finna is already open in the United States and Canada: no waitlist there */
+var HERE = { US: 1, CA: 1 };
 function syncRes(){
-  var cc = resSel.value, covered = !!COVERED[cc];
-  if (wheelReady) wheelLand(cc);
+  var cc = resSel.value, here = !!HERE[cc], covered = !!COVERED[cc];
+  if (wheelReady) wheelLand(here ? '' : cc);
+  $('xbHere').hidden = !here;
+  if (here && wheelReady) say('Good news: Finna is for you. It already serves the United States and Canada.');
+  [].forEach.call($('xbForm1').querySelectorAll('[data-join]'), function(n){ n.hidden = here; });
+  $('xbNoteP').hidden = here; $('xbMsg1').hidden = here;
+  $('xbCardT').textContent = here ? 'No waitlist needed' : 'Join the waitlist';
   $('xbGo1').textContent = !cc || covered ? 'Continue' : 'Join the waitlist';
-  $('xbSteps1').hidden = !!cc && !covered;
+  $('xbSteps1').hidden = here || (!!cc && !covered);
   $('xbNote1').textContent = !cc || covered
     ? 'Next: the banks and insurers you use. Optional.'
     : 'That’s all we need. Every family from ' + the(CNAME[cc]) + ' moves it up our list.';
@@ -764,7 +531,7 @@ syncRes();
    with a country known it rolls through three names first and lands. Nothing rolls while the
    form is in use, nor for someone who asks for less motion. */
 var REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-var SPIN = ['DE', 'GB', 'FR', 'CA', 'NL', 'SE', 'ES', 'IE', 'IT', 'NO', 'AT', 'BE', 'PL', 'PT', 'FI', 'DK', 'CH'];
+var SPIN = ['DE', 'GB', 'FR', 'NL', 'SE', 'ES', 'IE', 'IT', 'NO', 'AT', 'BE', 'PL', 'PT', 'FI', 'DK', 'CH'];
 var wheel = $('xbWheel'), wheelAt = '', wheelReady = false, spinI = 1, spinT = 0, landT = [], busy = false;
 function fitW(w){
   w.style.fontSize = '';
@@ -803,7 +570,7 @@ window.addEventListener('resize', function(){ var w = wheel.querySelector('.xb-w
 
 /* the slow line at the hero's foot: the covered countries, twice over so it loops */
 (function(){
-  var run = $('xbRun'), list = SPIN.concat(D.countries.map(function(c){ return c.code; }).filter(function(c){ return SPIN.indexOf(c) < 0; }));
+  var run = $('xbRun'), list = SPIN.concat(D.countries.map(function(c){ return c.code; }).filter(function(c){ return SPIN.indexOf(c) < 0 && c !== 'US' && c !== 'CA'; }));
   for (var k = 0; k < 2; k++) list.forEach(function(cc){ if (CNAME[cc]) run.append(el('span', null, CNAME[cc])); });
 })();
 /* while the form is in use, the page holds still */
@@ -821,6 +588,7 @@ function fieldErr(input, text){
 $('xbForm1').addEventListener('submit', function(e){
   e.preventDefault();
   if ($('xbBot').value) return;                                     /* a bot filled the trap */
+  if (HERE[resSel.value]) return;                                   /* already open there */
   var bad = [];
   var fn = $('xbFirst'), ln = $('xbLast'), em = $('xbEmail');
   fieldErr(fn, fn.value.trim() ? '' : 'Enter your first name.');  if (!fn.value.trim()) bad.push(fn);
@@ -1091,7 +859,7 @@ $('xbBack').addEventListener('click', function(){ show('xbStep2'); });
 /* ── START ─────────────────────────────────────────────────────────────────────────────── */
 $('xbStep1').hidden = false;
 $('xbPreviewTag').hidden = LIVE;
-wheelIntro(resSel.value); wheelReady = true;
+wheelIntro(HERE[resSel.value] ? '' : resSel.value); wheelReady = true;
 })();
 </script>
 </body>

@@ -862,7 +862,7 @@ summary:hover,.cite summary{color:var(--blue)}
 .familytale .ft-photo{position:relative;isolation:isolate;overflow:hidden;align-self:center;width:100%;aspect-ratio:1.04;background:var(--ft-surface)}
 .familytale .ft-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:grayscale(1)}
 .familytale .ft-photo:after{position:absolute;inset:0;content:"";background:url("img/grain.svg") repeat;background-size:183px;opacity:.105;mix-blend-mode:overlay;pointer-events:none}
-.familytale.ft-shop .ft-start .ft-photo img{object-position:90% center}
+.familytale.ft-shop .ft-play .ft-spread .ft-photo img{object-position:85% center}
 .familytale.ft-sunday .ft-start .ft-photo img{object-position:center 20%}
 .familytale.ft-luke .ft-start .ft-photo img{object-position:32% center}
 .familytale .ft-play{background:var(--ft-surface)}
@@ -1501,3 +1501,30 @@ sup.ref a:hover{text-decoration:underline}
   .ga-web b{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){.ga-state i{animation:none}}
+
+/* ── one couple on the Pricing page (1 January 2027) ─────────────────────── */
+.couple .couplephoto{aspect-ratio:1;border-radius:var(--radius);overflow:hidden}
+.couple .couplephoto img{object-position:center}
+.couple .lead{margin-top:var(--finna-promise-gap)}
+.couple .ledger .sum{border-top:2px solid var(--ink)}
+.couple .ledger .sum dt{color:var(--ink);font-weight:600}
+.couple .ledger+.note{margin-top:16px}
+.couple .note+.jump{margin-top:var(--g)}
+@media(max-width:950px){.couple .couplephoto{aspect-ratio:var(--finna-story-ratio);width:100%}.couple .couplephoto img{object-position:50% 20%}}
+
+/* ── the one-minute introduction, top of Watch (1 January 2027) ─────────── */
+.introfilm{padding-bottom:var(--finna-footer-padding)}
+.introfilm>*{max-width:1040px}
+.introfilm-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;margin-bottom:var(--g)}
+.introfilm-head h2+p{margin-top:0;color:var(--light)}
+.introvideo{display:block;width:100%;aspect-ratio:16/9;background:var(--ink);border-radius:var(--radius)}
+.introvideo.tall{aspect-ratio:9/16;height:auto;width:min(100%,calc((100svh - var(--bar) - 32px) * .5625));margin-inline:auto}
+.introfilm .answers{margin-top:var(--g)}
+.introfilm .answers p+p{margin-top:1em}
+.introfilm .note{margin-top:16px}
+
+/* ── Sign in, and room for a longer bar (1 January 2027) ─────────────────── */
+.signin{display:inline-flex;align-items:center;min-height:44px;font-size:var(--finna-nav-action-size);font-weight:600;letter-spacing:-.025em;white-space:nowrap}
+.signin:hover{color:var(--blue)}
+@media(min-width:951px) and (max-width:1100px){.topinside{--finna-nav-gap:15px}.rightnav{gap:10px}}
+@media(max-width:359px){.rightnav .signin{display:none}}

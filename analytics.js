@@ -21,7 +21,10 @@
    Since 11 Dec 2026 the country waitlist: waitlist_country_join, with the country's two-letter
    code; since 14 Dec 2026 it is sent by the cross-border waitlist (cross-border-waitlist.html; join.html
    forwards there), with the route as well (providers, skip or quick). waitlist_country_share, with
-   how it was passed on (share or copy), was the old join.html's and is not sent now. Every value comes from a fixed list: the
+   how it was passed on (share or copy), was the old join.html's and is not sent now. Since 31 Dec 2026
+   the way into the app (assets/site.js): get_app_click (a link to Get the app), sign_in_click (a
+   link into the web app) and store_click (the App Store or Google Play, with store), each with
+   the page and its place on it (header, menu, footer or page). Every value comes from a fixed list: the
    room, a document's slug, what access was asked for. Never a name, an email, an access code or
    anything typed. Google signals and ad personalisation are off.
 
